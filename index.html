@@ -4,11 +4,235 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تشخيص أمراض العظام</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS كامل */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+
+        .body-image {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .skeleton {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .body-map {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .body-area {
+            padding: 15px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .body-area:hover {
+            background: #dbeafe;
+            border-color: #2563eb;
+        }
+
+        .body-area.selected {
+            background: #2563eb;
+            color: white;
+            border-color: #1e40af;
+        }
+
+        .questions {
+            margin: 20px 0;
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .pain-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .options label {
+            display: inline-block;
+            margin: 0 10px;
+            font-weight: normal;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .actions {
+            margin-top: 30px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background: #1e40af;
+        }
+
+        .primary-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .emergency-btn {
+            width: 100%;
+            padding: 15px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef3c7;
+            border-radius: 10px;
+            border-right: 4px solid #f59e0b;
+            font-size: 12px;
+            color: #92400e;
+        }
+
+        .results-box {
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .diagnosis {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .confidence {
+            color: #059669;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #dc2626;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .skeleton {
+                font-size: 60px;
+            }
+        }
+    </style>
 </head>
-<!-- قبل </body> مباشرة -->
-<script src="hybrid-medical-system.js"></script>
-<script src="script.js"></script>
 <body>
     <div id="app">
         <!-- شاشة الترحيب -->
@@ -114,6 +338,247 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        // JavaScript كامل
+        const diseases = {
+            head: [
+                {
+                    name: "صداع التوتر",
+                    symptoms: ["ألم خفيف إلى متوسط", "بدون تورم"],
+                    treatment: ["مسكنات الألم", "الراحة", "تقليل التوتر"],
+                    confidence: 70
+                },
+                {
+                    name: "التهاب الجيوب الأنفية",
+                    symptoms: ["ألم حول العينين والجبهة", "احتقان الأنف"],
+                    treatment: ["مضادات الاحتقان", "مسكنات الألم", "استشارة طبية"],
+                    confidence: 60
+                }
+            ],
+            back: [
+                {
+                    name: "آلام الظهر الميكانيكية",
+                    symptoms: ["ألم يزداد مع الحركة", "تحسن مع الراحة"],
+                    treatment: ["الراحة", "كمادات دافئة", "تمارين stretching"],
+                    confidence: 75
+                },
+                {
+                    name: "انزلاق غضروفي",
+                    symptoms: ["ألم حاد", "تنميل في الأطراف", "ألم ينتشر للساق"],
+                    treatment: ["راحة تامة", "مسكنات قوية", "استشارة طبية عاجلة"],
+                    confidence: 80
+                }
+            ],
+            knees: [
+                {
+                    name: "التهاب المفاصل",
+                    symptoms: ["ألم مزمن", "تورم", "تيبس بالمفصل"],
+                    treatment: ["مسكنات", "كمادات باردة", "تمارين خفيفة"],
+                    confidence: 65
+                },
+                {
+                    name: "إصابة الرباط الصليبي",
+                    symptoms: ["ألم حاد مفاجئ", "تورم سريع", "عدم ثبات بالركبة"],
+                    treatment: ["راحة تامة", "كمادات ثلج", "استشارة طبية عاجلة"],
+                    confidence: 85
+                }
+            ],
+            shoulders: [
+                {
+                    name: "التهاب الأوتار",
+                    symptoms: ["ألم عند رفع الذراع", "تيبس الكتف"],
+                    treatment: ["راحة", "تمارين استطالة", "مسكنات"],
+                    confidence: 70
+                }
+            ],
+            pelvis: [
+                {
+                    name: "التهاب مفصل الحوض",
+                    symptoms: ["ألم في الأرداف", "صعوبة في المشي"],
+                    treatment: ["علاج طبيعي", "مسكنات", "تمارين تقوية"],
+                    confidence: 65
+                }
+            ],
+            feet: [
+                {
+                    name: "التهاب اللفافة الأخمصية",
+                    symptoms: ["ألم في باطن القدم", "ألم عند الاستيقاظ"],
+                    treatment: ["تمارين استطالة", "مسكنات", "أحذية طبية"],
+                    confidence: 75
+                }
+            ]
+        };
+
+        // العناصر الأساسية
+        const screens = {
+            welcome: document.getElementById('welcomeScreen'),
+            painLocation: document.getElementById('painLocationScreen'),
+            symptoms: document.getElementById('symptomsScreen'),
+            results: document.getElementById('resultsScreen')
+        };
+
+        // المتغيرات العالمية
+        let selectedArea = '';
+        let userSymptoms = {};
+
+        // أحداث الأزرار
+        document.getElementById('startBtn').addEventListener('click', () => {
+            showScreen('painLocation');
+        });
+
+        document.querySelectorAll('.back-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const currentScreen = e.target.closest('.screen').id;
+                if (currentScreen === 'painLocationScreen') {
+                    showScreen('welcome');
+                } else if (currentScreen === 'symptomsScreen') {
+                    showScreen('painLocation');
+                }
+            });
+        });
+
+        // اختيار منطقة الألم
+        document.querySelectorAll('.body-area').forEach(area => {
+            area.addEventListener('click', () => {
+                // إلغاء اختيار الجميع
+                document.querySelectorAll('.body-area').forEach(a => a.classList.remove('selected'));
+                
+                // اختيار المنطقة الحالية
+                area.classList.add('selected');
+                selectedArea = area.dataset.area;
+                
+                // تفعيل زر التالي
+                document.getElementById('nextToSymptoms').disabled = false;
+            });
+        });
+
+        // الانتقال لشاشة الأعراض
+        document.getElementById('nextToSymptoms').addEventListener('click', () => {
+            if (selectedArea) {
+                showScreen('symptoms');
+            }
+        });
+
+        // متابعة شدة الألم
+        document.querySelector('.pain-slider').addEventListener('input', (e) => {
+            document.getElementById('painValue').textContent = e.target.value;
+        });
+
+        // الحصول على النتائج
+        document.getElementById('getResults').addEventListener('click', () => {
+            collectSymptoms();
+            showResults();
+            showScreen('results');
+        });
+
+        // إعادة التشغيل
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            resetApp();
+            showScreen('welcome');
+        });
+
+        // زر الطوارئ
+        document.getElementById('emergencyBtn').addEventListener('click', () => {
+            alert('🚨 في حالة الطوارئ، يرجى الاتصال بالطوارئ فوراً أو التوجه لأقرب مستشفى');
+        });
+
+        // وظائف المساعدة
+        function showScreen(screenName) {
+            // إخفاء جميع الشاشات
+            Object.values(screens).forEach(screen => screen.classList.remove('active'));
+            
+            // إظهار الشاشة المطلوبة
+            switch(screenName) {
+                case 'welcome':
+                    screens.welcome.classList.add('active');
+                    break;
+                case 'painLocation':
+                    screens.painLocation.classList.add('active');
+                    break;
+                case 'symptoms':
+                    screens.symptoms.classList.add('active');
+                    break;
+                case 'results':
+                    screens.results.classList.add('active');
+                    break;
+            }
+        }
+
+        function collectSymptoms() {
+            userSymptoms = {
+                painLevel: document.querySelector('.pain-slider').value,
+                duration: document.getElementById('painDuration').value,
+                swelling: document.querySelector('input[name="swelling"]:checked')?.value || 'no'
+            };
+        }
+
+        function showResults() {
+            const resultsDiv = document.getElementById('resultsContent');
+            const userSymptoms = collectSymptoms();
+            
+            // استخدام قاعدة البيانات المحلية
+            const possibleDiseases = diseases[selectedArea] || [];
+            
+            if (possibleDiseases.length > 0) {
+                // اختيار المرض المناسب بناءً على الأعراض
+                let bestMatch = possibleDiseases[0];
+                
+                possibleDiseases.forEach(disease => {
+                    // تحسين المطابقة مع الأعراض
+                    if (userSymptoms.painLevel > 7 && disease.name.includes("حاد")) {
+                        bestMatch = disease;
+                    }
+                    if (userSymptoms.swelling === 'yes' && disease.symptoms.includes("تورم")) {
+                        bestMatch = disease;
+                    }
+                });
+                
+                resultsDiv.innerHTML = `
+                    <div class="results-box">
+                        <div class="diagnosis">التشخيص المحتمل: ${bestMatch.name}</div>
+                        <div class="confidence">نسبة الثقة: ${bestMatch.confidence}%</div>
+                        <div class="symptoms">
+                            <strong>الأعراض النموذجية:</strong><br>
+                            ${bestMatch.symptoms.join('، ')}
+                        </div>
+                        <div class="treatment">
+                            <strong>العلاج المقترح:</strong><br>
+                            ${bestMatch.treatment.join(' - ')}
+                        </div>
+                        <div class="disclaimer">
+                            ⚠️ هذا التشخيص أولي واسترشادي فقط - استشر طبيباً متخصصاً للتشخيص الدقيق
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="results-box">
+                        <p>🔍 لم نتمكن من تحديد تشخيص محدد لمنطقة ${selectedArea}</p>
+                        <p>ننصحك باستشارة طبيب عظام متخصص للتقييم الدقيق</p>
+                        <div class="disclaimer">
+                            ⚠️ هذه المعلومات استرشادية فقط ولا تغني عن زيارة الطبيب
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetApp() {
+            selectedArea = '';
+            userSymptoms = {};
+            
+            // إعادة تعيين الواجهة
+            document.querySelectorAll('.body-area').forEach(a => a.classList.remove('selected'));
+            document.querySelector('.pain-slider').value = 5;
+            document.getElementById('painValue').textContent = '5';
+            document.getElementById('painDuration').value = 'recent';
+            document.querySelectorAll('input[name="swelling"]').forEach(input => input.checked = false);
+        }
+
+        // التهيئة الأولية
+        document.addEventListener('DOMContentLoaded', () => {
+            showScreen('welcome');
+        });
+    </script>
 </body>
 </html>
