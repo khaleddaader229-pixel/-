@@ -234,3 +234,86 @@ select, input[type="range"] {
         font-size: 60px;
     }
 }
+/* في style.css - إضافة هذه الأنماط */
+.hybrid-results {
+    max-width: 100%;
+}
+
+.search-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.confidence-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.confidence-badge.high { background: #d1fae5; color: #065f46; }
+.confidence-badge.medium { background: #fef3c7; color: #92400e; }
+.confidence-badge.low { background: #fee2e2; color: #991b1b; }
+
+.result-item {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #2563eb;
+}
+
+.result-item.local { border-left-color: #10b981; }
+.result-item.external { border-left-color: #f59e0b; }
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.source-badge {
+    background: #2563eb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.external-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.external-link:hover {
+    text-decoration: underline;
+}
+
+.warnings {
+    margin-top: 20px;
+}
+
+.warning {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.warning.high {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    color: #6b7280;
+}
