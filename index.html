@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشخيص أمراض العظام</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- شاشة الترحيب -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="container">
+                <div class="header">
+                    <h1>🦴 تشخيص أمراض العظام</h1>
+                    <p>التشخيص الأولي الذكي لأمراض العظام والمفاصل</p>
+                </div>
+                
+                <div class="body-image">
+                    <div class="skeleton">💀</div>
+                </div>
+                
+                <div class="actions">
+                    <button id="startBtn" class="primary-btn">بدء التشخيص</button>
+                </div>
+                
+                <div class="disclaimer">
+                    <p>⚠️ هذا التطبيق للإرشاد فقط وليس بديلاً عن الطبيب</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة اختيار منطقة الألم -->
+        <div id="painLocationScreen" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn">◄ رجوع</button>
+                    <h2>حدد منطقة الألم</h2>
+                </div>
+                
+                <div class="body-map">
+                    <div class="body-area" data-area="head">رأس وعنق</div>
+                    <div class="body-area" data-area="shoulders">أكتاف وذراعين</div>
+                    <div class="body-area" data-area="back">ظهر وخصر</div>
+                    <div class="body-area" data-area="pelvis">حوض وورك</div>
+                    <div class="body-area" data-area="knees">ركبتين</div>
+                    <div class="body-area" data-area="feet">قدمين وكواحل</div>
+                </div>
+                
+                <div class="actions">
+                    <button id="nextToSymptoms" class="primary-btn" disabled>التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة الأسئلة -->
+        <div id="symptomsScreen" class="screen">
+            <div class="container">
+                <div class="header">
+                    <button class="back-btn">◄ رجوع</button>
+                    <h2>أسئلة تفصيلية</h2>
+                </div>
+                
+                <div class="questions">
+                    <div class="question">
+                        <label>ما هي شدة الألم؟ (1-10)</label>
+                        <input type="range" min="1" max="10" value="5" class="pain-slider">
+                        <span id="painValue">5</span>
+                    </div>
+                    
+                    <div class="question">
+                        <label>متى بدأ الألم؟</label>
+                        <select id="painDuration">
+                            <option value="recent">أقل من أسبوع</option>
+                            <option value="weeks">1-4 أسابيع</option>
+                            <option value="months">أكثر من شهر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="question">
+                        <label>هل هناك تورم؟</label>
+                        <div class="options">
+                            <label><input type="radio" name="swelling" value="yes"> نعم</label>
+                            <label><input type="radio" name="swelling" value="no"> لا</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button id="getResults" class="primary-btn">الحصول على النتائج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="resultsScreen" class="screen">
+            <div class="container">
+                <div class="header">
+                    <h2>النتائج الأولية</h2>
+                </div>
+                
+                <div id="resultsContent">
+                    <!-- سيتم ملء هذا بالقسم ديناميكياً -->
+                </div>
+                
+                <div class="actions">
+                    <button id="restartBtn" class="primary-btn">بدء تشخيص جديد</button>
+                    <button id="emergencyBtn" class="emergency-btn">استشارة طبية عاجلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
