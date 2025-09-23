@@ -1,0 +1,236 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* الشاشات */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: block;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* الهيدر */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.header h2 {
+    color: #1e40af;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* صورة الجسم */
+.body-image {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.skeleton {
+    font-size: 80px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* خريطة الجسم */
+.body-map {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.body-area {
+    padding: 15px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.body-area:hover {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.body-area.selected {
+    background: #2563eb;
+    color: white;
+    border-color: #1e40af;
+}
+
+/* الأسئلة */
+.questions {
+    margin: 20px 0;
+}
+
+.question {
+    margin-bottom: 25px;
+}
+
+.question label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.pain-slider {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.options label {
+    display: inline-block;
+    margin: 0 10px;
+    font-weight: normal;
+}
+
+select, input[type="range"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* الأزرار */
+.actions {
+    margin-top: 30px;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.primary-btn:hover {
+    background: #1e40af;
+}
+
+.primary-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.emergency-btn {
+    width: 100%;
+    padding: 15px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* التحذيرات */
+.disclaimer {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fef3c7;
+    border-radius: 10px;
+    border-right: 4px solid #f59e0b;
+}
+
+.disclaimer p {
+    font-size: 12px;
+    color: #92400e;
+    margin: 0;
+}
+
+/* النتائج */
+.results-box {
+    padding: 20px;
+    background: #f0f9ff;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.diagnosis {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.confidence {
+    color: #059669;
+    margin-bottom: 15px;
+}
+
+.recommendations {
+    text-align: right;
+}
+
+.recommendations li {
+    margin-bottom: 8px;
+    padding-right: 10px;
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .skeleton {
+        font-size: 60px;
+    }
+}
