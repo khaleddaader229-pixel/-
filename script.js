@@ -147,41 +147,69 @@ function collectSymptoms() {
     };
 }
 
-function showResults() {
+// في script.js - استبدال دالة showResults
+async function showResults() {
     const resultsDiv = document.getElementById('resultsContent');
+    const userSymptoms = collectSymptoms();
     
-    if (!selectedArea || !diseases[selectedArea]) {
+    // إظهار تحميل
+    resultsDiv.innerHTML = '<div class="loading">🔍 جاري البحث في المصادر الطبية...</div>';
+    
+    try {
+        // استخدام النظام الهجين
+        const searchQuery = `${selectedArea} ${userSymptoms.painLevel > 7 ? "ألم شديد" : "ألم"} ${userSymptoms.swelling === 'yes' ? "تورم" : ""}`;
+        
+        const results = await medicalSystem.smartSearch(searchQuery, {
+            useExternal: true
+        });
+        
+        displayHybridResults(results);
+        
+    } catch (error) {
         resultsDiv.innerHTML = `
-            <div class="results-box">
-                <p>⚠️ لم نتمكن من تحديد تشخيص دقيق</p>
-                <p>ننصحك باستشارة طبيب متخصص</p>
+            <div class="error">
+                <p>⚠️ حدث خطأ في البحث</p>
+                <p>جاري استخدام المعلومات المحلية...</p>
+                <button onclick="showLocalResults()">عرض النتائج المحلية</button>
             </div>
         `;
-        return;
     }
-    
-    const possibleDiseases = diseases[selectedArea];
-    const topDisease = possibleDiseases[0]; // لأغراظ التوضيح
-    
-    resultsDiv.innerHTML = `
-        <div class="results-box">
-            <div class="diagnosis">التشخيص الأولي: ${topDisease.name}</div>
-            <div class="confidence">نسبة الثقة: ${topDisease.confidence}%</div>
-            
-            <div class="recommendations">
-                <p><strong>التوصيات:</strong></p>
-                <ul>
-                    ${topDisease.treatment.map(treatment => `<li>${treatment}</li>`).join('')}
-                </ul>
-            </div>
-            
-            <div class="disclaimer">
-                <p>⚠️ هذا تشخيص أولي استرشادي فقط - استشر طبيباً متخصصاً</p>
-            </div>
-        </div>
-    `;
 }
 
+// عرض النتائج الهجينة
+function displayHybridResults(results) {
+    const resultsDiv = document.getElementById('resultsContent');
+    
+    let html = `<div class="hybrid-results">
+        <div class="search-info">
+            <h3>نتائج البحث عن: "${results.query}"</h3>
+            <span class="confidence-badge ${results.confidence}">ثقة: ${results.confidence}</span>
+        </div>`;
+    
+    results.results.forEach((result, index) => {
+        html += `
+            <div class="result-item ${result.source}">
+                <div class="result-header">
+                    <span class="source-badge">${result.source === 'local' ? 'محلي' : 'خارجي'}</span>
+                    <h4>${result.title || result.disease.name}</h4>
+                </div>
+                <div class="result-content">
+                    <p>${result.description || result.disease.treatment.join(' - ')}</p>
+                    ${result.url ? `<a href="${result.url}" target="_blank" class="external-link">المصدر</a>` : ''}
+                </div>
+            </div>
+        `;
+    });
+    
+    // إضافة التحذيرات
+    const warnings = medicalSystem.getMedicalWarnings(results);
+    if (warnings) {
+        html += `<div class="warnings">${warnings.map(w => `<div class="warning ${w.severity}">⚠️ ${w.message}</div>`).join('')}</div>`;
+    }
+    
+    html += `</div>`;
+    resultsDiv.innerHTML = html;
+}
 function resetApp() {
     selectedArea = '';
     userSymptoms = {};
