@@ -56,6 +56,27 @@ h2.title{text-align:center;font-size:32px;margin:14px 0 4px}
 .confetti i{position:fixed;top:-14px;width:12px;height:18px;border-radius:3px;z-index:99;animation:fall 3.2s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .foot{text-align:center;color:#9a7bb0;font-size:15px;margin-top:22px}
+.cat .e{animation:wiggle 2.6s ease-in-out infinite}
+.card .e{animation:floaty 2.8s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}25%{transform:translateY(-22px) rotate(6deg) scale(1.12)}50%{transform:translateY(0) rotate(-4deg)}75%{transform:translateY(-14px) rotate(4deg) scale(1.06)}}
+.big .e{animation:dance 2.2s ease-in-out infinite;cursor:pointer}
+.stage{position:relative;overflow:hidden;background:linear-gradient(180deg,#bdeaff,#fff7d6);border-radius:26px;padding:10px 4px 2px;margin-bottom:12px}
+.cloud{position:absolute;font-size:44px;opacity:.9;animation:drift 9s linear infinite;pointer-events:none}
+@keyframes drift{from{right:-70px}to{right:105%}}
+.balloon{position:absolute;font-size:40px;animation:rise 7s ease-in-out infinite;cursor:pointer;background:none;border:0}
+@keyframes rise{0%,100%{transform:translateY(10px) rotate(-5deg)}50%{transform:translateY(-22px) rotate(6deg)}}
+.enword{direction:ltr;font-size:44px;font-weight:900;color:#1c7ed6;line-height:1.2}
+.say.en{background:#1c7ed6;box-shadow:0 6px 0 #155a9c}
+.say.both{background:#2ec27e;box-shadow:0 6px 0 #1e8a57}
+.vid{background:#fff;border-radius:26px;padding:14px;margin-bottom:16px;box-shadow:0 6px 16px #0001;text-align:center}
+.vid h3{margin:4px 0 10px;font-size:24px}
+.vid .frame{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid a{display:inline-block;margin-top:10px;background:#ff0033;color:#fff;text-decoration:none;font-weight:900;font-size:19px;border-radius:999px;padding:10px 24px}
+.rainbow{height:14px;border-radius:999px;background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#9775fa);background-size:200% 100%;animation:rb 3s linear infinite;margin:10px 0}
+@keyframes rb{to{background-position:200% 0}}
 </style>
 </head>
 <body>
@@ -90,6 +111,20 @@ const SONGS=[
 {e:"🌟",t:"Twinkle Twinkle",lang:"en",lines:"Twinkle twinkle little star\nHow I wonder what you are\nUp above the world so high\nLike a diamond in the sky"},
 {e:"🐑",t:"Mary Had a Lamb",lang:"en",lines:"Mary had a little lamb\nLittle lamb little lamb\nMary had a little lamb\nIts fleece was white as snow"}
 ];
+
+const VIDEOS=[
+{e:"🔤",t:"ABC Song — حروف إنجليزي",id:"1KwSgxYlupk"},
+{e:"🦈",t:"Baby Shark — بيبي شارك",id:"XqZsoesa55w"},
+{e:"⭐",t:"Twinkle Twinkle — نجمة صغيرة",id:"30_hgs0UbU0"},
+{e:"🎨",t:"Colors & Shapes — ألوان وأشكال",id:"AlB6ZNqykXU"},
+{e:"🙆",t:"Head Shoulders — جسمي",id:"WX8HmogNyCY"},
+{e:"🔢",t:"Numbers 1-10 — أرقام إنجليزي",id:"hOxl_Wr4JBY"},
+{e:"أ",t:"أنشودة الحروف العربية",id:"V1aXFycT2Kk"},
+{e:"١٢٣",t:"أغنية الأرقام عربي",id:"Ke1Gb6_nxMg"}
+];
+const ENMAP={"قطة":"Cat","كلب":"Dog","بقرة":"Cow","خروف":"Sheep","بطة":"Duck","دجاجة":"Chicken","حصان":"Horse","أسد":"Lion","فيل":"Elephant","ضفدع":"Frog","عصفور":"Bird","سمكة":"Fish","هاجر":"Hajar"};
+function enWord(c,it){if(c.id==="en")return it[1];if(c.id==="animal")return ENMAP[it[0]]||"";if(c.id==="num")return (it[1].split("•")[1]||"").trim();if(ENMAP[it[0]])return ENMAP[it[0]];return /[A-Za-z]/.test(it[1])?it[1]:""}
+function arWord(c,it){if(c.id==="num")return it[1].split("•")[0].trim();return it[0]}
 let stars=+(localStorage.getItem("hajar-stars")||0);
 let view="home",cat=null,idx=0,quiz=null;
 const $=s=>document.querySelector(s);
@@ -159,11 +194,12 @@ function praise(){const p=["برافو يا هاجر! 🎉","شاطرة! ⭐","�
 
 /* ===== الشاشات ===== */
 function header(){return`<div class="top"><div class="face">👧🌈</div><h1>هاجر تلعب وتتعلّم</h1>
-<p class="sub">المسي، اسمعي، وكرّري معايا 💕</p><span class="stars">⭐ ${stars} نجمة</span></div>`}
+<p class="sub">المسي، اسمعي، وكرّري معايا 💕<br><span dir="ltr">Touch, listen, repeat!</span></p><div class="rainbow"></div><span class="stars">⭐ ${stars} نجمة</span></div>`}
 function render(){const app=$("#app");
  if(view==="home"){app.innerHTML=header()+`<div class="grid">${CATS.map(c=>
   `<button class="cat" style="background:${c.c}" onclick="openCat('${c.id}')"><span class="e">${c.e}</span><span class="t">${c.t}</span><span class="s">${c.s}</span></button>`).join("")}
   <button class="cat" style="background:#ff922b" onclick="go('songs')"><span class="e">🎵</span><span class="t">أغاني</span><span class="s">غنّي معايا</span></button>
+  <button class="cat" style="background:#ff0033" onclick="go('videos')"><span class="e">📺</span><span class="t">فيديوهات وأغاني</span><span class="s">Watch & Sing 🎵</span></button>
   <button class="cat" style="background:#9775fa" onclick="startQuiz()"><span class="e">🎮</span><span class="t">لعبة فين؟</span><span class="s">اسمعي واختاري</span></button>
   </div>
   <div style="text-align:center;margin-top:20px"><button class="back" onclick="go('parent')">👨‍👩‍👧 دليل ماما وبابا</button></div>
@@ -171,13 +207,24 @@ function render(){const app=$("#app");
  if(view==="cat"){const c=cat,it=c.items[idx];
   app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
   <h2 class="title">${c.e} ${c.t}</h2><p class="hint">المسي الصورة واسمعي وكرّري 👇</p>
-  <div class="big"><span class="e">${it[2]}</span><div class="w" ${it[3]?`style="color:${it[3]}"`:""}>${esc(it[0])}</div>
+  <div class="big"><div class="stage"><span class="cloud" style="top:6px">☁️</span><span class="cloud" style="top:52px;animation-delay:-4s">☁️</span>
+  <button class="balloon" style="left:8px;top:30px" onclick="popBalloon(this)">🎈</button><button class="balloon" style="right:8px;top:70px;animation-delay:-2s" onclick="popBalloon(this)">🎈</button>
+  <span class="e" onclick="tapBig(this)">${it[2]}</span></div>
+  <div class="w" ${it[3]?`style="color:${it[3]}"`:""}>${esc(it[0])}</div>
+  ${enWord(c,it)?`<div class="enword">${esc(enWord(c,it))}</div>`:""}
   <div class="w2">${esc(it[1])}</div>
-  <button class="say" onclick="sayItem()">🔊 اسمعي وكرّري</button>
+  <button class="say" onclick="sayAr()">🔊 عربي</button>
+  ${enWord(c,it)?`<button class="say en" onclick="sayEn()">🔊 English</button>
+  <button class="say both" onclick="sayItem()">🔊 عربي + English</button>`:""}
   <button class="say alt" onclick="nextItem()">التالي ⏭️</button></div>
   <div class="cards">${c.items.map((x,i)=>`<button class="card" id="card${i}" onclick="pick(${i})">
    <span class="e">${x[2]}</span><span class="w" ${x[3]?`style="color:${x[3]}"`:""}>${esc(x[0])}</span><span class="w2">${esc(x[1])}</span></button>`).join("")}</div>`;
   return}
+ if(view==="videos"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+  <h2 class="title">📺 فيديوهات هاجر</h2><p class="hint">اتفرجي وغنّي وارقصي 🎵💃</p><div class="rainbow"></div>
+  ${VIDEOS.map(v=>`<div class="vid"><h3>${v.e} ${v.t}</h3><div class="frame">
+  <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0&playsinline=1" title="${v.t}" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">▶️ افتحي الفيديو</a></div>`).join("")}`;return}
  if(view==="songs"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
   <h2 class="title">🎵 أغاني هاجر</h2><p class="hint">المسي وغنّي معايا</p>
   ${SONGS.map((s,i)=>`<div class="song"><div class="e">${s.e}</div><h3 style="margin:4px;font-size:26px">${s.t}</h3>
@@ -188,7 +235,7 @@ function render(){const app=$("#app");
   <div style="text-align:center"><button class="say" onclick="askQuiz()">🔊 اسمعي السؤال</button></div>
   <div class="praise" id="praise">${q.msg||""}</div>
   <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">
-   <span class="e">${o[2]}</span><span class="w">${esc(o[0])}</span></button>`).join("")}</div>
+   <span class="e">${o[2]}</span><span class="w">${esc(o[0])}</span><span class="w2" dir="ltr">${esc(enWord(q.cat,o))}</span></button>`).join("")}</div>
   <div style="text-align:center;margin-top:16px"><span class="stars">⭐ ${stars} نجمة</span></div>`;return}
  if(view==="parent"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
   <h2 class="title">👨‍👩‍👧 دليل ماما وبابا</h2><div class="parent">
@@ -210,7 +257,18 @@ function itemText(c,it){
  if(c.id==="animal")return `${it[0]} تقول: ${it[1]}. كرري: ${it[0]}`;
  if(c.id==="num")return `${it[1].split("•")[0].trim()}. كرري: ${it[1].split("•")[0].trim()}`;
  return `${it[0]}. كرري: ${it[0]}`}
-function sayItem(){speak(itemText(cat,cat.items[idx]),cat.lang)}
+let _saySeq=0;
+async function sayAr(){const q=++_saySeq;const it=cat.items[idx];
+ if(cat.id==="en"){await speak(`بالعربي نقول الكلمة بالإنجليزي`,"ar");return}
+ await speak(itemText(cat,it),"ar")}
+async function sayEn(){const q=++_saySeq;const it=cat.items[idx];const en=enWord(cat,it);if(!en)return;
+ await speak(cat.id==="en"?`${it[0]}. ${en}. Say: ${en}`:`${en}. Say: ${en}`,"en")}
+async function sayItem(){const q=++_saySeq;const it=cat.items[idx];const en=enWord(cat,it);
+ if(cat.id==="en"){await speak(`${it[0]}. ${en}. Say: ${en}`,"en");return}
+ await speak(itemText(cat,it),"ar");if(q!==_saySeq)return;
+ if(en)await speak(`${en}. Say: ${en}`,"en")}
+function tapBig(el){el.style.animation="none";void el.offsetWidth;el.style.animation="";beep(true);confetti();sayItem()}
+function popBalloon(el){el.textContent="💥";beep(true);setTimeout(()=>el.textContent="🎈",700)}
 function pick(i){idx=i;render();const el=$("#card"+i);if(el){el.classList.add("pop");el.scrollIntoView({behavior:"smooth",block:"center"})}sayItem()}
 function nextItem(){idx=(idx+1)%cat.items.length;render();sayItem()}
 function sing(i){const s=SONGS[i];speak(s.lines.replace(/\n/g,". "),s.lang)}
@@ -221,7 +279,9 @@ function newQuiz(){const pool=CATS.filter(c=>["animal","col","food","body","shap
  const shuffled=[...c.items].sort(()=>Math.random()-.5);
  const opts=shuffled.slice(0,3);const target=opts[Math.floor(Math.random()*3)];
  quiz={cat:c,opts,target,msg:"",done:false}}
-function askQuiz(){if(!quiz)return;speak(`فين ${quiz.target[0]}؟ المسِي ${quiz.target[0]}`,"ar")}
+async function askQuiz(){if(!quiz)return;const en=enWord(quiz.cat,quiz.target);
+ await speak(`فين ${quiz.target[0]}؟ المسِي ${quiz.target[0]}`,"ar");
+ if(en)await speak(`Where is the ${en}? Touch the ${en}`,"en")}
 function answer(i){if(quiz.done)return;const o=quiz.opts[i],el=$("#opt"+i);
  if(o===quiz.target){quiz.done=true;el.classList.add("good");stars++;saveStars();beep(true);confetti();
   quiz.msg=praise();$("#praise").textContent=quiz.msg;
