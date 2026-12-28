@@ -62,7 +62,7 @@ h2.sec{font-size:21px;margin:24px 2px 12px}
 .feedback.ok{display:block;background:#e6fff1;border:2px solid #9fe8c0}
 .feedback.no{display:block;background:#fff4e5;border:2px solid #ffd66b}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.voice{background:#efeaff;color:var(--p);border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px}
+.yt{display:inline-block;background:#ff0033;color:#fff;border-radius:999px;padding:11px 18px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 0 #b30024}.yt:active{transform:translateY(2px)}.examTag{background:#fff3cd;border:2px solid #ffc93c;color:#7a5200;border-radius:999px;padding:6px 12px;font-weight:900;font-size:13px}.voiceNote{font-size:13px;color:var(--mut);line-height:1.7;margin-top:10px}.voice{background:#efeaff;color:var(--p);border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px}
 .nav{position:fixed;bottom:0;inset-inline:0;background:#fffffff2;backdrop-filter:blur(8px);border-top:2px solid #eee9ff;display:flex;justify-content:center;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
 .nav button{background:none;padding:7px 13px;border-radius:14px;font-size:13px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button span{font-size:22px}
@@ -251,6 +251,35 @@ Q("إلقاء القمامة في النيل:",["مفيد","يضر بالماء 
 Q("البيئة تشمل:",["الهواء والماء والأرض","البيت فقط","المدرسة فقط"],0,"كل ما حولنا."),
 Q("للحفاظ على الكهرباء:",["نترك الأنوار مضاءة","نطفئ ما لا نحتاجه","نشغل كل الأجهزة"],1,"نطفئ غير المحتاج.")] } ]}
 ];
+/* أسئلة شبه الامتحان — منهج مصري رابعة ابتدائي: اختر / أكمل / صح وخطأ / مسائل */
+const EXAM={
+"arabic-0":[Q("اختر الإجابة الصحيحة: كلمة «الحديقة»:",["اسم","فعل","حرف"],0,"الحديقة مكان، فهي اسم."),Q("أكمل بفعل: ___ أحمدُ الدرسَ كل يوم.",["يكتبُ","كتاب","إلى"],0,"يكتب فعل مضارع."),Q("ضع علامة (✓) أو (✗): كلمة «مِن» اسم.",["صح ✓","خطأ ✗","لا أعرف"],1,"«من» حرف جر، فالعبارة خطأ."),Q("الكلمة التي تدل على حدث في «قرأتْ سارةُ القصةَ» هي:",["سارة","قرأتْ","القصة"],1,"قرأت حدث، فهي فعل."),Q("أي جملة فيها حرف جر؟",["عليٌّ مجتهدٌ","يلعبُ عليٌّ","ذهبَ عليٌّ إلى المدرسةِ"],2,"«إلى» حرف جر.")],
+"arabic-1":[Q("اختر الفاعل في: «فتحَ البوابُ البابَ».",["الباب","فتحَ","البوابُ"],2,"مَن الذي فتح؟ البواب."),Q("أكمل بفاعل مرفوع: «أقلعتْ ___».",["الطائرةَ","الطائرةُ","الطائرةِ"],1,"الفاعل مرفوع بالضمة."),Q("ضع علامة (✓) أو (✗): الفاعل يكون منصوبًا.",["صح ✓","خطأ ✗","أحيانًا"],1,"الفاعل مرفوع دائمًا."),Q("علامة رفع الفاعل المفرد غالبًا:",["الفتحة","الكسرة","الضمة"],2,"المفرد يُرفع بالضمة."),Q("الفاعل في «نجحَ المجتهدونَ» هو:",["نجحَ","المجتهدونَ","لا يوجد"],1,"مَن الذي نجح؟ المجتهدون.")],
+"arabic-2":[Q("الخبر في «الشمسُ مشرقةٌ» هو:",["الشمسُ","مشرقةٌ","الاثنان"],1,"مشرقة أخبرت عن الشمس."),Q("أكمل بخبر مرفوع: «الكتابُ ___».",["مفيدًا","مفيدٍ","مفيدٌ"],2,"الخبر مرفوع بالضمة."),Q("ضع علامة (✓) أو (✗): الجملة الاسمية تبدأ بفعل.",["صح ✓","خطأ ✗","لا أعرف"],1,"تبدأ باسم."),Q("المبتدأ في «النظافةُ من الإيمانِ» هو:",["الإيمان","من","النظافةُ"],2,"بدأت الجملة بالنظافة."),Q("أي جملة اسمية؟",["صفا الجوُّ","الجوُّ صافٍ","هل صفا الجوُّ؟"],1,"بدأت باسم: الجو.")],
+"arabic-3":[Q("أكمل بعلامة الترقيم: «هل تحبُّ القراءةَ___»",[".","؟","!"],1,"سؤال، فنضع ؟"),Q("ضع علامة (✓) أو (✗): كلمة «مدرسة» تنتهي بتاء مفتوحة.",["صح ✓","خطأ ✗","لا أعرف"],1,"تنتهي بتاء مربوطة."),Q("اختر كلمة تنتهي بتاء مربوطة:",["بيت","سيارة","وقت"],1,"سيارة بالتاء المربوطة."),Q("أي جملة تعجب؟",["ما أجملَ الربيعَ!","الربيعُ جميلٌ.","متى يأتي الربيعُ؟"],0,"فيها تعجب وعلامة !"),Q("في آخر الجملة الخبرية نضع:",["؟","!","."],2,"الجملة الخبرية تنتهي بنقطة.")],
+"arabic-4":[Q("مثنى «معلمة» هو:",["معلمات","معلمتان","معلمون"],1,"المثنى بإضافة ان."),Q("جمع «مهندس» هو:",["مهندسان","مهندسون","مهندسة"],1,"جمع مذكر سالم."),Q("مفرد «كتب» هو:",["كتاب","كتابان","مكتبة"],0,"مفرد كتب: كتاب."),Q("ضع علامة (✓) أو (✗): «طالبات» مثنى.",["صح ✓","خطأ ✗","لا أعرف"],1,"طالبات جمع مؤنث سالم."),Q("المثنى من كلمة «باب»:",["أبواب","بابون","بابان"],2,"باب + ان = بابان.")],
+"english-0":[Q("Choose the correct answer: «جد» means ___.",["grandfather","brother","father"],0,"grandfather = جد."),Q("Choose the correct spelling:",["mather","mother","mothar"],1,"الكتابة الصحيحة mother."),Q("True or False: sister means «أخ».",["True ✓","False ✗","I don't know"],1,"sister = أخت."),Q("Odd one out (الكلمة المختلفة):",["father","mother","book"],2,"book ليست من العائلة."),Q("Complete: This is my ___. (دي أختي)",["brother","sister","grandfather"],1,"sister = أخت.")],
+"english-1":[Q("Odd one out (الكلمة المختلفة):",["pen","book","banana"],2,"banana طعام، والباقي أدوات مدرسة."),Q("Choose the correct spelling:",["ruler","rular","rouler"],0,"الكتابة الصحيحة ruler."),Q("Choose: «أستيكة» means ___.",["bag","rubber","pen"],1,"rubber = أستيكة."),Q("Complete: I have a ___.",["bags","bag","bagging"],1,"بعد a يأتي مفرد: bag."),Q("True or False: pencil means «قلم جاف».",["True ✓","False ✗","I don't know"],1,"pencil = قلم رصاص.")],
+"english-2":[Q("Complete: She ___ TV every day.",["watch","watches","watching"],1,"مع She نضيف es."),Q("Complete: We ___ football.",["plays","play","playing"],1,"مع We بدون s."),Q("Choose the correct sentence:",["He go to school.","He going to school.","He goes to school."],2,"مع He: goes."),Q("True or False: They plays tennis.",["True ✓","False ✗","I don't know"],1,"الصح: They play."),Q("Complete: It ___ very fast.",["run","runs","running"],1,"مع It نضيف s.")],
+"english-3":[Q("Choose: A bird ___ fly.",["can","can't","cans"],0,"الطائر يقدر يطير."),Q("Complete: Can you swim? Yes, I ___. (أقدر)",["can't","can","cans"],1,"Yes, I can."),Q("Choose the correct sentence:",["She can dances.","She can dance.","She cans dance."],1,"بعد can الفعل بدون إضافة."),Q("True or False: بعد can نضيف s للفعل.",["True ✓","False ✗","I don't know"],1,"الفعل بعد can بدون s."),Q("Choose the wrong sentence (الجملة الخطأ):",["A fish can swim.","A bird can fly.","A fish can fly."],2,"السمكة لا تطير.")],
+"english-4":[Q("Choose: forty means ___.",["١٤","٤٠","٤٠٠"],1,"forty = أربعون."),Q("Choose the correct spelling:",["green","gren","grean"],0,"الكتابة الصحيحة green."),Q("Odd one out (الكلمة المختلفة):",["red","blue","ten"],2,"ten رقم، والباقي ألوان."),Q("Complete: The sky is ___.",["blue","red","black"],0,"السماء زرقاء."),Q("True or False: hundred means «عشرة».",["True ✓","False ✗","I don't know"],1,"hundred = مائة.")],
+"math-0":[Q("اختر الإجابة الصحيحة: قيمة الرقم ٨ في العدد ٤٨٢١ هي:",["٨","٨٠٠","٨٠٠٠"],1,"الـ٨ في المئات = ٨٠٠."),Q("العدد «ثلاثة آلاف وخمسة عشرات وسبعة آحاد» هو:",["٣٥٠٧","٣٠٥٧","٣٥٧٠"],1,"٣٠٠٠+٥٠+٧=٣٠٥٧."),Q("أصغر عدد مما يلي:",["٣٥٤٦","٣٤٦٥","٣٤٥٦"],2,"٣٤٥٦ هو الأصغر."),Q("ضع علامة (✓) أو (✗): قيمة الرقم ٢ في ١٢٣٤ هي ٢٠٠.",["صح ✓","خطأ ✗","لا أعرف"],0,"الـ٢ في المئات."),Q("أكمل: ٦٠٠٠ + ٣٠٠ + ٢٠ + ٥ = ___",["٦٣٢٥","٦٠٣٢٥","٦٣٥٢"],0,"المجموع ٦٣٢٥.")],
+"math-1":[Q("اختر الناتج الصحيح: ٤٧٨ + ٢٥٦ = ___",["٧٢٤","٧٣٤","٨٣٤"],1,"٤٧٨+٢٥٦=٧٣٤."),Q("٩٠٥ − ٤٦٧ = ___",["٤٣٨","٥٣٨","٤٤٨"],0,"٩٠٥−٤٦٧=٤٣٨."),Q("مسألة: مع سارة ٥٠٠ جنيه، اشترت حقيبة بـ٢٧٥ جنيهًا، تبقى معها:",["٢٢٥ جنيهًا","٣٢٥ جنيهًا","٧٧٥ جنيهًا"],0,"٥٠٠−٢٧٥=٢٢٥."),Q("ضع علامة (✓) أو (✗): ١٩٩ + ١ = ٢٠٠.",["صح ✓","خطأ ✗","لا أعرف"],0,"١٩٩+١=٢٠٠."),Q("أكمل: ___ + ٣٥٠ = ٧٠٠",["٢٥٠","٣٥٠","٤٥٠"],1,"٧٠٠−٣٥٠=٣٥٠.")],
+"math-2":[Q("اختر الناتج الصحيح: ١٣ × ٥ = ___",["٥٥","٦٥","٧٥"],1,"١٣×٥=٦٥."),Q("٢٤٠ × ٣ = ___",["٦٢٠","٧٢٠","٨٢٠"],1,"٢٤٠×٣=٧٢٠."),Q("مسألة: ٨ علب، في كل علبة ١٢ قلمًا، عدد الأقلام كلها:",["٢٠","٨٦","٩٦"],2,"٨×١٢=٩٦."),Q("ضع علامة (✓) أو (✗): ٧ × صفر = ٧.",["صح ✓","خطأ ✗","لا أعرف"],1,"الضرب في صفر = صفر."),Q("أكمل: ٩ × ___ = ٦٣",["٦","٧","٨"],1,"٩×٧=٦٣.")],
+"math-3":[Q("اختر الناتج الصحيح: ٥٦ ÷ ٨ = ___",["٦","٧","٨"],1,"٨×٧=٥٦."),Q("٤٥ ÷ ٥ = ___",["٨","٩","١٠"],1,"٥×٩=٤٥."),Q("ربع العدد ٢٤ هو:",["٤","٦","١٢"],1,"٢٤÷٤=٦."),Q("ضع علامة (✓) أو (✗): الكسر ١/٣ أكبر من ١/٢.",["صح ✓","خطأ ✗","لا أعرف"],1,"النصف أكبر من الثلث."),Q("مسألة: ٣٠ قطعة حلوى وُزعت على ٦ أطفال بالتساوي، نصيب كل طفل:",["٤","٥","٦"],1,"٣٠÷٦=٥.")],
+"math-4":[Q("محيط مستطيل طوله ١٠ سم وعرضه ٤ سم:",["١٤ سم","٢٨ سم","٤٠ سم"],1,"(١٠+٤)×٢=٢٨."),Q("مربع محيطه ٣٦ سم، طول ضلعه:",["٦ سم","٩ سم","١٢ سم"],1,"٣٦÷٤=٩."),Q("عدد زوايا المربع:",["٣","٤","٥"],1,"المربع ٤ زوايا قائمة."),Q("ضع علامة (✓) أو (✗): أضلاع المستطيل كلها متساوية دائمًا.",["صح ✓","خطأ ✗","لا أعرف"],1,"المتقابلان فقط متساويان."),Q("محيط مثلث أطوال أضلاعه ٣، ٤، ٥ سم:",["١٠ سم","١٢ سم","٢٠ سم"],1,"٣+٤+٥=١٢.")],
+"science-0":[Q("اختر الإجابة الصحيحة: أي مما يلي ينمو؟",["كرسي","طفل","حجر"],1,"الطفل كائن حي ينمو."),Q("الكلمة المختلفة:",["عصفور","سمكة","قلم"],2,"القلم غير حي."),Q("ضع علامة (✓) أو (✗): الشجرة كائن غير حي.",["صح ✓","خطأ ✗","لا أعرف"],1,"الشجرة حية تنمو وتتغذى."),Q("من خصائص الكائن الحي:",["التكاثر","الجمود","عدم الحاجة للغذاء"],0,"الكائنات الحية تتكاثر."),Q("يحتاج الحيوان ليعيش إلى:",["غذاء وماء وهواء","حجر فقط","لا شيء"],0,"يحتاج غذاء وماء وهواء.")],
+"science-1":[Q("اختر الإجابة الصحيحة: وظيفة الورقة هي:",["امتصاص الماء","صنع الغذاء","تثبيت النبات"],1,"الورقة تصنع الغذاء."),Q("يحتاج النبات للبناء الضوئي إلى:",["ضوء وماء وهواء","ظلام وثلج","حجر ورمل"],0,"ضوء وماء وهواء."),Q("ضع علامة (✓) أو (✗): الجذر يصنع غذاء النبات.",["صح ✓","خطأ ✗","لا أعرف"],1,"الورقة تصنع الغذاء."),Q("الغاز الذي يخرجه النبات في البناء الضوئي:",["الأكسجين","ثاني أكسيد الكربون","الدخان"],0,"يخرج الأكسجين."),Q("أكمل: يمتص الجذر ___ من التربة.",["الضوء","الماء والأملاح","الهواء فقط"],1,"يمتص الماء والأملاح.")],
+"science-2":[Q("اختر الإجابة الصحيحة: حالة العصير هي:",["صلبة","سائلة","غازية"],1,"العصير سائل."),Q("عند تبريد بخار الماء يتحول إلى:",["ماء سائل","ثلج مباشرة","غاز آخر"],0,"يتكاثف ويعود ماءً."),Q("ضع علامة (✓) أو (✗): الثلج مادة غازية.",["صح ✓","خطأ ✗","لا أعرف"],1,"الثلج صلب."),Q("أي مادة تأخذ شكل الإناء الذي توضع فيه؟",["الخشب","الماء","الحجر"],1,"السائل يأخذ شكل الإناء."),Q("أكمل: عند تسخين الثلج يتحول إلى ___.",["بخار فورًا","ماء سائل","هواء"],1,"ينصهر ويصبح ماءً.")],
+"science-3":[Q("اختر الإجابة الصحيحة: مصدر طبيعي للضوء:",["المصباح","الشمس","الشمعة"],1,"الشمس مصدر طبيعي."),Q("المصباح الكهربي يحوّل الطاقة الكهربية إلى:",["صوت فقط","ضوء وحرارة","حركة فقط"],1,"ضوء وحرارة."),Q("ضع علامة (✓) أو (✗): القمر هو المصدر الرئيسي للحرارة على الأرض.",["صح ✓","خطأ ✗","لا أعرف"],1,"الشمس هي المصدر الرئيسي."),Q("أكمل: يسير الضوء في خطوط ___.",["منحنية","مستقيمة","دائرية"],1,"خطوط مستقيمة."),Q("من مصادر الطاقة المتجددة:",["الرياح","الفحم","البنزين"],0,"طاقة الرياح متجددة.")],
+"science-4":[Q("اختر الترتيب الصحيح لمرور الطعام:",["معدة ← فم ← أمعاء","فم ← معدة ← أمعاء","أمعاء ← فم ← معدة"],1,"فم ثم معدة ثم أمعاء."),Q("وظيفة الأمعاء الدقيقة:",["المضغ","امتصاص الغذاء","ضخ الدم"],1,"تمتص الغذاء إلى الدم."),Q("ضع علامة (✓) أو (✗): المشروبات الغازية غذاء صحي.",["صح ✓","خطأ ✗","لا أعرف"],1,"نقلل منها."),Q("غذاء غني بالبروتين:",["البيض","الحلويات","المشروبات الغازية"],0,"البيض غني بالبروتين."),Q("أكمل: يبدأ هضم الطعام في ___.",["المعدة","الفم","الأمعاء"],1,"يبدأ في الفم.")],
+"social-0":[Q("اختر الإجابة الصحيحة: الاتجاه عكس الشرق هو:",["الشمال","الجنوب","الغرب"],2,"عكس الشرق الغرب."),Q("البحر الذي يحد مصر من الشرق:",["المتوسط","الأحمر","العربي"],1,"البحر الأحمر شرقًا."),Q("ضع علامة (✓) أو (✗): سيناء تقع في قارة أفريقيا.",["صح ✓","خطأ ✗","لا أعرف"],1,"سيناء في آسيا."),Q("عاصمة جمهورية مصر العربية:",["القاهرة","الإسكندرية","الجيزة"],0,"القاهرة العاصمة."),Q("أكمل: تقع مصر في شمال شرق قارة ___.",["آسيا","أفريقيا","أوروبا"],1,"شمال شرق أفريقيا.")],
+"social-1":[Q("اختر الإجابة الصحيحة: يجري نهر النيل في مصر من:",["الشمال إلى الجنوب","الجنوب إلى الشمال","الشرق إلى الغرب"],1,"من الجنوب للشمال."),Q("من فوائد السد العالي:",["حجز المياه وتوليد الكهرباء","صنع الأمطار","زيادة ملوحة النيل"],0,"يحجز المياه ويولد الكهرباء."),Q("ضع علامة (✓) أو (✗): يصب النيل في البحر الأحمر.",["صح ✓","خطأ ✗","لا أعرف"],1,"يصب في البحر المتوسط."),Q("يقع السد العالي في مدينة:",["أسوان","القاهرة","طنطا"],0,"في أسوان."),Q("أكمل: قال هيرودوت: «مصر هبة ___».",["البحر","النيل","الصحراء"],1,"مصر هبة النيل.")],
+"social-2":[Q("اختر الإجابة الصحيحة: بنى الهرم الأكبر الملك:",["خوفو","رمسيس الثاني","تحتمس الثالث"],0,"الملك خوفو."),Q("كتابة المصريين القدماء تسمى:",["المسمارية","الهيروغليفية","اللاتينية"],1,"الهيروغليفية."),Q("ضع علامة (✓) أو (✗): أبو الهول جسمه جسم حصان.",["صح ✓","خطأ ✗","لا أعرف"],1,"جسم أسد ورأس إنسان."),Q("بنى المصريون القدماء:",["الأهرامات والمعابد","ناطحات السحاب","المترو"],0,"الأهرامات والمعابد."),Q("أكمل: كان ملك مصر القديمة يسمى ___.",["السلطان","الفرعون","القيصر"],1,"الفرعون.")],
+"social-3":[Q("اختر الإجابة الصحيحة: تربط قناة السويس بين:",["المتوسط والأحمر","النيل والأحمر","المتوسط والنيل"],0,"بين البحرين المتوسط والأحمر."),Q("من موارد مصر المتجددة:",["الشمس","البترول","الغاز الطبيعي"],0,"طاقة الشمس متجددة."),Q("ضع علامة (✓) أو (✗): مصر مقسمة إلى ولايات.",["صح ✓","خطأ ✗","لا أعرف"],1,"مقسمة إلى محافظات."),Q("من المحاصيل المصرية المشهورة:",["القطن","البن","الكاكاو"],0,"القطن المصري مشهور."),Q("أكمل: لكل محافظة في مصر ___.",["عاصمة","ميناء","هرم"],0,"لكل محافظة عاصمة.")],
+"social-4":[Q("اختر التصرف الصحيح للحفاظ على الماء:",["ترك الحنفية مفتوحة","إغلاق الحنفية عند عدم الحاجة","إهدار الماء في اللعب"],1,"الترشيد يحافظ على الماء."),Q("ضع علامة (✓) أو (✗): إلقاء القمامة في النيل يحافظ على البيئة.",["صح ✓","خطأ ✗","لا أعرف"],1,"يلوث الماء ويضر الكائنات."),Q("تفيدنا الأشجار لأنها:",["تنقي الهواء","تلوث الهواء","تحجب المطر"],0,"تنقي الهواء وتظلل."),Q("أكمل: نغلق الحنفية أثناء غسل الأسنان لتوفير ___.",["الكهرباء","الماء","الوقت فقط"],1,"لتوفير الماء."),Q("من طرق الحفاظ على البيئة:",["زراعة الأشجار","قطع الأشجار","حرق القمامة في الشارع"],0,"زراعة الأشجار تنقي الهواء.")]
+};
+
 const BADGES=[{id:"first",icon:"🚀",name:"أول خطوة",test:s=>Object.keys(s.done).length>=1},{id:"five",icon:"🌟",name:"٥ دروس",test:s=>Object.keys(s.done).length>=5},{id:"ten",icon:"🏅",name:"١٠ دروس",test:s=>Object.keys(s.done).length>=10},{id:"stars20",icon:"⭐",name:"٢٠ نجمة",test:s=>s.stars>=20},{id:"perfect",icon:"💯",name:"علامة كاملة",test:s=>Object.values(s.done).some(d=>d.score===d.total)},{id:"streak3",icon:"🔥",name:"٣ أيام متتالية",test:s=>s.streak.count>=3},{id:"allsubj",icon:"🦸",name:"بطل المواد",test:s=>SUBJECTS.every(x=>x.lessons.some((l,i)=>s.done[x.id+"-"+i]))},{id:"xp500",icon:"👑",name:"ملك النقاط",test:s=>s.xp>=500}];
 const today=()=>new Date().toISOString().slice(0,10);
 let S=load();
@@ -263,14 +292,55 @@ let view="home",cur=null,quiz=null;
 function subj(id){return SUBJECTS.find(s=>s.id===id)}
 function subjProg(s){const d=s.lessons.filter((l,i)=>S.done[s.id+"-"+i]).length;return{done:d,total:s.lessons.length,pct:Math.round(d/s.lessons.length*100)}}
 function nextLesson(s){const i=s.lessons.findIndex((l,j)=>!S.done[s.id+"-"+j]);return i<0?0:i}
-function speak(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[ً-ٰٟ]/g,""));u.lang=lang||"ar-EG";u.rate=.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith((lang||"ar").slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+
+/* صوت طبيعي عصبي: سلمى (عربي مصري) / Aria (إنجليزي) — ليس صوت الجهاز الروبوتي.
+   يعمل مباشرة في Edge؛ سفاري/كروم يرفضان الاتصال المباشر فينتقل تلقائيًا
+   لصوت جوجل الطبيعي، وصوت الجهاز آخر حل فقط عند انقطاع الإنترنت. */
+let _audio=null,_playId=0,_neuralFail=false;const _audioCache=new Map();
+function stopSpeak(){_playId++;if(_audio){_audio.pause();_audio=null}try{speechSynthesis.cancel()}catch(e){}}
+async function _secMsGec(){const token="6A5AA1D4EAFF4E9FB37E23D68491D6F4";let ticks=(Date.now()/1000+11644473600)*1e7;ticks-=ticks%3e9;
+ const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ticks.toFixed(0)+token));
+ return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()}
+function _xmlEsc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+async function _edgeTTS(text,voice){const gec=await _secMsGec();
+ const cid=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ const url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+cid+"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
+ return await new Promise((resolve,reject)=>{const ws=new WebSocket(url);ws.binaryType="arraybuffer";const chunks=[];let done=false;
+  const timer=setTimeout(()=>fin(new Error("timeout")),20000);
+  function fin(e,v){if(done)return;done=true;clearTimeout(timer);try{ws.close()}catch(_){}e?reject(e):resolve(v)}
+  ws.onopen=()=>{const ts=new Date().toISOString();
+   ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
+   const ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+voice.slice(0,5)+"'><voice name='"+voice+"'><prosody pitch='+0Hz' rate='-5%' volume='+0%'>"+_xmlEsc(text)+"</prosody></voice></speak>";
+   ws.send("X-RequestId:"+cid+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml)};
+  ws.onmessage=ev=>{if(typeof ev.data==="string"){if(ev.data.includes("Path:turn.end"))chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("no audio"))}
+   else{const buf=new Uint8Array(ev.data),hl=(buf[0]<<8)|buf[1],hdr=new TextDecoder().decode(buf.slice(2,2+hl));if(hdr.includes("Path:audio"))chunks.push(buf.slice(2+hl))}};
+  ws.onerror=()=>fin(new Error("ws error"));ws.onclose=()=>chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("closed"))})}
+function _gttsUrls(text,lang){const parts=[];let rest=text;
+ while(rest.length>160){let cut=Math.max(rest.lastIndexOf("،",160),rest.lastIndexOf(",",160),rest.lastIndexOf(" ",160));if(cut<40)cut=160;parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim()}
+ if(rest)parts.push(rest);
+ return parts.map(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q))}
+function _chunks(text){return text.replace(/\s+/g," ").match(/[^.!؟?؛]+[.!؟?؛]?/g)?.map(t=>t.trim()).filter(Boolean)||[text]}
+async function speak(text,lang){stopSpeak();const id=_playId;lang=(lang||"ar-EG").slice(0,2);
+ text=String(text).replace(/[ً-ٰٟ]/g,"").replace(/«|»/g,"");
+ const voice=lang==="en"?"en-US-AriaNeural":"ar-EG-SalmaNeural";
+ for(const part of _chunks(text)){if(id!==_playId)return;
+  let urls=null;const key=voice+"|"+part;
+  if(_audioCache.has(key))urls=_audioCache.get(key);
+  else if(!_neuralFail){try{const blob=await _edgeTTS(part,voice);urls=[URL.createObjectURL(blob)]}catch(e){_neuralFail=true}}
+  if(!urls)urls=_gttsUrls(part,lang);
+  if(_audioCache.size>60)_audioCache.delete(_audioCache.keys().next().value);
+  _audioCache.set(key,urls);
+  for(const url of urls){if(id!==_playId)return;
+   const ok=await new Promise(res=>{_audio=new Audio(url);_audio.playbackRate=.95;_audio.onended=()=>res(true);_audio.onerror=()=>res(false);_audio.play().catch(()=>res(false))});
+   if(!ok){/* آخر حل: صوت الجهاز عند انقطاع الإنترنت */
+    await new Promise(res=>{try{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="en"?"en-US":"ar-EG";u.rate=.88;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}}}}
 function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.35)}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#6c4cf1","#ffc93c","#2ec27e","#ff8ac2","#3aa7ff"];for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>رابعة ابتدائي • دروس قصيرة وممتعة</p></div>
 <div class="pills"><span class="pill">⭐ ${S.stars}</span><span class="pill">🪙 ${S.coins}</span><span class="pill">🔥 ${S.streak.count} يوم</span><span class="pill">⚡ ${S.xp}</span></div></div>`}
 function nav(){const items=[["home","🏠","الرئيسية"],["plan","📅","خطة اليوم"],["progress","🏆","تقدمي"],["parent","👨‍👩‍👦","ولي الأمر"]];
  $("#nav").innerHTML=items.map(i=>`<button class="${view===i[0]?"sel":""}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join("")}
-function go(v){view=v;cur=null;quiz=null;render();window.scrollTo(0,0)}
+function go(v){stopSpeak();view=v;cur=null;quiz=null;render();window.scrollTo(0,0)}
 function render(){nav();const app=$("#app");
  if(quiz)return renderQuiz(app);
  if(cur&&cur.lesson!==undefined)return renderLesson(app);
@@ -282,7 +352,7 @@ function render(){nav();const app=$("#app");
 function renderHome(app){touchDay();const totalDone=Object.keys(S.done).length,totalLessons=SUBJECTS.reduce((a,s)=>a+s.lessons.length,0);
  app.innerHTML=header()+`
  <section class="hero"><h2>أهلًا يا ${esc(S.name||"بطل")} ${S.avatar} 👋</h2>
- <p>كل يوم ٣ مهمات صغيرة بس، كل مهمة درس قصير و٥ أسئلة. اجمع النجوم والعملات وافتح الشارات. غلطت؟ عادي، هنشرح لك وتحاول تاني 💪</p>
+ <p>كل يوم ٣ مهمات صغيرة بس، كل مهمة درس قصير و١٠ أسئلة (٥ تدريب + ٥ شبه الامتحان). اجمع النجوم والعملات وافتح الشارات. غلطت؟ عادي، هنشرح لك وتحاول تاني 💪</p>
  <div class="nameRow"><input id="nm" placeholder="اسمك إيه يا بطل؟" value="${esc(S.name)}" maxlength="20">
  <div class="avatars">${["🦸","🦁","🚀","🐼","🦊","⭐"].map(a=>`<button class="${S.avatar===a?"sel":""}" onclick="setAvatar('${a}')">${a}</button>`).join("")}</div>
  <button class="btn" onclick="saveName()">احفظ اسمي ✅</button></div></section>
@@ -315,24 +385,38 @@ function renderSubject(app){const s=subj(cur.subject),p=subjProg(s);
  <span class="n">${d?"✓":i+1}</span><span><b>${l.t}</b><small>${d?"أحسنت! تقدر تعيده وتزوّد نجومك":"شرح بسيط + ٥ أسئلة"}</small></span>
  <span class="st">${d?"⭐".repeat(d.stars):"☆☆☆"}</span></button>`}).join("")}`}
 function openLesson(id,i){cur={subject:id,lesson:i};render();window.scrollTo(0,0)}
+function ytUrl(s,l){const q={arabic:"شرح درس "+l.t+" لغة عربية الصف الرابع الابتدائي الترم الأول منهج مصري",
+ english:"شرح "+l.t+" انجليزي الصف الرابع الابتدائي Connect منهج مصري",
+ math:"شرح درس "+l.t+" رياضيات الصف الرابع الابتدائي الترم الأول منهج مصري",
+ science:"شرح درس "+l.t+" علوم الصف الرابع الابتدائي الترم الأول منهج مصري",
+ social:"شرح درس "+l.t+" دراسات اجتماعية الصف الرابع الابتدائي الترم الأول منهج مصري"}[s.id]||("شرح "+l.t+" الصف الرابع الابتدائي");
+ return "https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
 function renderLesson(app){const s=subj(cur.subject),l=s.lessons[cur.lesson];
  app.innerHTML=header()+`<button class="btn ghost" onclick="openSubject('${s.id}')">⬅️ ${s.name}</button>
  <div class="card" style="margin-top:14px"><h2 style="margin-top:0;font-size:26px">${s.icon} ${l.t}</h2>
  <div class="explain">${l.ex}</div><div class="example">${l.eg}</div>
  <div class="row" style="margin-top:16px"><button class="voice" onclick="speakLesson()">🔊 اسمع الشرح</button>
  ${s.id==="english"?`<button class="voice" onclick="speakEnglish()">🔊 اسمع الإنجليزي</button>`:""}
+ <button class="voice" onclick="stopSpeak()">⏹️ وقّف الصوت</button>
+ <a class="yt" href="${ytUrl(s,l)}" target="_blank" rel="noopener">▶️ شاهد شرح الدرس على يوتيوب</a>
  <button class="btn green" onclick="startQuiz()">يلا الأسئلة 🎮</button></div>
- <p class="mut">٥ أسئلة بس. كل إجابة صح = ١٠ نقاط + عملة 🪙</p></div>`}
+ <p class="voiceNote">🔊 الصوت صوت طبيعي (سلمى) ويحتاج إنترنت؛ لو المتصفح رفضه ينتقل تلقائيًا لصوت طبيعي بديل. وزر يوتيوب يفتح شرح مدرس حقيقي لنفس الدرس — اختر أول فيديو شرح للصف الرابع.</p>
+ <p class="mut">١٠ أسئلة: ٥ تدريب + ٥ شبه الامتحان 📝. كل إجابة صح = ١٠ نقاط + عملة 🪙</p></div>`}
 function speakLesson(){const s=subj(cur.subject),l=s.lessons[cur.lesson];speak(l.t+". "+l.ex.replace(/«|»/g,""),"ar-EG")}
 function speakEnglish(){const s=subj(cur.subject),l=s.lessons[cur.lesson];const m=(l.ex+" "+l.eg).match(/[A-Za-z][A-Za-z' ]{2,}/g);speak(m?m.join(". "):l.t,"en-US")}
 function startQuiz(){const s=subj(cur.subject),l=s.lessons[cur.lesson];
- quiz={mode:"lesson",sid:s.id,li:cur.lesson,qs:l.qs.map((q,i)=>({...q,ref:s.id+"-"+cur.lesson+"-"+i})),idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+ const train=l.qs.map((q,i)=>({...q,kind:"train",ref:s.id+"-"+cur.lesson+"-"+i}));
+ const exam=(EXAM[s.id+"-"+cur.lesson]||[]).map((q,i)=>({...q,kind:"exam",ref:s.id+"-"+cur.lesson+"-"+(100+i)}));
+ quiz={mode:"lesson",sid:s.id,li:cur.lesson,qs:[...train,...exam].map(shuffleOpts),idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+function shuffleOpts(q){const order=q.opts.map((o,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ return{...q,opts:order.map(i=>q.opts[i]),a:order.indexOf(q.a)}}
 function startReview(){const refs=Object.keys(S.mistakes).slice(0,8);if(!refs.length)return;
- const qs=refs.map(r=>{const[a,b,c]=r.split("-");return{...subj(a).lessons[+b].qs[+c],ref:r}});
+ const qs=refs.map(r=>{const[a,b,c]=r.split("-");const src=+c>=100?(EXAM[a+"-"+b]||[])[+c-100]:subj(a).lessons[+b].qs[+c];return src?{...src,kind:+c>=100?"exam":"train",ref:r}:null}).filter(Boolean).map(shuffleOpts);
  quiz={mode:"review",qs,idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
 function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):null;
  app.innerHTML=header()+`<div class="card"><div class="row" style="justify-content:space-between">
  <b>${quiz.mode==="review"?"🔁 مراجعة الأخطاء":s.icon+" "+s.lessons[quiz.li].t}</b><span class="pill">سؤال ${quiz.idx+1} من ${quiz.qs.length}</span></div>
+ <div style="margin:10px 0"><span class="examTag">${q.kind==="exam"?"📝 سؤال شبه الامتحان":"🎮 سؤال تدريب"}</span></div>
  <div class="bar"><i style="width:${quiz.idx/quiz.qs.length*100}%"></i></div>
  <p class="qtext">${q.q}</p>
  <div class="row" style="margin-bottom:14px"><button class="voice" onclick="speakQ()">🔊 اسمع السؤال</button>
