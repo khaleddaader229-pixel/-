@@ -336,8 +336,18 @@ function nextLesson(s){const i=s.lessons.findIndex((l,j)=>!S.done[s.id+"-"+j]);r
 /* صوت طبيعي عصبي: سلمى (عربي مصري) / Aria (إنجليزي) — ليس صوت الجهاز الروبوتي.
    يعمل مباشرة في Edge؛ سفاري/كروم يرفضان الاتصال المباشر فينتقل تلقائيًا
    لصوت جوجل الطبيعي، وصوت الجهاز آخر حل فقط عند انقطاع الإنترنت. */
-let _audio=null,_playId=0,_neuralFail=false;const _audioCache=new Map();
-function stopSpeak(){_playId++;if(_audio){_audio.pause();_audio=null}try{speechSynthesis.cancel()}catch(e){}}
+let _audio=null,_playId=0,_neuralFail=false,_audioUnlocked=false,_utter=null;const _audioCache=new Map();
+const _isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const _isEdge=/Edg\//.test(navigator.userAgent);
+function _getAudio(){if(!_audio){_audio=new Audio();_audio.playsInline=true;_audio.preload="auto"}return _audio}
+/* iPhone/Safari: الصوت لا يعمل إلا إذا فُتح عنصر الصوت نفسه أثناء لمسة المستخدم.
+   نفتحه مع أول لمسة، وبعدها يقبل التشغيل حتى بعد جلب الصوت من الإنترنت. */
+function unlockAudio(){try{const a=_getAudio();if(_audioUnlocked)return;
+ a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+ const pr=a.play();if(pr)pr.then(()=>{a.pause();a.muted=false;_audioUnlocked=true}).catch(()=>{a.muted=false});
+ try{speechSynthesis.getVoices()}catch(e){}}catch(e){}}
+["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function stopSpeak(){_playId++;if(_audio){try{_audio.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}}
 async function _secMsGec(){const token="6A5AA1D4EAFF4E9FB37E23D68491D6F4";let ticks=(Date.now()/1000+11644473600)*1e7;ticks-=ticks%3e9;
  const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ticks.toFixed(0)+token));
  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()}
@@ -346,7 +356,7 @@ async function _edgeTTS(text,voice){const gec=await _secMsGec();
  const cid=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
  const url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+cid+"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
  return await new Promise((resolve,reject)=>{const ws=new WebSocket(url);ws.binaryType="arraybuffer";const chunks=[];let done=false;
-  const timer=setTimeout(()=>fin(new Error("timeout")),20000);
+  const timer=setTimeout(()=>fin(new Error("timeout")),7000);
   function fin(e,v){if(done)return;done=true;clearTimeout(timer);try{ws.close()}catch(_){}e?reject(e):resolve(v)}
   ws.onopen=()=>{const ts=new Date().toISOString();
    ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
@@ -358,22 +368,36 @@ async function _edgeTTS(text,voice){const gec=await _secMsGec();
 function _gttsUrls(text,lang){const parts=[];let rest=text;
  while(rest.length>160){let cut=Math.max(rest.lastIndexOf("،",160),rest.lastIndexOf(",",160),rest.lastIndexOf(" ",160));if(cut<40)cut=160;parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim()}
  if(rest)parts.push(rest);
- return parts.map(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q))}
+ return parts.flatMap(q=>["https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl="+lang+"&q="+encodeURIComponent(q),"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q)])}
 function _chunks(text){return text.replace(/\s+/g," ").match(/[^.!؟?؛]+[.!؟?؛]?/g)?.map(t=>t.trim()).filter(Boolean)||[text]}
+function _playUrl(url,id){return new Promise(res=>{if(id!==_playId)return res(true);
+ const a=_getAudio();let done=false;const fin=v=>{if(done)return;done=true;a.onended=a.onerror=null;res(v)};
+ a.onended=()=>fin(true);a.onerror=()=>fin(false);a.src=url;a.playbackRate=.95;
+ const pr=a.play();if(pr)pr.then(()=>{_audioUnlocked=true}).catch(()=>fin(false));
+ setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false)},4000)})}
+function _deviceSpeak(part,lang){return new Promise(res=>{try{
+ const u=new SpeechSynthesisUtterance(part);_utter=u;
+ u.lang=lang==="en"?"en-US":lang==="de"?"de-DE":"ar-EG";u.rate=.88;
+ const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));
+ if(v)u.voice=v;let done=false;const fin=()=>{if(done)return;done=true;res()};
+ u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);speechSynthesis.resume();
+ setTimeout(fin,Math.max(4000,part.length*220))}catch(e){res()}})}
 async function speak(text,lang){stopSpeak();const id=_playId;lang=(lang||"ar-EG").slice(0,2);
- text=String(text).replace(/[ً-ٰٟ]/g,"").replace(/«|»/g,"");
+ text=String(text).replace(/[ً-ٰٟ]/g,"").replace(/«|»/g,"").replace(/\s+/g," ").trim();
+ if(!text)return;
  const voice=lang==="en"?"en-US-AriaNeural":lang==="de"?"de-DE-KatjaNeural":"ar-EG-SalmaNeural";
  for(const part of _chunks(text)){if(id!==_playId)return;
   let urls=null;const key=voice+"|"+part;
   if(_audioCache.has(key))urls=_audioCache.get(key);
-  else if(!_neuralFail){try{const blob=await _edgeTTS(part,voice);urls=[URL.createObjectURL(blob)]}catch(e){_neuralFail=true}}
+  /* الصوت العصبي المباشر مرفوض في سفاري/كروم وانتظاره يضيّع إذن التشغيل على آيفون،
+     فنستخدمه في Edge فقط، وغيره يذهب مباشرة لصوت جوجل الطبيعي. */
+  else if(_isEdge&&!_neuralFail){try{const blob=await _edgeTTS(part,voice);urls=[URL.createObjectURL(blob)]}catch(e){_neuralFail=true}}
   if(!urls)urls=_gttsUrls(part,lang);
-  if(_audioCache.size>60)_audioCache.delete(_audioCache.keys().next().value);
+  if(_audioCache.size>80)_audioCache.delete(_audioCache.keys().next().value);
   _audioCache.set(key,urls);
-  for(const url of urls){if(id!==_playId)return;
-   const ok=await new Promise(res=>{_audio=new Audio(url);_audio.playbackRate=.95;_audio.onended=()=>res(true);_audio.onerror=()=>res(false);_audio.play().catch(()=>res(false))});
-   if(!ok){/* آخر حل: صوت الجهاز عند انقطاع الإنترنت */
-    await new Promise(res=>{try{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="en"?"en-US":lang==="de"?"de-DE":"ar-EG";u.rate=.88;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}}}}
+  let played=false;
+  for(const url of urls){if(id!==_playId)return;if(await _playUrl(url,id)){played=true;break}}
+  if(!played&&id===_playId)await _deviceSpeak(part,lang)}}
 function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.35)}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#6c4cf1","#ffc93c","#2ec27e","#ff8ac2","#3aa7ff"];for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>${esc(S.name)} • رابعة ابتدائي • نفس المنهج، تقدم منفصل</p></div>
@@ -426,17 +450,9 @@ function renderSubject(app){const s=subj(cur.subject),p=subjProg(s);
  <span class="n">${d?"✓":i+1}</span><span><b>${l.t}</b><small>${d?"أحسنت! تقدر تعيده وتزوّد نجومك":"شرح بالصوت + أسئلة شبه الامتحان"}</small></span>
  <span class="st">${d?"⭐".repeat(d.stars):"☆☆☆"}</span></button>`}).join("")}`}
 function openLesson(id,i){cur={subject:id,lesson:i};render();window.scrollTo(0,0)}
-function ytUrl(s,l){const q={arabic:"شرح درس "+l.t+" لغة عربية الصف الرابع الابتدائي الترم الأول منهج مصري",
- english:"شرح "+l.t+" انجليزي الصف الرابع الابتدائي Connect منهج مصري",
- math:"شرح درس "+l.t+" رياضيات الصف الرابع الابتدائي الترم الأول منهج مصري",
- science:"شرح درس "+l.t+" علوم الصف الرابع الابتدائي الترم الأول منهج مصري",
- social:"شرح درس "+l.t+" دراسات اجتماعية الصف الرابع الابتدائي الترم الأول منهج مصري",
- reading:"تعليم القراءة للأطفال "+l.t+" تأسيس قراءة عربي",
- religion:"شرح درس "+l.t+" تربية دينية إسلامية الصف الرابع الابتدائي منهج مصري",
- englishal:"شرح "+l.t+" English advanced level grade 4",
- ict:"شرح "+l.t+" ICT الصف الرابع الابتدائي منهج مصري",
- german:"شرح "+l.t+" لغة ألمانية للأطفال Deutsch"}[s.id]||("شرح "+l.t+" الصف الرابع الابتدائي");
- return "https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
+/* فيديو شرح محدد لكل درس (watch مباشرة، ليس بحثًا ولا ريلز) */
+const YT={"reading": ["1QsKTlYHOOg", "kicRFrKIqGc", "ieCfMCT6rc8", "v4mjKiJhlws", "8ut2aom6bMk"], "arabic": ["o6n_Wow_FDI", "bWkoSk7NUR4", "f7hkTcvIU7g", "e6Z82DSb3GY", "1l0Y1L5cQIc", "CSV676q6RDg", "KSBTugbAgPo", "Efn4qaRIa-8", "gm39wu42YYc", "-u-HkqtGQuM", "xXPkN0h8L8g"], "religion": ["eTtrcgaOmTA", "cK1eQ7-UuOE", "q3uk0w2CU9g", "9GRFDROdvr4", "sz04rZxudmo", "XIXRvjBL7VA", "kI1gCGsP-eQ", "o65Fq6q7q18", "ijDA5vZ2yfE", "kxJ10eVMFm0", "aFpML0PZRvE"], "english": ["XTAeBAcckW4", "VWzcrxTHxWc", "Pl5UOJ9Xm_Y", "Sk4buEHTVYk", "tl1JztjX4Uc", "Nl0E-868EDA", "VX9O3QNeBTk", "dBKrpxNgNtw", "oRPEhmhEf7E", "4iL0JKmvqYs", "32ucvYGIa1U"], "math": ["IhJRBqSOA_g", "Um2KAxsYMnk", "3m6KoAQjcX8", "ZRUlRIzYeZg", "T0aapI--Mg4", "29r7LrlovMU", "Um2KAxsYMnk", "y68bVbyYk-Y", "T0aapI--Mg4", "3m6KoAQjcX8", "3PdNqbR6oOk", "RK_1tilCTxc", "GvLyZdMuO0o"], "science": ["a1B44KwehD4", "GtTL7SHzaRc", "y8_O8oWqLio", "fjIuAVF9vPE", "ItVNbWWTNk0", "cvn0J8BRD-c", "BGb0nOc2xxc", "qXVFfaiPQmo", "pkk1vVV4tic", "3UTx1nL3bZE", "S3bRQvy95uI", "d9EtDebx7KU", "Ge61seSOtjo"], "social": ["UJqpk1_Y9Bk", "w2LcuLeXPhE", "Y0kVSUgSkZQ", "6Zwgke8khAA", "rNdjhYN4pNU", "HfxKdfQatBg", "qwc_5_kAPcQ", "U4fvrHO8YC8", "hbEv9OyXbXM", "Ov-pMCRcMWs", "xOGrhhA-2G0"], "englishal": ["H4mXPkhntyw", "O-Vzq-HPu4Y", "yrAd5E5F4MI", "tx8oMO1iC_U", "4udrqxWMjx8", "4udrqxWMjx8", "PMaD94NKKck", "VbduJl88Gh0", "YQ1RFOpEjO4", "Izd8dHdpDNI"], "ict": ["u7xsIy1OBoM", "Z05SCCXELc0", "6J2ppYZsYl0", "vBxD8XgR6Z4", "jTcrXnLq9co", "NrzRNBjgV9g", "4PScKzfuwNY", "PmKTyXwvIP8", "8yMUUFHhUFM", "KbAuGZm6lVA", "hOcRO2dteJM"], "german": ["_d3nA6wPmW4", "5kvA0Chw8bw", "xGrJOqaS1TY", "2LsR3X--xTw", "tPjtFP3o1hw", "XxVS0rqyE3s", "6l3OowgUGRg", "D4DVnSw12OM", "XsBHllFA97A", "yXn-rxYuT2c"]};
+function ytUrl(s,i){const id=(YT[s.id]||[])[i];return id?"https://www.youtube.com/watch?v="+id:"https://www.youtube.com/"}
 function subjLang(s){return s.id==="german"?"de-DE":(s.id==="english"||s.id==="englishal"||s.id==="ict")?"en-US":"ar-EG"}
 function toggleAutoRead(){S.autoRead=!S.autoRead;save();if(!S.autoRead)stopSpeak();render()}
 function renderLesson(app){const s=subj(cur.subject),l=s.lessons[cur.lesson];
@@ -446,9 +462,9 @@ function renderLesson(app){const s=subj(cur.subject),l=s.lessons[cur.lesson];
  <div class="row" style="margin-top:16px"><button class="voice" onclick="speakLesson()">🔊 اسمع الشرح</button>
  ${s.id!=="arabic"&&s.id!=="reading"&&s.id!=="religion"?`<button class="voice" onclick="speakEnglish()">🔊 اسمع الكلمات الأجنبية</button>`:""}
  <button class="voice" onclick="stopSpeak()">⏹️ وقّف الصوت</button>
- <a class="yt" href="${ytUrl(s,l)}" target="_blank" rel="noopener">▶️ شاهد شرح الدرس على يوتيوب</a>
+ <a class="yt" href="${ytUrl(s,cur.lesson)}" target="_blank" rel="noopener">▶️ شاهد شرح نفس الدرس على يوتيوب</a>
  <button class="btn green" onclick="startQuiz()">يلا الأسئلة 🎮</button></div>
- <p class="voiceNote">🔊 الصوت هيقرأ الدرس والأسئلة والاختيارات تلقائيًا (تقدر تقفله من الرئيسية). الصوت طبيعي ويحتاج إنترنت؛ لو المتصفح رفضه ينتقل تلقائيًا لصوت طبيعي بديل. وزر يوتيوب يفتح شرح مدرس حقيقي لنفس الدرس — اختر أول فيديو شرح للصف الرابع.</p>
+ <p class="voiceNote">🔊 الصوت هيقرأ الدرس والأسئلة والاختيارات تلقائيًا (تقدر تقفله من الرئيسية). الصوت طبيعي ويحتاج إنترنت، ولو ما اشتغلش اضغط «اسمع الشرح». وزر يوتيوب يفتح فيديو شرح نفس الدرس مباشرة.</p>
  <p class="mut">أسئلة شبه الامتحان 📝 بالصوت. كل إجابة صح = ١٠ نقاط + عملة 🪙</p></div>`;
  if(S.autoRead)setTimeout(()=>{if(cur&&cur.lesson!==undefined)speakLesson()},400)}
 function speakLesson(){const s=subj(cur.subject),l=s.lessons[cur.lesson];speak(l.t+". "+l.ex.replace(/«|»/g,"")+". "+l.eg.replace(/«|»/g,""),"ar-EG")}
