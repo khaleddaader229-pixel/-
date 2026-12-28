@@ -77,6 +77,48 @@ h2.title{text-align:center;font-size:32px;margin:14px 0 4px}
 .vid a{display:inline-block;margin-top:10px;background:#ff0033;color:#fff;text-decoration:none;font-weight:900;font-size:19px;border-radius:999px;padding:10px 24px}
 .rainbow{height:14px;border-radius:999px;background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#9775fa);background-size:200% 100%;animation:rb 3s linear infinite;margin:10px 0}
 @keyframes rb{to{background-position:200% 0}}
+
+/* ===== أنشطة وقرآن هاجر ===== */
+.qhead{position:relative;overflow:hidden;background:linear-gradient(180deg,#123c2b,#1e7a4f);color:#fff;border-radius:30px;padding:24px 12px 18px;text-align:center;box-shadow:0 8px 22px #123c2b33}
+.qhead .mosque{font-size:84px;line-height:1.1;animation:bob 2.6s ease-in-out infinite;display:block}
+.qhead h2{margin:4px 0;font-size:34px}.qhead p{margin:2px 0;font-size:19px;opacity:.95}
+.qstar{position:absolute;font-size:24px;animation:twinkle 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+.surahgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.surah{border:0;border-radius:28px;background:#fff;padding:20px 8px 16px;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 #1e7a4f33,0 10px 18px #0001;transition:transform .12s}
+.surah:active{transform:scale(.94)}.surah .e{font-size:52px;display:block;animation:floaty 2.8s ease-in-out infinite}
+.surah .t{font-size:27px;font-weight:900;color:#14532d;display:block}.surah .s{font-size:16px;color:#7a5c8f}
+.ayah{background:#fffdf4;border:3px solid #f2d492;border-radius:26px;padding:20px 14px;margin:14px 0;text-align:center;cursor:pointer;box-shadow:0 6px 16px #0001;transition:all .25s;width:100%;font-family:inherit}
+.ayah .txt{font-size:34px;line-height:1.9;font-weight:700;color:#23402f;display:block}
+.ayah .num{display:inline-block;background:#1e7a4f;color:#fff;border-radius:999px;padding:3px 16px;font-size:17px;font-weight:900;margin-bottom:6px}
+.ayah.active{border-color:#2ec27e;background:#eafff3;transform:scale(1.035);box-shadow:0 0 0 6px #2ec27e33,0 12px 26px #1e7a4f33}
+.ayah.active .txt{animation:ayahPulse 1.2s ease-in-out infinite}
+@keyframes ayahPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.ayah.done{border-color:#2ec27e}.qbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.say.quran{background:#1e7a4f;box-shadow:0 6px 0 #14532d}.say.stop{background:#e63946;box-shadow:0 6px 0 #a41623}
+.dots{text-align:center;font-size:22px;letter-spacing:4px}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.palette{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+.swatch{width:62px;height:62px;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 12px #0003;cursor:pointer}
+.swatch.sel{outline:5px solid #4a2b5c;transform:scale(1.15)}
+.paintbox{background:#fff;border-radius:30px;padding:16px;text-align:center;box-shadow:0 8px 22px #0001}
+.paintbox svg{width:min(78vw,340px);height:auto;cursor:pointer;animation:floaty 3s ease-in-out infinite}
+.countobjs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0}
+.countobj{font-size:76px;background:#fff;border:0;border-radius:26px;padding:14px 18px;cursor:pointer;box-shadow:0 6px 16px #0001;animation:floaty 2.6s ease-in-out infinite}
+.countobj.counted{opacity:.35;transform:scale(.82);animation:none}
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.memcard{font-size:64px;background:linear-gradient(135deg,#9775fa,#ff8ac2);border:0;border-radius:26px;padding:26px 4px;cursor:pointer;box-shadow:0 6px 0 #0002;min-height:118px}
+.memcard.open{background:#fff;animation:pop .45s}.memcard.matched{background:#eafff3;outline:4px solid #2ec27e}
+.choice2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin-top:18px}
+.choice2 button{background:#fff;border:4px solid transparent;border-radius:28px;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px #0001;padding:18px 4px}
+.choice2 button.good{border-color:#2ec27e;background:#eafff3}.choice2 button.bad{opacity:.5}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.basket{border:0;border-radius:26px;color:#fff;font-family:inherit;font-size:22px;font-weight:900;padding:20px 4px;cursor:pointer;box-shadow:0 6px 0 #0002}
+.basket .e{font-size:54px;display:block}
+.bubbles{position:relative;min-height:430px;overflow:hidden;background:linear-gradient(180deg,#bdeaff,#fff7d6);border-radius:30px;margin-top:14px}
+.bubble{position:absolute;width:88px;height:88px;border-radius:50%;border:4px solid #ffffffcc;background:#ffffff55;font-size:42px;font-weight:900;color:#1c7ed6;cursor:pointer;box-shadow:inset -10px -12px 18px #ffffff88,0 6px 14px #0001;animation:bubbleFloat 3s ease-in-out infinite;font-family:inherit}
+@keyframes bubbleFloat{0%,100%{transform:translateY(8px)}50%{transform:translateY(-16px)}}
+.move .e{animation:dance 1.8s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -123,10 +165,29 @@ const VIDEOS=[
 {e:"١٢٣",t:"أغنية الأرقام عربي",id:"Ke1Gb6_nxMg"}
 ];
 const ENMAP={"قطة":"Cat","كلب":"Dog","بقرة":"Cow","خروف":"Sheep","بطة":"Duck","دجاجة":"Chicken","حصان":"Horse","أسد":"Lion","فيل":"Elephant","ضفدع":"Frog","عصفور":"Bird","سمكة":"Fish","هاجر":"Hajar"};
+
+/* ===== قرآن هاجر: سور قصيرة، آية آية، اسمعي وكرّري ===== */
+const SURAHS=[
+{n:1,t:"الفاتحة",e:"🌙",ayahs:["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَٰنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]},
+{n:112,t:"الإخلاص",e:"⭐",ayahs:["قُلْ هُوَ اللَّهُ أَحَدٌ","اللَّهُ الصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"]},
+{n:113,t:"الفلق",e:"🌅",ayahs:["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","مِن شَرِّ مَا خَلَقَ","وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ"]},
+{n:114,t:"الناس",e:"💛",ayahs:["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","إِلَٰهِ النَّاسِ","مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"]},
+{n:108,t:"الكوثر",e:"💧",ayahs:["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَانْحَرْ","إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"]},
+{n:103,t:"العصر",e:"⏰",ayahs:["وَالْعَصْرِ","إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"]}
+];
+const ACTS=[
+{id:"paint",e:"🎨",t:"تلوين",s:"لوّني الصورة",c:"#ff6b6b"},
+{id:"count",e:"🍎",t:"عدّي والمسِي",s:"Count with me",c:"#2ec27e"},
+{id:"memory",e:"🃏",t:"طابقي الصورة",s:"Memory game",c:"#9775fa"},
+{id:"bigsmall",e:"🐘",t:"كبير وصغير",s:"Big & Small",c:"#3aa7ff"},
+{id:"sort",e:"🧺",t:"فرز الألوان",s:"Sort the colors",c:"#f76707"},
+{id:"move",e:"💃",t:"حركة ورقص",s:"Move & dance",c:"#e64980"},
+{id:"bubbles",e:"🫧",t:"فقاعات الحروف",s:"Pop the bubbles",c:"#15aabf"}
+];
 function enWord(c,it){if(c.id==="en")return it[1];if(c.id==="animal")return ENMAP[it[0]]||"";if(c.id==="num")return (it[1].split("•")[1]||"").trim();if(ENMAP[it[0]])return ENMAP[it[0]];return /[A-Za-z]/.test(it[1])?it[1]:""}
 function arWord(c,it){if(c.id==="num")return it[1].split("•")[0].trim();return it[0]}
 let stars=+(localStorage.getItem("hajar-stars")||0);
-let view="home",cat=null,idx=0,quiz=null;
+let view="home",cat=null,idx=0,quiz=null,surah=null,ayahIdx=0,quranRepeat=1,actId=null,actState=null;
 const $=s=>document.querySelector(s);
 function saveStars(){localStorage.setItem("hajar-stars",stars)}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -200,6 +261,9 @@ function render(){const app=$("#app");
   `<button class="cat" style="background:${c.c}" onclick="openCat('${c.id}')"><span class="e">${c.e}</span><span class="t">${c.t}</span><span class="s">${c.s}</span></button>`).join("")}
   <button class="cat" style="background:#ff922b" onclick="go('songs')"><span class="e">🎵</span><span class="t">أغاني</span><span class="s">غنّي معايا</span></button>
   <button class="cat" style="background:#ff0033" onclick="go('videos')"><span class="e">📺</span><span class="t">فيديوهات وأغاني</span><span class="s">Watch & Sing 🎵</span></button>
+
+   <button class="cat" style="background:#1e7a4f" onclick="go('quran')"><span class="e">📖</span><span class="t">قرآن هاجر</span><span class="s">اسمعي وكرّري 🌙</span></button>
+   <button class="cat" style="background:#ff922b" onclick="go('activities')"><span class="e">🎨</span><span class="t">أنشطة ولعب</span><span class="s">تلوين وعدّ ورقص</span></button>
   <button class="cat" style="background:#9775fa" onclick="startQuiz()"><span class="e">🎮</span><span class="t">لعبة فين؟</span><span class="s">اسمعي واختاري</span></button>
   </div>
   <div style="text-align:center;margin-top:20px"><button class="back" onclick="go('parent')">👨‍👩‍👧 دليل ماما وبابا</button></div>
@@ -238,19 +302,39 @@ function render(){const app=$("#app");
    <span class="e">${o[2]}</span><span class="w">${esc(o[0])}</span><span class="w2" dir="ltr">${esc(enWord(q.cat,o))}</span></button>`).join("")}</div>
   <div style="text-align:center;margin-top:16px"><span class="stars">⭐ ${stars} نجمة</span></div>
   <div style="text-align:center;margin-top:16px"><button class="back" style="font-size:20px" onclick="go('home')">⬅️ خروج من اللعبة ورجوع للدروس</button></div>`;return}
+
+  if(view==="quran"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+   <div class="qhead"><span class="qstar" style="top:14px;right:22px">⭐</span><span class="qstar" style="top:34px;left:26px;animation-delay:-.7s">✨</span><span class="qstar" style="bottom:18px;right:44px;animation-delay:-1.2s">🌙</span>
+   <span class="mosque">🕌</span><h2>📖 قرآن هاجر</h2><p>اختاري سورة، اسمعي الآية وكرّري وراها 💚</p></div>
+   <div class="surahgrid">${SURAHS.map((x,i)=>`<button class="surah" onclick="openSurah(${i})"><span class="e">${x.e}</span><span class="t">سورة ${x.t}</span><span class="s">${x.ayahs.length} آيات • آية آية</span></button>`).join("")}</div>
+   <p class="foot">التلاوة بصوت مشاري راشد العفاسي • تحتاج إنترنت</p>`;return}
+  if(view==="surah"){const x=surah;app.innerHTML=`<button class="back" onclick="go('quran')">⬅️ كل السور</button>
+   <div class="qhead"><span class="qstar" style="top:14px;right:22px">⭐</span><span class="qstar" style="top:30px;left:26px;animation-delay:-.8s">✨</span>
+   <span class="mosque">${x.e}</span><h2>سورة ${x.t}</h2><p>المسي أي آية واسمعيها، وبعدين كرّري يا هاجر 💚</p></div>
+   <div class="qbar"><button class="say quran" onclick="playSurahAll()">▶️ اسمعي السورة كلها</button>
+   <button class="say both" onclick="toggleQuranRepeat()">${quranRepeat===3?"🔁 التكرار: ٣ مرات":"🔁 التكرار: مرة واحدة"}</button>
+   <button class="say stop" onclick="stopQuran()">⏹️ وقّفي</button></div>
+   <div class="dots" id="qdots">${x.ayahs.map((a,i)=>i<ayahIdx?"⭐":"○").join("")}</div>
+   <div class="praise" id="qmsg"></div>
+   ${x.ayahs.map((a,i)=>`<button class="ayah" id="ayah${i}" onclick="playAyahTap(${i})"><span class="num">آية ${i+1} 🔊</span><span class="txt">${a}</span></button>`).join("")}
+   <div style="text-align:center"><button class="back" onclick="go('quran')">⬅️ رجوع للسور</button></div>`;return}
+  if(view==="activities"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+   <h2 class="title">🎨 أنشطة هاجر</h2><p class="hint">اختاري نشاط والعبِي وتعلّمي 🌈</p><div class="rainbow"></div>
+   <div class="actgrid">${ACTS.map(a=>`<button class="cat" style="background:${a.c}" onclick="startAct('${a.id}')"><span class="e">${a.e}</span><span class="t">${a.t}</span><span class="s">${a.s}</span></button>`).join("")}</div>`;return}
+  if(view==="act"){app.innerHTML=actHTML();return}
  if(view==="parent"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
   <h2 class="title">👨‍👩‍👧 دليل ماما وبابا</h2><div class="parent">
   <h3>إزاي تلعبوا؟</h3>
   <p>١٠–١٥ دقيقة بس في اليوم، واقعدوا جنبها. كل بطاقة: تلمس، تسمع، وتكرر بصوت عالٍ. لو نطقت أي صوت قريب شجعوها فورًا «برافو» وصفقوا. ما تصححوش بقسوة، قولوا الكلمة الصح بابتسامة وخلوها تكرر.</p>
   <h3>خطة أسبوع بسيطة</h3>
-  <p>السبت: ألوان وحيوانات • الأحد: حروف عربي (٥ بس) • الاثنين: أرقام وجسمي • الثلاثاء: English Letters (٥) • الأربعاء: عائلتي وكلماتي • الخميس: أشكال وأكل • الجمعة: أغاني ولعبة فين؟</p>
+  <p>السبت: ألوان وحيوانات • الأحد: حروف عربي (٥ بس) • الاثنين: أرقام وجسمي • الثلاثاء: English Letters (٥) • الأربعاء: عائلتي وكلماتي • الخميس: أشكال وأكل وأنشطة تلوين وعدّ • الجمعة: أغاني ولعبة فين؟ وكل يوم آية واحدة من «قرآن هاجر» تسمعها وتكررها ٣ مرات.</p>
   <h3>بره الشاشة أهم</h3>
   <p>سمّوا الحاجات الحقيقية طول اليوم: «دي تفاحة حمراء»، عدّوا السلالم، غنّوا الأغاني، اقرأوا قصة مصورة قبل النوم، والعبوا «فين الأنف؟» على جسمها. الكلام معاها هو أقوى معلم.</p>
   <h3>ملحوظة</h3>
   <p>ده برنامج تأسيسي باللعب لأصوات وكلمات عمر ٣ سنوات بالعربي والإنجليزي، مش بديل عن حضانة أو متابعة نمو. لو تأخر الكلام ملحوظ، استشيروا طبيب أطفال أو أخصائي تخاطب.</p>
   </div>`;return}
 }
-function go(v){stopSpeak();view=v;render();window.scrollTo(0,0)}
+function go(v){stopSpeak();if(window.stopQuran)stopQuran();view=v;render();window.scrollTo(0,0)}
 function openCat(id){cat=CATS.find(c=>c.id===id);idx=0;view="cat";render();window.scrollTo(0,0);setTimeout(sayItem,350)}
 function itemText(c,it){
  if(c.id==="ar")return `حرف ${it[0]}. ${it[1]}. كرري: ${it[1]}`;
@@ -289,6 +373,162 @@ function answer(i){if(quiz.done)return;const o=quiz.opts[i],el=$("#opt"+i);
   speak(`${praise().replace(/[🎉⭐🌈🎈]/g,"")} دي ${o[0]}`,"ar");
   setTimeout(()=>{newQuiz();render();askQuiz()},2600)}
  else{el.classList.add("bad");beep(false);speak(`دي ${o[0]}. دوري تاني، فين ${quiz.target[0]}؟`,"ar")}}
+/* ===== قرآن: تلاوة حقيقية آية آية ===== */
+let _qAudio=null,_qSeq=0;
+function stopQuran(){_qSeq++;if(_qAudio)try{_qAudio.pause()}catch(e){}document.querySelectorAll(".ayah.active").forEach(e=>e.classList.remove("active"))}
+window.stopQuran=stopQuran;
+function openSurah(i){stopSpeak();stopQuran();surah=SURAHS[i];ayahIdx=0;view="surah";render();window.scrollTo(0,0);
+ setTimeout(()=>speak(`سورة ${surah.t}. اسمعي وكرري يا هاجر`,"ar"),350)}
+function toggleQuranRepeat(){quranRepeat=quranRepeat===3?1:3;render();
+ speak(quranRepeat===3?"هنكرر كل آية ثلاث مرات":"هنسمع كل آية مرة واحدة","ar")}
+function _ayahUrls(s,a){const ss=String(s).padStart(3,"0"),aa=String(a).padStart(3,"0");
+ return[`https://everyayah.com/data/Alafasy_128kbps/${ss}${aa}.mp3`,
+        `https://verse.mp3quran.net/arabic/mishary_alafasy/128/${ss}${aa}.mp3`]}
+function _playQuranUrl(url,seq){return new Promise(res=>{
+ if(seq!==_qSeq)return res(false);
+ if(!_qAudio){_qAudio=new Audio();_qAudio.playsInline=true;_qAudio.preload="auto"}
+ const a=_qAudio;let done=false;const fin=v=>{if(done)return;done=true;a.onended=a.onerror=null;res(v)};
+ a.onended=()=>fin(true);a.onerror=()=>fin(false);a.muted=false;a.volume=1;a.playbackRate=1;a.src=url;
+ const pr=a.play();if(pr)pr.catch(()=>fin(false));
+ setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false)},6000)})}
+async function playAyah(i,seq){
+ ayahIdx=i;document.querySelectorAll(".ayah").forEach((e,j)=>{e.classList.toggle("active",j===i);if(j<i)e.classList.add("done")});
+ const dots=$("#qdots");if(dots)dots.textContent=surah.ayahs.map((a,j)=>j<i?"⭐":j===i?"🌙":"○").join("");
+ const el=$("#ayah"+i);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+ for(const url of _ayahUrls(surah.n,i+1)){if(seq!==_qSeq)return false;
+  if(await _playQuranUrl(url,seq))return true}
+ return false}
+async function playAyahTap(i){stopSpeak();stopQuran();const seq=_qSeq;
+ const ok=await playAyah(i,seq);if(seq!==_qSeq)return;
+ const msg=$("#qmsg");
+ if(ok){if(msg)msg.textContent="🎤 كرّري يا هاجر";beep(true);
+  await speak("كرري يا هاجر","ar")}
+ else if(msg)msg.textContent="⚠️ الصوت محتاج إنترنت، جرّبي تاني"}
+async function playSurahAll(){stopSpeak();stopQuran();const seq=_qSeq;const msg=$("#qmsg");
+ if(msg)msg.textContent="🌙 اسمعي وكرّري ورا كل آية";
+ for(let i=0;i<surah.ayahs.length;i++){
+  for(let r=0;r<quranRepeat;r++){if(seq!==_qSeq)return;
+   const ok=await playAyah(i,seq);if(seq!==_qSeq)return;
+   if(!ok){if(msg)msg.textContent="⚠️ الصوت محتاج إنترنت، جرّبي تاني";return}
+   await new Promise(res=>setTimeout(res,900))}}
+ if(seq!==_qSeq)return;ayahIdx=surah.ayahs.length;
+ document.querySelectorAll(".ayah").forEach(e=>{e.classList.remove("active");e.classList.add("done")});
+ const dots=$("#qdots");if(dots)dots.textContent=surah.ayahs.map(()=>"⭐").join("");
+ stars+=3;saveStars();confetti();beep(true);
+ if(msg)msg.textContent=`🎉 برافو يا هاجر! سمعتي سورة ${surah.t} كلها ⭐⭐⭐`;
+ speak(`برافو يا هاجر. سمعتي سورة ${surah.t} كلها`,"ar")}
+
+/* ===== أنشطة هاجر ===== */
+const PAINT_COLORS=[["أحمر","Red","#e63946"],["أزرق","Blue","#1c7ed6"],["أصفر","Yellow","#ffd43b"],["أخضر","Green","#2ec27e"],["وردي","Pink","#ff8ac2"],["برتقالي","Orange","#f76707"],["بنفسجي","Purple","#845ef7"],["بني","Brown","#a0522d"]];
+const PAINT_PICS=[["sun","☀️","شمس"],["apple","🍎","تفاحة"],["fish","🐠","سمكة"],["flower","🌸","وردة"],["butterfly","🦋","فراشة"],["house","🏠","بيت"]];
+function paintSvg(id,color){
+ const f=`fill="${color}" stroke="#4a2b5c" stroke-width="5" stroke-linejoin="round"`;
+ if(id==="sun")return`<svg viewBox="0 0 200 200"><g stroke="#f2b705" stroke-width="10" stroke-linecap="round"><line x1="100" y1="8" x2="100" y2="34"/><line x1="100" y1="166" x2="100" y2="192"/><line x1="8" y1="100" x2="34" y2="100"/><line x1="166" y1="100" x2="192" y2="100"/><line x1="35" y1="35" x2="53" y2="53"/><line x1="147" y1="147" x2="165" y2="165"/><line x1="165" y1="35" x2="147" y2="53"/><line x1="53" y1="147" x2="35" y2="165"/></g><circle cx="100" cy="100" r="58" ${f}/><circle cx="82" cy="92" r="6" fill="#4a2b5c"/><circle cx="118" cy="92" r="6" fill="#4a2b5c"/><path d="M78 116 Q100 136 122 116" fill="none" stroke="#4a2b5c" stroke-width="6" stroke-linecap="round"/></svg>`;
+ if(id==="apple")return`<svg viewBox="0 0 200 200"><path d="M100 52 C86 30 58 30 44 52 C26 80 44 150 72 164 C86 171 94 164 100 164 C106 164 114 171 128 164 C156 150 174 80 156 52 C142 30 114 30 100 52Z" ${f}/><path d="M100 50 C100 34 108 24 120 18" fill="none" stroke="#7a4a21" stroke-width="8" stroke-linecap="round"/><ellipse cx="132" cy="34" rx="24" ry="13" fill="#2ec27e" stroke="#4a2b5c" stroke-width="4" transform="rotate(-24 132 34)"/><circle cx="76" cy="92" r="6" fill="#4a2b5c"/><circle cx="124" cy="92" r="6" fill="#4a2b5c"/><path d="M82 116 Q100 132 118 116" fill="none" stroke="#4a2b5c" stroke-width="6" stroke-linecap="round"/></svg>`;
+ if(id==="fish")return`<svg viewBox="0 0 220 200"><path d="M18 100 C58 42 128 34 168 100 C128 166 58 158 18 100Z" ${f}/><path d="M164 100 L208 58 L202 100 L208 142Z" ${f}/><circle cx="58" cy="88" r="8" fill="#fff" stroke="#4a2b5c" stroke-width="4"/><circle cx="58" cy="88" r="3.5" fill="#4a2b5c"/><path d="M34 112 Q48 122 62 112" fill="none" stroke="#4a2b5c" stroke-width="5" stroke-linecap="round"/><circle cx="118" cy="76" r="9" fill="#ffffff88"/><circle cx="138" cy="112" r="12" fill="#ffffff88"/></svg>`;
+ if(id==="flower")return`<svg viewBox="0 0 200 210"><path d="M100 118 L100 196" stroke="#2ec27e" stroke-width="10" stroke-linecap="round"/><ellipse cx="72" cy="164" rx="26" ry="13" fill="#2ec27e" stroke="#4a2b5c" stroke-width="4" transform="rotate(-28 72 164)"/><g ${f}><circle cx="100" cy="38" r="30"/><circle cx="58" cy="68" r="30"/><circle cx="142" cy="68" r="30"/><circle cx="72" cy="108" r="30"/><circle cx="128" cy="108" r="30"/></g><circle cx="100" cy="78" r="27" fill="#ffd43b" stroke="#4a2b5c" stroke-width="5"/><circle cx="91" cy="74" r="4" fill="#4a2b5c"/><circle cx="109" cy="74" r="4" fill="#4a2b5c"/><path d="M88 86 Q100 96 112 86" fill="none" stroke="#4a2b5c" stroke-width="5" stroke-linecap="round"/></svg>`;
+ if(id==="butterfly")return`<svg viewBox="0 0 220 200"><g ${f}><ellipse cx="58" cy="66" rx="48" ry="36" transform="rotate(-28 58 66)"/><ellipse cx="162" cy="66" rx="48" ry="36" transform="rotate(28 162 66)"/><ellipse cx="64" cy="132" rx="40" ry="30" transform="rotate(24 64 132)"/><ellipse cx="156" cy="132" rx="40" ry="30" transform="rotate(-24 156 132)"/></g><ellipse cx="110" cy="104" rx="15" ry="58" fill="#4a2b5c"/><circle cx="110" cy="42" r="17" fill="#4a2b5c"/><path d="M100 30 Q82 8 66 10 M120 30 Q138 8 154 10" fill="none" stroke="#4a2b5c" stroke-width="5" stroke-linecap="round"/><circle cx="58" cy="66" r="10" fill="#fff"/><circle cx="162" cy="66" r="10" fill="#fff"/></svg>`;
+ return`<svg viewBox="0 0 220 200"><path d="M110 18 L202 92 L182 92 L182 182 L38 182 L38 92 L18 92Z" ${f}/><rect x="88" y="118" width="44" height="64" rx="8" fill="#a0522d" stroke="#4a2b5c" stroke-width="5"/><rect x="52" y="104" width="28" height="28" rx="5" fill="#bdeaff" stroke="#4a2b5c" stroke-width="4"/><rect x="140" y="104" width="28" height="28" rx="5" fill="#bdeaff" stroke="#4a2b5c" stroke-width="4"/><circle cx="122" cy="152" r="4" fill="#ffd43b"/></svg>`}
+const NUM_WORDS=[["واحد","One"],["اثنان","Two"],["ثلاثة","Three"],["أربعة","Four"],["خمسة","Five"]];
+const MOVE_ACTS=[["👏","صفّقي","Clap your hands"],["🦘","اقفزي","Jump"],["🌀","لفّي حوالين نفسك","Spin around"],["💃","ارقصي","Dance"],["👋","لوّحي بإيدك","Wave your hand"],["🦶","اخبطي برجلك","Stomp your feet"],["🙆","ارفعي إيدك لفوق","Hands up"],["🐰","نطّي زي الأرنب","Hop like a bunny"]];
+function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
+function startAct(id){stopSpeak();stopQuran();actId=id;view="act";
+ if(id==="paint")actState={pic:"sun",color:"#ffd43b",colorAr:"أصفر",colorEn:"Yellow"};
+ if(id==="count")newCount();
+ if(id==="memory")newMemory();
+ if(id==="bigsmall")newBigSmall();
+ if(id==="sort")newSort();
+ if(id==="move")actState={msg:"المسي حركة واعمليها 💃"};
+ if(id==="bubbles")newBubbles();
+ render();window.scrollTo(0,0);
+ const intro={paint:"يلا نلوّن. اختاري لون والمسي الصورة",count:"عدّي معايا. المسِي كل واحدة",memory:"طابقي الصور اللي زي بعض",bigsmall:"فين الكبير؟",sort:"حطي كل حاجة في سلة لونها",move:"يلا نتحرك ونرقص",bubbles:"فرقعي الفقاعات"}[id];
+ if(intro)setTimeout(()=>speak(intro,"ar"),350)}
+function actHead(t,hint){return`<div style="position:sticky;top:8px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px;background:#fff;border:3px solid #ff922b;border-radius:18px;box-shadow:0 8px 22px #7a4a0033">
+ <button class="back" onclick="go('activities')">⬅️ رجوع للأنشطة</button><button class="back" onclick="go('home')">🏠 خروج للرئيسية</button></div>
+ <h2 class="title">${t}</h2><p class="hint">${hint}</p><div class="rainbow"></div>`}
+function actHTML(){const st=actState||{};
+ if(actId==="paint")return actHead("🎨 تلوين هاجر","اختاري لون، وبعدين المسِي الصورة تتلوّن")+
+  `<div class="cards" style="grid-template-columns:repeat(3,1fr)">${PAINT_PICS.map(p=>`<button class="card" onclick="setPaintPic('${p[0]}')"><span class="e">${p[1]}</span><span class="w">${p[2]}</span></button>`).join("")}</div>
+   <div class="palette">${PAINT_COLORS.map(c=>`<button class="swatch ${st.color===c[2]?"sel":""}" style="background:${c[2]}" aria-label="${c[0]}" onclick="setPaintColor('${c[2]}','${c[0]}','${c[1]}')"></button>`).join("")}</div>
+   <div class="paintbox" onclick="tapPaint()">${paintSvg(st.pic,st.color)}<div class="praise" id="actmsg">${st.colorAr} • <span dir="ltr">${st.colorEn}</span></div></div>`;
+ if(actId==="count")return actHead("🍎 عدّي والمسِي","المسِي كل واحدة وعدّي بصوت عالٍ")+
+  `<div class="praise" id="actmsg">${st.msg||""}</div><div class="countobjs">${st.objs.map((o,i)=>`<button class="countobj ${st.counted.includes(i)?"counted":""}" style="animation-delay:-${i*.4}s" onclick="tapCount(${i})">${o}</button>`).join("")}</div>
+   <div style="text-align:center"><button class="say both" onclick="startAct('count')">🔄 عدّي تاني</button></div>`;
+ if(actId==="memory")return actHead("🃏 طابقي الصورة","المسِي صورتين زي بعض")+
+  `<div class="praise" id="actmsg">${st.msg||""}</div><div class="memgrid">${st.cards.map((c,i)=>`<button class="memcard ${st.open.includes(i)||st.matched.includes(i)?"open":""} ${st.matched.includes(i)?"matched":""}" onclick="tapMemory(${i})">${st.open.includes(i)||st.matched.includes(i)?c:"❓"}</button>`).join("")}</div>
+   <div style="text-align:center;margin-top:16px"><button class="say both" onclick="startAct('memory')">🔄 العبي تاني</button></div>`;
+ if(actId==="bigsmall")return actHead("🐘 كبير وصغير",st.q)+
+  `<div class="praise" id="actmsg">${st.msg||""}</div><div class="choice2">${st.opts.map((o,i)=>`<button id="bs${i}" onclick="answerBigSmall(${i})"><span style="font-size:${o.size}px;line-height:1.2;display:block">${o.e}</span><span style="font-size:24px;font-weight:900">${o.label}</span></button>`).join("")}</div>
+   <div style="text-align:center;margin-top:16px"><button class="say" onclick="askBigSmall()">🔊 اسمعي السؤال</button></div>`;
+ if(actId==="sort")return actHead("🧺 فرز الألوان","المسِي سلة نفس لون الحاجة")+
+  `<div class="big"><span class="e">${st.item.e}</span><div class="w" style="color:${st.item.color}">${st.item.name}</div></div>
+   <div class="praise" id="actmsg">${st.msg||""}</div>
+   <div class="baskets">${st.baskets.map((b,i)=>`<button class="basket" style="background:${b.color}" onclick="answerSort(${i})"><span class="e">🧺</span>${b.ar}<br><span dir="ltr">${b.en}</span></button>`).join("")}</div>`;
+ if(actId==="move")return actHead("💃 حركة ورقص","المسِي حركة واعمليها زيها")+
+  `<div class="praise" id="actmsg">${st.msg||""}</div><div class="cards">${MOVE_ACTS.map((m,i)=>`<button class="card move" onclick="tapMove(${i})"><span class="e">${m[0]}</span><span class="w">${m[1]}</span><span class="w2" dir="ltr">${m[2]}</span></button>`).join("")}</div>`;
+ if(actId==="bubbles")return actHead("🫧 فقاعات الحروف","المسِي الفقاعة تفرقع وتقول الحرف")+
+  `<div class="praise" id="actmsg">${st.msg||""}</div><div class="bubbles">${st.bubbles.map((b,i)=>b?`<button class="bubble" style="right:${b.x}%;top:${b.y}px;animation-delay:-${i*.35}s" onclick="popBubble(${i})">${b.t}</button>`:"").join("")}</div>
+   <div style="text-align:center;margin-top:14px"><button class="say both" onclick="startAct('bubbles')">🫧 فقاعات جديدة</button></div>`;
+ return actHead("🎨 أنشطة","اختاري نشاط")}
+function setPaintPic(id){actState.pic=id;render();const p=PAINT_PICS.find(x=>x[0]===id);speak(p[2],"ar")}
+async function setPaintColor(color,ar,en){actState.color=color;actState.colorAr=ar;actState.colorEn=en;render();
+ await speak(`${ar}. كرري: ${ar}`,"ar");await speak(`${en}. Say: ${en}`,"en")}
+async function tapPaint(){beep(true);confetti();
+ await speak(`${actState.colorAr}`,"ar");await speak(`${actState.colorEn}`,"en")}
+function newCount(){const emojis=["🍎","⭐","🎈","🐥","🍓","⚽"];const e=emojis[Math.floor(Math.random()*emojis.length)];
+ const n=1+Math.floor(Math.random()*5);actState={objs:Array(n).fill(e),counted:[],msg:"المسِي وعدّي 👇"}}
+async function tapCount(i){if(actState.counted.includes(i))return;actState.counted.push(i);beep(true);
+ const n=actState.counted.length;render();
+ await speak(NUM_WORDS[n-1][0],"ar");await speak(NUM_WORDS[n-1][1],"en");
+ if(n===actState.objs.length){stars++;saveStars();confetti();
+  actState.msg=`🎉 برافو! دول ${NUM_WORDS[n-1][0]} ⭐`;render();
+  speak(`برافو يا هاجر. دول ${NUM_WORDS[n-1][0]}`,"ar")}}
+function newMemory(){const pool=shuffle(["🐱","🐶","🍎","⭐","🎈","🐠","🌸","🚗"]).slice(0,3);
+ actState={cards:shuffle([...pool,...pool]),open:[],matched:[],msg:"دوري على صورتين زي بعض 👀",lock:false}}
+function tapMemory(i){const st=actState;if(st.lock||st.open.includes(i)||st.matched.includes(i))return;
+ st.open.push(i);beep(true);render();
+ if(st.open.length===2){const[a,b]=st.open;
+  if(st.cards[a]===st.cards[b]){st.matched.push(a,b);st.open=[];st.msg=praise();render();confetti();
+   speak("برافو يا هاجر. زي بعض","ar");
+   if(st.matched.length===st.cards.length){stars+=2;saveStars();st.msg="🎉 كسبتي يا هاجر ⭐⭐";render();confetti()}}
+  else{st.lock=true;st.msg="دوري تاني 👀";render();
+   setTimeout(()=>{st.open=[];st.lock=false;st.msg="دوري على صورتين زي بعض 👀";if(view==="act"&&actId==="memory")render()},1100)}}}
+function newBigSmall(){const rounds=[
+ {q:"فين الكبير؟",ar:"الكبير",en:"Big",e:"🐘",big:"كبير",small:"صغير"},
+ {q:"فين الصغير؟",ar:"الصغير",en:"Small",e:"🐰",big:"كبير",small:"صغير",wantSmall:true},
+ {q:"فين الطويل؟",ar:"الطويل",en:"Long",e:"🦒",big:"طويل",small:"قصير"},
+ {q:"فين القصير؟",ar:"القصير",en:"Short",e:"🐢",big:"طويل",small:"قصير",wantSmall:true}];
+ const r=rounds[Math.floor(Math.random()*rounds.length)];
+ const opts=shuffle([{e:r.e,size:150,label:r.big,correct:!r.wantSmall},{e:r.e,size:62,label:r.small,correct:!!r.wantSmall}]);
+ actState={...r,opts,msg:"",done:false}}
+function askBigSmall(){speak(actState.q,"ar")}
+async function answerBigSmall(i){if(actState.done)return;const o=actState.opts[i],el=$("#bs"+i);
+ if(o.correct){actState.done=true;el.classList.add("good");stars++;saveStars();beep(true);confetti();
+  actState.msg=praise();$("#actmsg").textContent=actState.msg;
+  await speak(`برافو يا هاجر. ده ${actState.ar}`,"ar");await speak(actState.en,"en");
+  setTimeout(()=>{if(view==="act"&&actId==="bigsmall"){newBigSmall();render();askBigSmall()}},2400)}
+ else{el.classList.add("bad");beep(false);speak(`دوري تاني. ${actState.q}`,"ar")}}
+function newSort(){const items=[["🍎","تفاحة حمراء","أحمر","Red","#e63946"],["🍌","موزة صفراء","أصفر","Yellow","#f2b705"],["🍏","تفاحة خضراء","أخضر","Green","#2ec27e"],["🍊","برتقالة","برتقالي","Orange","#f76707"],["🍇","عنب بنفسجي","بنفسجي","Purple","#845ef7"],["💙","قلب أزرق","أزرق","Blue","#1c7ed6"]];
+ const it=items[Math.floor(Math.random()*items.length)];
+ const others=shuffle(items.filter(x=>x[2]!==it[2])).slice(0,2);
+ const baskets=shuffle([it,...others]).map(x=>({ar:x[2],en:x[3],color:x[4]}));
+ actState={item:{e:it[0],name:it[1],ar:it[2],en:it[3],color:it[4]},baskets,msg:"",done:false}}
+async function answerSort(i){if(actState.done)return;const b=actState.baskets[i];
+ if(b.ar===actState.item.ar){actState.done=true;stars++;saveStars();beep(true);confetti();
+  actState.msg=praise();render();
+  await speak(`برافو يا هاجر. ${actState.item.ar}`,"ar");await speak(actState.item.en,"en");
+  setTimeout(()=>{if(view==="act"&&actId==="sort"){newSort();render()}},2400)}
+ else{beep(false);actState.msg="دوري تاني 👀";render();
+  speak(`دي سلة ${b.ar}. دوري على سلة ${actState.item.ar}`,"ar")}}
+async function tapMove(i){const m=MOVE_ACTS[i];actState.msg=`${m[0]} ${m[1]} يا هاجر!`;render();beep(true);confetti();
+ await speak(`${m[1]} يا هاجر`,"ar");await speak(m[2],"en")}
+function newBubbles(){const chars=shuffle(["أ","ب","ت","A","B","C","١","٢","٣","⭐","❤️","🌙"]);
+ actState={bubbles:chars.map((t,i)=>({t,x:4+(i%4)*24,y:18+Math.floor(i/4)*132})),msg:"فرقعي الفقاعات 🫧",popped:0}}
+function popBubble(i){const b=actState.bubbles[i];if(!b)return;actState.bubbles[i]=null;actState.popped++;beep(true);
+ actState.msg=actState.popped>=12?"🎉 فرقعتي كل الفقاعات يا هاجر ⭐":`💥 ${b.t}`;
+ if(actState.popped>=12){stars++;saveStars();confetti()}
+ render();speak(b.t==="⭐"?"نجمة":b.t==="❤️"?"قلب":b.t==="🌙"?"قمر":b.t,/[A-C]/.test(b.t)?"en":"ar")}
+
 render();
 if("serviceWorker" in navigator)Promise.resolve()/*sw-off*/.catch(()=>{});
 </script>

@@ -1,4 +1,4 @@
-/* Hajar cache-killer v20261229-2: force phones stuck on the old cached
+/* Hajar cache-killer v20261229-3: force phones stuck on the old cached
    version to drop every cache, unregister, and reload fresh content. */
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
@@ -10,7 +10,7 @@ self.addEventListener("activate", function (e) {
       .then(function (cs) {
         cs.forEach(function (c) {
           var u = new URL(c.url);
-          u.searchParams.set("fresh", "20261229-2");
+          u.searchParams.set("fresh", "20261229-3");
           c.navigate(u.toString());
         });
       })
