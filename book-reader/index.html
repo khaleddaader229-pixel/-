@@ -34,7 +34,7 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <body>
 <div class="wrap">
 <h1>📖 قارئ الكتب الصوتي</h1>
-<p class="sub">ارفع كتاب PDF عربي أو إنجليزي من جهازك، وسيقرأه بصوت الجهاز. الملف لا يُرفع لأي خادم ويبقى على جهازك.</p>
+<p class="sub">ارفع كتاب PDF عربي أو إنجليزي من جهازك، وسيقرأه بصوت الجهاز. حتى لو كانت الصفحات مصورة (سكانر) سيحوّلها البرنامج إلى نص بالتعرف الضوئي OCR ثم يقرأها. الملف لا يُرفع لأي خادم ويبقى على جهازك.</p>
 
 <div class="card">
 <label class="file" for="pdfFile">📂 اختر كتاب PDF من جهازك</label>
@@ -55,7 +55,21 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <div class="btnrow">
 <button class="secondary" id="copyPage">نسخ نص الصفحة</button>
 <button class="secondary" id="copyAll">نسخ النص كله</button>
+<button class="secondary" id="downloadTxt">⬇ تنزيل الكتاب كنص (.txt)</button>
 </div>
+</div>
+
+<div class="card">
+<h2 style="margin:0 0 8px;font-size:20px">🔎 الصفحات المصورة (OCR)</h2>
+<p class="small" style="margin:0 0 10px">لو الكتاب صفحاته صور ممسوحة ضوئيًا بلا نص، حوّلها هنا إلى نص عربي/إنجليزي قابل للقراءة والنسخ والتنزيل. التحويل يتم على جهازك، وأول مرة يحتاج إنترنت لتنزيل بيانات اللغة ثم تُحفظ. النص المحوّل يُحفظ على الجهاز فلا يُعاد تحويله.</p>
+<div class="btnrow">
+<button id="ocrPageBtn">حوّل هذه الصفحة</button>
+<button id="ocrAllBtn">حوّل كل الصفحات المصورة</button>
+<button class="secondary" id="ocrCancelBtn" disabled>إيقاف التحويل</button>
+</div>
+<p id="ocrStatus" class="small"></p>
+<div class="progress"><i id="ocrBar"></i></div>
+<p class="small">تنبيه صريح عن الدقة: OCR يقرأ الطباعة الواضحة جيدًا، لكنه قد يخطئ في بعض الحروف والكلمات، خصوصًا في الطبعات القديمة أو الصور الضعيفة أو التشكيل. راجع النص المحوّل لو كان مهمًا حرفيًا.</p>
 </div>
 
 <div class="card">
@@ -68,7 +82,7 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 
 <div class="card"><div id="pageText">نص الصفحة سيظهر هنا. اضغط أي جملة ليبدأ القراءة منها.</div></div>
 <p class="small">© 2026 د. خالد يوسف — جميع الحقوق محفوظة.</p>
-<p class="small">ملاحظة: يعمل مع PDF النصي. إذا كانت الصفحات صورًا ممسوحة ضوئيًا بلا نص مضمّن فلن يجد البرنامج نصًا ليقرأه. جودة الصوت العربي تعتمد على أصوات جهازك.</p>
+<p class="small">ملاحظة: يعمل مع PDF النصي مباشرة، ومع الصفحات المصورة بعد تحويلها بـOCR أعلاه (أو تلقائيًا أثناء القراءة). جودة الصوت العربي تعتمد على أصوات جهازك.</p>
 </div>
 
 <div class="controls"><div class="row">
@@ -88,6 +102,11 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const $=id=>document.getElementById(id);
 let pdf=null,pages=[],sentences=[],page=1,sentIdx=0,playing=false,bookKey="",voices=[];
+let bookNameStr="",scannedPages=new Set(),ocrDonePages=new Set();
+let ocrWorker=null,ocrBusy=false,ocrCancel=false,ocrCurrentPage=0;
+const OCR_MIN_CHARS=20;
+function pageCharCount(t){return (t||"").replace(/\s/g,"").length}
+function isScannedPage(n){return scannedPages.has(n)&&!ocrDonePages.has(n)}
 
 function setStatus(t){$("status").textContent=t}
 function detectLang(t){
@@ -132,13 +151,146 @@ async function extractAll(file){
     pages.push(text.trim());
   }
 }
+/* ---------- OCR for scanned pages (Tesseract.js, ara+eng, on-device) ---------- */
+function setOcrStatus(t){$("ocrStatus").textContent=t}
+function setOcrBar(pct){$("ocrBar").style.width=Math.max(0,Math.min(100,pct))+"%"}
+function ocrDb(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open("book-reader-ocr",1);
+    req.onupgradeneeded=()=>req.result.createObjectStore("pages");
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function ocrCacheGet(n){
+  try{
+    const db=await ocrDb();
+    return await new Promise(resolve=>{
+      const rq=db.transaction("pages").objectStore("pages").get(bookKey+"#"+n);
+      rq.onsuccess=()=>resolve(rq.result??null);rq.onerror=()=>resolve(null);
+    });
+  }catch(e){return null}
+}
+async function ocrCachePut(n,text){
+  try{
+    const db=await ocrDb();
+    await new Promise(resolve=>{
+      const tx=db.transaction("pages","readwrite");
+      tx.objectStore("pages").put(text,bookKey+"#"+n);
+      tx.oncomplete=resolve;tx.onerror=resolve;
+    });
+  }catch(e){/* cache is best-effort */}
+}
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload=resolve;
+    s.onerror=()=>reject(new Error("تعذر تحميل محرك OCR — تأكد من الإنترنت أول مرة"));
+    document.head.appendChild(s);
+  });
+}
+async function getOcrWorker(){
+  if(ocrWorker)return ocrWorker;
+  setOcrStatus("جاري تجهيز محرك OCR (أول مرة قد ينزّل بيانات اللغة العربية والإنجليزية)…");
+  await loadTesseract();
+  ocrWorker=await Tesseract.createWorker("ara+eng",1,{
+    logger:m=>{
+      if(m.status==="recognizing text"&&ocrCurrentPage){
+        setOcrStatus("جاري تحويل صفحة "+ocrCurrentPage+"… "+Math.round(m.progress*100)+"%");
+        setOcrBar(m.progress*100);
+      }
+    }
+  });
+  return ocrWorker;
+}
+async function renderPageCanvas(n){
+  const pg=await pdf.getPage(n);
+  const base=pg.getViewport({scale:1});
+  const scale=Math.min(3.2,2400/base.width);
+  const vp=pg.getViewport({scale});
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  await pg.render({canvasContext:ctx,viewport:vp}).promise;
+  return canvas;
+}
+async function ocrPage(n){
+  if(!pdf)return"";
+  if(ocrDonePages.has(n))return pages[n-1]||"";
+  const cached=await ocrCacheGet(n);
+  if(cached!==null){
+    pages[n-1]=cached;ocrDonePages.add(n);
+    return cached;
+  }
+  const worker=await getOcrWorker();
+  ocrCurrentPage=n;
+  setOcrStatus("جاري تحويل صفحة "+n+" من "+pages.length+"…");
+  setOcrBar(0);
+  const canvas=await renderPageCanvas(n);
+  const {data}=await worker.recognize(canvas);
+  const text=(data.text||"").replace(/[ \t]+\n/g,"\n").trim();
+  pages[n-1]=text;ocrDonePages.add(n);
+  await ocrCachePut(n,text);
+  ocrCurrentPage=0;setOcrBar(100);
+  return text;
+}
+async function ocrPagesList(list,label){
+  if(!pdf){setOcrStatus("اختر كتاب PDF أولًا");return}
+  if(ocrBusy){setOcrStatus("التحويل شغال بالفعل…");return}
+  const todo=list.filter(n=>isScannedPage(n));
+  if(!todo.length){setOcrStatus("لا توجد صفحات مصورة تحتاج تحويلًا ✓");return}
+  ocrBusy=true;ocrCancel=false;
+  $("ocrCancelBtn").disabled=false;$("ocrAllBtn").disabled=true;$("ocrPageBtn").disabled=true;
+  let done=0;
+  try{
+    for(const n of todo){
+      if(ocrCancel)break;
+      setOcrStatus(label+" — صفحة "+n+" ("+(done+1)+" من "+todo.length+")…");
+      await ocrPage(n);
+      done++;
+      setOcrBar(done/todo.length*100);
+      if(n===page)renderPage();
+    }
+    const left=[...scannedPages].filter(n=>isScannedPage(n)).length;
+    setOcrStatus(ocrCancel
+      ?"أُوقف التحويل. حُوّلت "+done+" صفحة، وبقيت "+left+" صفحة مصورة."
+      :"اكتمل التحويل ✓ حُوّلت "+done+" صفحة. النص جاهز للقراءة والنسخ والتنزيل.");
+    if(page>=1&&page<=pages.length)renderPage();
+  }catch(err){
+    setOcrStatus("تعذر التحويل: "+err.message);
+  }finally{
+    ocrBusy=false;ocrCurrentPage=0;
+    $("ocrCancelBtn").disabled=true;$("ocrAllBtn").disabled=false;$("ocrPageBtn").disabled=false;
+  }
+}
+$("ocrPageBtn").onclick=()=>ocrPagesList([page],"تحويل هذه الصفحة");
+$("ocrAllBtn").onclick=()=>ocrPagesList([...scannedPages].sort((a,b)=>a-b),"تحويل كل الصفحات المصورة");
+$("ocrCancelBtn").onclick=()=>{ocrCancel=true;setOcrStatus("سيتوقف بعد الصفحة الحالية…")};
+$("downloadTxt").onclick=()=>{
+  if(!pages.length){setStatus("لا يوجد نص لتنزيله بعد");return}
+  const missing=[...scannedPages].filter(n=>isScannedPage(n)).length;
+  if(missing&&!confirm("بقيت "+missing+" صفحة مصورة لم تُحوّل بعد، وستظهر فارغة في الملف. تنزيل على أي حال؟"))return;
+  const body=pages.map((t,i)=>"===== صفحة "+(i+1)+" =====\n\n"+(t||"")).join("\n\n");
+  const blob=new Blob(["\uFEFF"+body],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(bookNameStr.replace(/\.pdf$/i,"")||"book")+".txt";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  setStatus("نُزّل ملف النص ✓");
+};
 function renderPage(){
   sentences=splitSentences(pages[page-1]||"");
   if(sentIdx>=sentences.length)sentIdx=0;
   const box=$("pageText");box.innerHTML="";
   const lang=detectLang(pages[page-1]||"");
   box.dir=lang==="ar"?"rtl":"ltr";
-  if(!sentences.length)box.textContent="لا يوجد نص مضمّن في هذه الصفحة.";
+  if(!sentences.length)box.textContent=isScannedPage(page)
+    ?"هذه الصفحة مصورة بلا نص مضمّن. دوس «حوّل هذه الصفحة» في قسم OCR، أو دوس اقرأ وسيحوّلها البرنامج تلقائيًا ثم يقرأها."
+    :"لا يوجد نص في هذه الصفحة.";
   sentences.forEach((s,i)=>{
     const span=document.createElement("span");
     span.className="sent"+(i===sentIdx?" active":"");
@@ -176,8 +328,16 @@ function pickVoice(lang){
   }
   return langVoices[0]||null;
 }
-function speakCurrent(){
+async function speakCurrent(){
   if(!playing)return;
+  if(!sentences.length&&pdf&&isScannedPage(page)&&!ocrBusy){
+    setStatus("صفحة مصورة — جاري تحويلها بـOCR ثم قراءتها…");
+    try{await ocrPage(page)}catch(err){setStatus("تعذر تحويل الصفحة: "+err.message);playing=false;$("playBtn").textContent="▶ اقرأ";return}
+    if(!playing)return;
+    renderPage();
+    if(sentences.length){setStatus("حُوّلت الصفحة ✓ يقرأ الآن…")}
+  }
+  if(!sentences.length&&ocrBusy){setStatus("انتظار انتهاء تحويل الصفحة…");setTimeout(()=>{renderPage();speakCurrent()},1200);return}
   if(sentIdx>=sentences.length){
     if(page<pages.length){page++;sentIdx=0;renderPage();speakCurrent()}
     else{playing=false;$("playBtn").textContent="▶ اقرأ";setStatus("انتهت قراءة الكتاب ✓")}
@@ -200,12 +360,24 @@ $("pdfFile").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
   speechSynthesis.cancel();playing=false;
   bookKey=file.name+":"+file.size;
+  bookNameStr=file.name;
+  scannedPages=new Set();ocrDonePages=new Set();
   $("bookName").textContent=file.name;
   try{
     await extractAll(file);
-    const totalChars=pages.join("").replace(/\s/g,"").length;
-    if(totalChars<20){
-      setStatus("⚠ لم أجد نصًا مضمّنًا في هذا الملف. يبدو أنه صفحات مصورة، ويحتاج OCR قبل القراءة.");
+    pages.forEach((t,i)=>{if(pageCharCount(t)<OCR_MIN_CHARS)scannedPages.add(i+1)});
+    // fill previously OCR'd pages from on-device cache
+    for(const n of [...scannedPages]){
+      const cached=await ocrCacheGet(n);
+      if(cached!==null){pages[n-1]=cached;ocrDonePages.add(n)}
+    }
+    const missing=[...scannedPages].filter(n=>isScannedPage(n)).length;
+    if(missing===pages.length&&pages.length){
+      setStatus("هذا الكتاب صفحاته مصورة ("+pages.length+" صفحة). دوس اقرأ وسيحوّل كل صفحة بـOCR ثم يقرأها، أو حوّل الكل من قسم OCR.");
+      setOcrStatus("كل الصفحات مصورة وتحتاج تحويلًا.");
+    }else if(missing){
+      setStatus("جاهز للقراءة ✓ ("+pages.length+" صفحة، منها "+missing+" مصورة ستُحوّل بـOCR عند قراءتها)");
+      setOcrStatus(missing+" صفحة مصورة تحتاج تحويلًا.");
     }else setStatus("جاهز للقراءة ✓ ("+pages.length+" صفحة)");
     const pos=loadPos();
     page=pos&&pos.page<=pages.length?pos.page:1;
@@ -258,6 +430,7 @@ $("readPaste").onclick=()=>{
   const text=$("pasteText").value.trim();
   if(!text){setStatus("الصق نصًا أولًا");return}
   speechSynthesis.cancel();
+  pdf=null;scannedPages=new Set();ocrDonePages=new Set();bookNameStr="pasted-text";
   pages=chunkText(text);page=1;sentIdx=0;bookKey="pasted:"+text.length+":"+text.slice(0,40);
   $("bookName").textContent="نص ملصق";
   renderPage();
