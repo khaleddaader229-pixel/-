@@ -29,6 +29,7 @@ select,input[type=number]{background:#334155;color:var(--text);border:1px solid 
 .small{font-size:14px;color:var(--muted);line-height:1.8}
 textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border:1px solid #475569;border-radius:12px;padding:12px;font-size:18px;line-height:1.8;font-family:inherit;resize:vertical}
 .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.voicegrid{display:flex;gap:10px;flex-wrap:wrap}.voicegrid label{flex:1 1 150px}.voicegrid select{width:100%;margin-top:6px}#voiceNote{color:var(--hl)}
 </style>
 </head>
 <body>
@@ -42,6 +43,17 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <p id="status"></p>
 <div class="meta"><span id="bookName">لم يُختر كتاب بعد</span><span id="pageInfo"></span></div>
 <div class="progress"><i id="bar"></i></div>
+</div>
+
+<div class="card">
+<h2 style="margin:0 0 8px;font-size:20px">🗣 لغة القراءة والصوت</h2>
+<div class="voicegrid">
+<label>اللغة<select id="langSel"><option value="ar" selected>العربية</option><option value="en">English — الإنجليزية</option><option value="auto">تلقائي حسب النص</option></select></label>
+<label>نوع الصوت<select id="genderSel"><option value="female" selected>♀ امرأة</option><option value="male">♂ رجل</option><option value="">تلقائي</option></select></label>
+<label>الصوت على جهازك<select id="voiceSel"><option value="">تلقائي</option></select></label>
+</div>
+<p id="voiceNote" class="small"></p>
+<button class="secondary" id="testVoice">🔊 جرّب الصوت</button>
 </div>
 
 <div class="card">
@@ -90,12 +102,10 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <button class="secondary" id="pauseBtn">⏸ إيقاف مؤقت</button>
 <button class="secondary" id="stopBtn">⏹ إيقاف</button>
 <label>السرعة <select id="rate">
-<option value="0.75">0.75×</option><option value="0.9">0.9×</option>
-<option value="1" selected>1×</option><option value="1.15">1.15×</option>
+<option value="0.75">0.75×</option><option value="0.9" selected>0.9× (طبيعي)</option>
+<option value="1">1×</option><option value="1.15">1.15×</option>
 <option value="1.3">1.3×</option><option value="1.5">1.5×</option><option value="2">2×</option>
 </select></label>
-<label>نوع الصوت <select id="genderSel"><option value="">تلقائي</option><option value="female">امرأة</option><option value="male">رجل</option></select></label>
-<label>الصوت <select id="voiceSel"><option value="">تلقائي حسب اللغة</option></select></label>
 </div></div>
 
 <script>
@@ -114,18 +124,52 @@ function detectLang(t){
   const en=(t.match(/[A-Za-z]/g)||[]).length;
   return ar>=en?"ar":"en";
 }
+function cleanForReading(text){
+  return (text||"")
+    .replace(/https?:\/\/\S+|www\.\S+/gi," ")
+    .split("\n").filter(line=>{
+      const t=line.trim();
+      if(!t)return false;
+      if(/^[\d\s\-–—_.()\[\]]{1,12}$/.test(t))return false; // page numbers
+      if(/^[^\p{L}\p{N}]{3,}$/u.test(t))return false; // OCR symbol noise (unicode-aware: Arabic letters are letters)
+      return true;
+    }).join("\n")
+    .replace(/[|\\~^_=+<>#@$%*]{2,}/g," ")
+    .replace(/([.!؟?،,؛;:])\1+/g,"$1")
+    .replace(/\s+([.!؟?،,؛;:])/g,"$1")
+    .replace(/([.!؟?])(?=[^\s])/g,"$1 ");
+}
 function splitSentences(text){
-  const clean=text.replace(/\s+/g," ").trim();
+  const clean=cleanForReading(text).replace(/\s+/g," ").trim();
   if(!clean)return[];
-  const parts=clean.match(/[^.!؟?؛;\n]+[.!؟?؛;]?/g)||[clean];
+  const parts=clean.match(/[^.!؟?؛;]+[.!؟?؛;]?/g)||[clean];
   const out=[];let buf="";
+  const pushLong=t=>{
+    // break very long sentences at commas so speech breathes naturally
+    let rest=t;
+    while(rest.length>170){
+      let cut=rest.lastIndexOf("،",170); if(cut<70)cut=rest.lastIndexOf(",",170);
+      if(cut<70)cut=rest.lastIndexOf(" ",170);
+      if(cut<40)break;
+      out.push(rest.slice(0,cut+1).trim()); rest=rest.slice(cut+1).trim();
+    }
+    if(rest)out.push(rest);
+  };
   for(const p of parts){
-    const s=p.trim();if(!s)continue;
-    buf=buf?buf+" "+s:s;
-    if(buf.length>=45){out.push(buf);buf=""}
+    const t=p.trim();if(!t)continue;
+    buf=buf?buf+" "+t:t;
+    if(buf.length>=55){pushLong(buf);buf=""}
   }
-  if(buf)out.push(buf);
+  if(buf)pushLong(buf);
   return out;
+}
+function speechChunks(text){
+  // clause-level chunks; pause length follows punctuation
+  const parts=text.match(/[^،,؛;:]+[،,؛;:]?/g)||[text];
+  return parts.map(x=>x.trim()).filter(Boolean).map(t=>({
+    text:t,
+    pause:/[.!؟?]$/.test(t)?420:/[؛;]$/.test(t)?320:/[،,:]$/.test(t)?200:140
+  }));
 }
 function savePos(){
   if(bookKey)localStorage.setItem("reader:"+bookKey,JSON.stringify({page,sentIdx,rate:$("rate").value}));
@@ -319,25 +363,52 @@ function highlight(){
   const active=document.querySelector(".sent.active");
   if(active)active.scrollIntoView({block:"center",behavior:"smooth"});
 }
-const FEMALE_NAMES=["salma","laila","layla","amira","hoda","zainab","fatima","mariam","noura","samantha","zira","aria","jenny","susan","karen","moira","fiona","veena","catherine","allison","ava","emma","joanna","salli","kendra","kimberly","amy","nicole","female","woman"];
-const MALE_NAMES=["majed","tarik","tarek","naayf","shakir","hamdan","omar","ahmed","mohamed","mohammed","khalid","youssef","david","daniel","guy","christopher","eric","brian","matthew","justin","joey","russell","arthur","george","male","man"];
+const FEMALE_NAMES=["salma","laila","layla","amira","hoda","zainab","fatima","mariam","noura","samantha","zira","aria","jenny","susan","karen","moira","fiona","veena","catherine","allison","ava","emma","joanna","salli","kendra","kimberly","amy","nicole","female","woman","maged-female","amira","sara","huda","reem","rana","dina","muna","mona","salwa","google हिन्दी"];
+const MALE_NAMES=["maged","majed","tarik","tarek","naayf","shakir","hamdan","omar","ahmed","mohamed","mohammed","khalid","youssef","david","daniel","guy","christopher","eric","brian","matthew","justin","joey","russell","arthur","george","male","man"];
 function voiceGender(v){
   const n=(v.name||"").toLowerCase();
   if(FEMALE_NAMES.some(x=>n.includes(x)))return"female";
   if(MALE_NAMES.some(x=>n.includes(x)))return"male";
   return"unknown";
 }
+function selectedLang(text){
+  const v=$("langSel").value;
+  return v==="auto"?detectLang(text||""):v;
+}
+function langVoices(lang){return voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))}
 function pickVoice(lang){
   const chosen=$("voiceSel").value;
-  if(chosen)return voices.find(v=>v.voiceURI===chosen)||null;
-  const langVoices=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));
-  const gender=$("genderSel").value;
+  if(chosen){const v=voices.find(x=>x.voiceURI===chosen);if(v)return v}
+  const list=langVoices(lang), gender=$("genderSel").value;
   if(gender){
-    const match=langVoices.find(v=>voiceGender(v)===gender);
+    const match=list.find(v=>voiceGender(v)===gender);
     if(match)return match;
-    if(langVoices.length)setStatus("جهازك لا يوفر صوت "+(gender==="female"?"امرأة":"رجل")+" معروفًا لهذه اللغة، سأستخدم الصوت المتاح.");
   }
-  return langVoices[0]||null;
+  // prefer a local/default voice over novelty voices
+  return list.find(v=>v.default)||list.find(v=>v.localService)||list[0]||null;
+}
+function pitchFor(voice){
+  const gender=$("genderSel").value;
+  if(!gender)return 1;
+  const actual=voice?voiceGender(voice):"unknown";
+  if(actual===gender)return gender==="female"?1.05:0.95;
+  // Only one (or unknown-gender) voice on device: shift pitch so ♀/♂ audibly differ.
+  return gender==="female"?1.4:0.72;
+}
+function updateVoiceNote(){
+  const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
+  const list=langVoices(lang), gender=$("genderSel").value;
+  const note=$("voiceNote");
+  if(!voices.length){note.textContent="جاري تحميل أصوات الجهاز… دوس «جرّب الصوت» لو تأخرت.";return}
+  if(!list.length){
+    note.textContent=lang==="ar"
+      ?"⚠ لا يوجد صوت عربي على جهازك. على آيفون: الإعدادات ← إمكانية الوصول ← المحتوى المنطوق ← الأصوات ← العربية، ونزّل صوتًا، ثم ارجع هنا."
+      :"⚠ No English voice found on this device.";
+    return;
+  }
+  const hasGender=gender&&list.some(v=>voiceGender(v)===gender);
+  note.textContent=list.length+" صوت "+(lang==="ar"?"عربي":"إنجليزي")+" على جهازك: "+list.map(v=>v.name).join("، ")+
+    (gender&&!hasGender?". لا يوجد صوت "+(gender==="female"?"امرأة":"رجل")+" منفصل، فنرفع/نخفض طبقة الصوت الوحيد ليختلف بوضوح.":"");
 }
 async function speakCurrent(){
   if(!playing)return;
@@ -356,16 +427,24 @@ async function speakCurrent(){
   }
   highlight();savePos();
   const text=sentences[sentIdx];
-  const lang=detectLang(text);
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=lang==="ar"?"ar-SA":"en-US";
-  const v=pickVoice(lang);if(v)u.voice=v;
-  u.rate=parseFloat($("rate").value);
-  u.onend=()=>{if(playing){sentIdx++;speakCurrent()}};
-  u.onerror=e=>{if(playing&&e.error!=="canceled"&&e.error!=="interrupted"){setStatus("توقفت القراءة: "+e.error);playing=false}};
-  speechSynthesis.cancel();
-  // small delay helps iOS Safari accept the new utterance after cancel
-  setTimeout(()=>{if(playing)speechSynthesis.speak(u)},60);
+  const lang=selectedLang(text);
+  const voice=pickVoice(lang);
+  const chunks=speechChunks(text);
+  let ci=0;
+  const speakChunk=()=>{
+    if(!playing)return;
+    if(ci>=chunks.length){sentIdx++;speakCurrent();return}
+    const u=new SpeechSynthesisUtterance(chunks[ci].text);
+    u.lang=voice?voice.lang:(lang==="ar"?"ar-SA":"en-US");
+    if(voice)u.voice=voice;
+    u.rate=parseFloat($("rate").value);
+    u.pitch=pitchFor(voice);
+    const pause=chunks[ci].pause; ci++;
+    u.onend=()=>{if(playing)setTimeout(speakChunk,pause)};
+    u.onerror=e=>{if(playing&&e.error!=="canceled"&&e.error!=="interrupted"){setStatus("توقفت القراءة: "+e.error);playing=false;$("playBtn").textContent="▶ اقرأ"}};
+    speechSynthesis.speak(u);
+  };
+  speakChunk();
 }
 $("pdfFile").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -399,6 +478,7 @@ $("pdfFile").addEventListener("change",async e=>{
   }catch(err){setStatus("تعذر فتح الملف: "+err.message)}
 });
 $("playBtn").onclick=()=>{
+  unlockSpeech();
   if(!pages.length){setStatus("اختر كتاب PDF أولًا");return}
   playing=true;$("playBtn").textContent="🔊 يقرأ الآن…";speakCurrent();
 };
@@ -408,8 +488,26 @@ $("pauseBtn").onclick=()=>{
 $("stopBtn").onclick=()=>{
   playing=false;speechSynthesis.cancel();sentIdx=0;$("playBtn").textContent="▶ اقرأ";highlight();savePos();
 };
-$("genderSel").onchange=()=>{if(playing)speakCurrent()};
-$("voiceSel").onchange=()=>{if(playing)speakCurrent()};
+function unlockSpeech(){
+  loadVoices();
+  if(speechSynthesis.paused)speechSynthesis.resume();
+}
+document.addEventListener("touchstart",unlockSpeech,{once:true});
+document.addEventListener("click",unlockSpeech,{once:true});
+$("testVoice").onclick=()=>{
+  unlockSpeech();
+  const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
+  const voice=pickVoice(lang);
+  const u=new SpeechSynthesisUtterance(lang==="ar"?"أهلًا بك، هذه تجربة لصوت القراءة باللغة العربية.":"Hello, this is a test of the reading voice.");
+  u.lang=voice?voice.lang:(lang==="ar"?"ar-SA":"en-US");
+  if(voice)u.voice=voice;
+  u.rate=parseFloat($("rate").value); u.pitch=pitchFor(voice);
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  updateVoiceNote();
+};
+$("langSel").onchange=()=>{localStorage.setItem("reader:lang",$("langSel").value);loadVoices();if(playing)speakCurrent()};
+$("genderSel").onchange=()=>{localStorage.setItem("reader:gender",$("genderSel").value);$("voiceSel").value="";loadVoices();if(playing)speakCurrent()};
+$("voiceSel").onchange=()=>{updateVoiceNote();if(playing)speakCurrent()};
 $("rate").onchange=()=>{savePos();if(playing)speakCurrent()};
 $("prevPage").onclick=()=>{if(page>1){page--;sentIdx=0;renderPage();if(playing)speakCurrent()}};
 $("nextPage").onclick=()=>{if(page<pages.length){page++;sentIdx=0;renderPage();if(playing)speakCurrent()}};
@@ -460,15 +558,25 @@ $("copyPage").onclick=()=>copyText(pages[page-1]||"","نص الصفحة");
 $("copyAll").onclick=()=>copyText(pages.join("\n\n"),"النص كله");
 function loadVoices(){
   voices=speechSynthesis.getVoices();
+  const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
   const sel=$("voiceSel");const cur=sel.value;
-  sel.innerHTML='<option value="">تلقائي حسب اللغة</option>';
-  voices.filter(v=>/^(ar|en)/i.test(v.lang)).forEach(v=>{
-    const o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name+" ("+v.lang+")"+(voiceGender(v)==="female"?" — امرأة":voiceGender(v)==="male"?" — رجل":"");sel.appendChild(o);
+  sel.innerHTML='<option value="">تلقائي — الأفضل للغة</option>';
+  langVoices(lang).forEach(v=>{
+    const o=document.createElement("option");o.value=v.voiceURI;
+    o.textContent=(voiceGender(v)==="female"?"♀ امرأة — ":voiceGender(v)==="male"?"♂ رجل — ":"") + v.name+" ("+v.lang+")";
+    sel.appendChild(o);
   });
-  sel.value=cur;
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  updateVoiceNote();
 }
-if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-else setStatus("هذا المتصفح لا يدعم القراءة الصوتية.");
+try{
+  const savedLang=localStorage.getItem("reader:lang"); if(savedLang)$("langSel").value=savedLang;
+  const savedGender=localStorage.getItem("reader:gender"); if(savedGender!==null)$("genderSel").value=savedGender;
+}catch(e){}
+if("speechSynthesis" in window){
+  loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
+  [250,1000,3000].forEach(ms=>setTimeout(loadVoices,ms)); // iOS loads voices late
+}else setStatus("هذا المتصفح لا يدعم القراءة الصوتية.");
 window.addEventListener("beforeunload",savePos);
 </script>
 </body>
