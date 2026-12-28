@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>بطل التعلّم — حمزة رابعة ابتدائي</title>
+<title>بطل التعلّم — حمزة ومالك رابعة ابتدائي</title>
 <meta name="description" content="برنامج تعليم ممتع للصف الرابع الابتدائي المصري: عربي وإنجليزي ورياضيات وعلوم ودراسات، دروس قصيرة ونجوم وخطة يومية.">
 <meta name="theme-color" content="#6c4cf1">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,6 +22,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .hero{background:linear-gradient(135deg,var(--p),#9a5cff 55%,#ff8ac2);color:#fff;border-radius:28px;padding:22px;box-shadow:0 16px 34px #6c4cf144;position:relative;overflow:hidden}
 .hero:after{content:"⭐";position:absolute;inset-inline-end:14px;top:8px;font-size:64px;opacity:.35;transform:rotate(15deg)}
 .hero h2{margin:0 0 6px;font-size:28px}.hero p{margin:0;opacity:.95;line-height:1.7;max-width:560px}
+.profiles{display:flex;gap:10px;margin-top:14px;position:relative;z-index:1}.profiles button{flex:1;padding:14px;border:3px solid #ffffff66;border-radius:18px;background:#ffffff2b;color:#fff;font-family:inherit;font-size:22px;font-weight:900;cursor:pointer}.profiles button.sel{background:#fff;color:var(--p);border-color:#fff;box-shadow:0 8px 20px #0003}
 .nameRow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
 .nameRow input{flex:1;min-width:170px;padding:13px 16px;border-radius:16px;border:0;font-size:17px;font-family:inherit}
 .avatars{display:flex;gap:6px}.avatars button{width:48px;height:48px;border-radius:16px;font-size:26px;background:#ffffff33;border:2px solid transparent}
@@ -314,10 +315,17 @@ const EXAM={
 
 const BADGES=[{id:"first",icon:"🚀",name:"أول خطوة",test:s=>Object.keys(s.done).length>=1},{id:"five",icon:"🌟",name:"٥ دروس",test:s=>Object.keys(s.done).length>=5},{id:"ten",icon:"🏅",name:"١٠ دروس",test:s=>Object.keys(s.done).length>=10},{id:"stars20",icon:"⭐",name:"٢٠ نجمة",test:s=>s.stars>=20},{id:"perfect",icon:"💯",name:"علامة كاملة",test:s=>Object.values(s.done).some(d=>d.score===d.total)},{id:"streak3",icon:"🔥",name:"٣ أيام متتالية",test:s=>s.streak.count>=3},{id:"allsubj",icon:"🦸",name:"بطل المواد",test:s=>SUBJECTS.every(x=>x.lessons.some((l,i)=>s.done[x.id+"-"+i]))},{id:"xp500",icon:"👑",name:"ملك النقاط",test:s=>s.xp>=500}];
 const today=()=>new Date().toISOString().slice(0,10);
-let S=load();
-function def(){return{name:"حمزة",autoRead:true,avatar:"🦸",xp:0,stars:0,coins:0,done:{},mistakes:{},answered:0,correct:0,streak:{last:"",count:0},daily:{date:"",done:[]}}}
-function load(){try{const o=Object.assign(def(),JSON.parse(localStorage.getItem("hero-learning-v1")||"{}"));if(!o.name)o.name="حمزة";if(o.autoRead===undefined)o.autoRead=true;return o}catch(e){return def()}}
-function save(){localStorage.setItem("hero-learning-v1",JSON.stringify(S))}
+const PROFILES={hamza:{id:"hamza",name:"حمزة",avatar:"🦸",color:"#6c4cf1"},malik:{id:"malik",name:"مالك",avatar:"🦁",color:"#0e9f6e"}};
+let PROFILE=localStorage.getItem("hero-learning-active-profile")==="malik"?"malik":"hamza";
+function profileKey(id){return "hero-learning-"+(id||PROFILE)+"-v2"}
+function def(id){const pr=PROFILES[id||PROFILE];return{profile:pr.id,name:pr.name,autoRead:true,avatar:pr.avatar,xp:0,stars:0,coins:0,done:{},mistakes:{},answered:0,correct:0,streak:{last:"",count:0},daily:{date:"",done:[]}}}
+function loadProfile(id){try{let raw=localStorage.getItem(profileKey(id));
+ if(!raw&&id==="hamza")raw=localStorage.getItem("hero-learning-v1"); // ترحيل تقدم حمزة القديم
+ const o=Object.assign(def(id),JSON.parse(raw||"{}"));o.profile=id;o.name=PROFILES[id].name;if(o.autoRead===undefined)o.autoRead=true;return o}catch(e){return def(id)}}
+let S=loadProfile(PROFILE);
+function save(){localStorage.setItem(profileKey(),JSON.stringify(S));localStorage.setItem("hero-learning-active-profile",PROFILE)}
+function switchProfile(id){if(!PROFILES[id])return;save();stopSpeak();PROFILE=id;S=loadProfile(id);save();view="home";cur=null;quiz=null;render();window.scrollTo(0,0);speak("أهلًا يا "+S.name+"، يلا نتعلم ونكسب نجوم","ar-EG")}
+function profileSwitcher(){return`<div class="profiles" role="group" aria-label="اختار البطل">${Object.values(PROFILES).map(pr=>`<button class="${PROFILE===pr.id?"sel":""}" onclick="switchProfile('${pr.id}')">${pr.avatar} ${pr.name}${PROFILE===pr.id?" ✓":""}</button>`).join("")}</div>`}
 function touchDay(){const t=today();if(S.daily.date!==t)S.daily={date:t,done:[]};
  if(S.streak.last!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak.count=(S.streak.last===y)?S.streak.count+1:1;S.streak.last=t}save()}
 let view="home",cur=null,quiz=null;
@@ -368,7 +376,7 @@ async function speak(text,lang){stopSpeak();const id=_playId;lang=(lang||"ar-EG"
     await new Promise(res=>{try{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="en"?"en-US":lang==="de"?"de-DE":"ar-EG";u.rate=.88;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}}}}
 function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.35)}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#6c4cf1","#ffc93c","#2ec27e","#ff8ac2","#3aa7ff"];for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
-function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>حمزة • رابعة ابتدائي 4B4 • مدرسة نور البيان</p></div>
+function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>${esc(S.name)} • رابعة ابتدائي • نفس المنهج، تقدم منفصل</p></div>
 <div class="pills"><span class="pill">⭐ ${S.stars}</span><span class="pill">🪙 ${S.coins}</span><span class="pill">🔥 ${S.streak.count} يوم</span><span class="pill">⚡ ${S.xp}</span></div></div>`}
 function nav(){const items=[["home","🏠","الرئيسية"],["plan","📅","خطة اليوم"],["progress","🏆","تقدمي"],["parent","👨‍👩‍👦","ولي الأمر"]];
  $("#nav").innerHTML=items.map(i=>`<button class="${view===i[0]?"sel":""}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join("")}
@@ -384,11 +392,11 @@ function render(){nav();const app=$("#app");
 function renderHome(app){touchDay();const totalDone=Object.keys(S.done).length,totalLessons=SUBJECTS.reduce((a,s)=>a+s.lessons.length,0);
  app.innerHTML=header()+`
  <section class="hero"><h2>أهلًا يا ${esc(S.name||"بطل")} ${S.avatar} 👋</h2>
- <p>أهلًا يا حمزة! كل يوم تدريب قراءة 👂 + مهمتين صغيرين من موادك: عربي، دين، English OL وAL، رياضيات، علوم، دراسات، ICT وألماني. ابدأ بالتأسيس، وبعده دروس منهج الترم الأول 2026/2027 الحقيقي 📖 الصوت هيقرأ لك كل حاجة، وانت اسمع واختار 💪</p>
+ <p>أهلًا يا ${esc(S.name)}! كل يوم تدريب قراءة 👂 + مهمتين صغيرين من موادك: عربي، دين، English OL وAL، رياضيات، علوم، دراسات، ICT وألماني. ابدأ بالتأسيس، وبعده دروس منهج الترم الأول 2026/2027 الحقيقي 📖 الصوت هيقرأ لك كل حاجة، وانت اسمع واختار 💪</p>
  <div class="row" style="margin-top:12px;position:relative;z-index:1"><button class="btn" onclick="toggleAutoRead()">${S.autoRead?"🔊 الصوت التلقائي: شغال":"🔇 الصوت التلقائي: مقفول"}</button></div>
- <div class="nameRow"><input id="nm" placeholder="اسمك إيه يا بطل؟" value="${esc(S.name)}" maxlength="20">
- <div class="avatars">${["🦸","🦁","🚀","🐼","🦊","⭐"].map(a=>`<button class="${S.avatar===a?"sel":""}" onclick="setAvatar('${a}')">${a}</button>`).join("")}</div>
- <button class="btn" onclick="saveName()">احفظ اسمي ✅</button></div></section>
+ ${profileSwitcher()}
+ <p style="margin-top:10px;font-weight:800">مين بيلعب دلوقتي؟ اختار اسمك، ونجومك وتقدمك محفوظين لوحدهم ⭐</p>
+ <div class="nameRow"><div class="avatars">${["🦸","🦁","🚀","🐼","🦊","⭐"].map(a=>`<button class="${S.avatar===a?"sel":""}" onclick="setAvatar('${a}')">${a}</button>`).join("")}</div></div></section>
  <h2 class="sec">📅 مهمات النهارده <span class="mut" style="font-size:14px">(${S.daily.done.length}/٣ خلصت)</span></h2>
  ${dailyMissions().map(m=>missionHtml(m)).join("")}
  <h2 class="sec">📚 اختار المادة</h2>
@@ -399,7 +407,7 @@ function renderHome(app){touchDay();const totalDone=Object.keys(S.done).length,t
  <div class="card center"><b>تقدمك الكلي: ${totalDone} من ${totalLessons} درس</b><div class="bar"><i style="width:${Math.round(totalDone/totalLessons*100)}%"></i></div>
  <p class="mut">📱 للتثبيت على الموبايل: افتح قائمة المتصفح واختار «إضافة إلى الشاشة الرئيسية». البرنامج يشتغل بعدها حتى بدون إنترنت.</p></div>`}
 function setAvatar(a){S.avatar=a;save();render()}
-function saveName(){S.name=$("#nm").value.trim();save();beep(true);render()}
+function saveName(){save();render()}
 function dailyMissions(){const r=subj("reading");const rest=SUBJECTS.filter(s=>s.id!=="reading").map(s=>({s,i:nextLesson(s)})).sort((a,b)=>subjProg(a.s).pct-subjProg(b.s).pct).slice(0,2);return[{s:r,i:nextLesson(r)},...rest]}
 function missionHtml(m){const key=m.s.id+"-"+m.i,done=S.daily.done.includes(key)||!!S.done[key];
  return`<button class="mission ${done?"done":""}" onclick="openLesson('${m.s.id}',${m.i})"><span class="ic">${done?"✅":m.s.icon}</span>
@@ -512,22 +520,25 @@ function renderParent(app){const acc=S.answered?Math.round(S.correct/S.answered*
  const weak=SUBJECTS.map(s=>({s,p:subjProg(s)})).sort((a,b)=>a.p.pct-b.p.pct)[0];
  const weakLessons=Object.entries(S.done).filter(([k,d])=>d.score<d.total).map(([k,d])=>{const[a,b]=k.split("-");return subj(a).name+": "+subj(a).lessons[+b].t+" ("+d.score+"/"+d.total+")"});
  app.innerHTML=header()+`<h2 class="sec">👨‍👩‍👦 تقرير ولي الأمر</h2>
- <div class="card"><p class="mut" style="margin-top:0">البرنامج مصمم لحمزة مع ضعف القراءة والتحصيل: نص كبير، صوت يقرأ كل شيء، تدريب قراءة يومي بالسماع، دروس قصيرة جدًا (٥ دقائق)، تشجيع بدون عقاب، ومراجعة تلقائية للأخطاء. الأهم هو الانتظام اليومي ولو ١٥ دقيقة، والاحتفال بالنجوم معه.</p>
+ <div class="card"><p class="mut" style="margin-top:0">البرنامج مصمم لحمزة ومالك، لكل واحد تقدمه المنفصل، مع مراعاة ضعف القراءة والتحصيل: نص كبير، صوت يقرأ كل شيء، تدريب قراءة يومي بالسماع، دروس قصيرة جدًا (٥ دقائق)، تشجيع بدون عقاب، ومراجعة تلقائية للأخطاء. الأهم هو الانتظام اليومي ولو ١٥ دقيقة، والاحتفال بالنجوم معه.</p>
  <div class="kpi"><div><b>${Object.keys(S.done).length}</b>درس مكتمل</div><div><b>${acc}%</b>دقة الإجابات</div>
  <div><b>${S.streak.count}</b>أيام متتالية</div><div><b>${Object.keys(S.mistakes).length}</b>سؤال للمراجعة</div></div></div>
  <div class="card"><table><tr><th>المادة</th><th>الدروس</th><th>التقدم</th><th>آخر نتيجة</th></tr>
  ${SUBJECTS.map(s=>{const p=subjProg(s);const last=s.lessons.map((l,i)=>S.done[s.id+"-"+i]).filter(Boolean).pop();
  return`<tr><td><b>${s.icon} ${s.name}</b></td><td>${p.done}/${p.total}</td><td>${p.pct}%</td><td>${last?last.score+"/"+last.total+" ⭐".repeat(last.stars):"—"}</td></tr>`}).join("")}</table></div>
- <div class="card"><h3 style="margin-top:0">🎯 يحتاج تركيز</h3>
+ <div class="card"><h3 style="margin-top:0">👦👦 حمزة ومالك — كل واحد لوحده</h3><table><tr><th>البطل</th><th>دروس</th><th>نجوم</th><th>نقاط</th><th>أيام</th></tr>
+ ${Object.values(PROFILES).map(pr=>{const st=pr.id===PROFILE?S:loadProfile(pr.id);return`<tr><td><b>${pr.avatar} ${pr.name}</b></td><td>${Object.keys(st.done).length}</td><td>${st.stars} ⭐</td><td>${st.xp} ⚡</td><td>${st.streak.count} 🔥</td></tr>`}).join("")}</table>
+ <div class="row" style="margin-top:12px">${Object.values(PROFILES).map(pr=>`<button class="btn ${PROFILE===pr.id?"primary":"ghost"}" onclick="switchProfile('${pr.id}')">تقرير ${pr.name}</button>`).join("")}</div></div>
+ <div class="card"><h3 style="margin-top:0">🎯 يحتاج تركيز (${esc(S.name)})</h3>
  <p class="mut">أضعف مادة حاليًا: <b>${weak.s.name}</b> (${weak.p.pct}%). ${weakLessons.length?"دروس لم يحقق فيها العلامة الكاملة: "+weakLessons.join("، ")+".":"لا توجد دروس ناقصة العلامة حتى الآن."}</p>
  <p class="mut">نصيحة: اجلس بجانبه في أول أسبوع، اقرأ معه بصوت عالٍ، واسأله بعد كل درس: «علّمني اللي اتعلمته» — الشرح للغير أقوى وسيلة تثبيت.</p>
  <div class="row"><button class="btn primary" onclick="window.print()">🖨️ طباعة التقرير</button>
- <button class="btn ghost" onclick="if(confirm('متأكد؟ هيتمسح كل التقدم والنجوم')){localStorage.removeItem('hero-learning-v1');S=def();go('home')}">تصفير التقدم</button></div></div>
- <div class="card"><h3 style="margin-top:0">ℹ️ عن المحتوى</h3><p class="mut">برنامج حمزة (رابعة ابتدائي 4B4، مدرسة نور البيان): تدريب قراءة بالسماع (مقاطع وكلمات وجمل) + كل مواده: عربي، دين، English OL، English AL، رياضيات، علوم، دراسات، ICT، ألماني. كل مادة ٥ دروس تأسيسية × ١٠ أسئلة (٥ تدريب + ٥ شبه الامتحان) وزر شرح يوتيوب. النص كبير والصوت يقرأ الدرس والسؤال والاختيارات تلقائيًا لضعف القراءة. المحتوى تدريبي مساعد وليس بديلًا عن الكتاب المدرسي والمعلم. التقدم يُحفظ على نفس الجهاز فقط.</p></div>`}
+ <button class="btn ghost" onclick="if(confirm('متأكد؟ هيتمسح تقدم ${S.name} بس')){localStorage.removeItem(profileKey());S=def();go('home')}">تصفير التقدم</button></div></div>
+ <div class="card"><h3 style="margin-top:0">ℹ️ عن المحتوى</h3><p class="mut">برنامج حمزة ومالك (رابعة ابتدائي، نفس السن والمنهج، ولكل واحد بروفايل وتقدم منفصل): تدريب قراءة بالسماع (مقاطع وكلمات وجمل) + كل مواده: عربي، دين، English OL، English AL، رياضيات، علوم، دراسات، ICT، ألماني. كل مادة ٥ دروس تأسيسية × ١٠ أسئلة (٥ تدريب + ٥ شبه الامتحان) وزر شرح يوتيوب. النص كبير والصوت يقرأ الدرس والسؤال والاختيارات تلقائيًا لضعف القراءة. المحتوى تدريبي مساعد وليس بديلًا عن الكتاب المدرسي والمعلم. التقدم يُحفظ على نفس الجهاز فقط.</p></div>`}
 window.go=go;window.openSubject=openSubject;window.openLesson=openLesson;window.startQuiz=startQuiz;window.startReview=startReview;
 window.answer=answer;window.nextQ=nextQ;window.setAvatar=setAvatar;window.saveName=saveName;
-window.toggleAutoRead=toggleAutoRead;window.speakQAll=speakQAll;window.speakWhy=speakWhy;window.stopSpeak=stopSpeak;window.speakLesson=speakLesson;window.speakEnglish=speakEnglish;window.speakQ=speakQ;window.speakOpts=speakOpts;
-window.__heroTest={SUBJECTS,BADGES,getState:()=>S};
+window.switchProfile=switchProfile;window.toggleAutoRead=toggleAutoRead;window.speakQAll=speakQAll;window.speakWhy=speakWhy;window.stopSpeak=stopSpeak;window.speakLesson=speakLesson;window.speakEnglish=speakEnglish;window.speakQ=speakQ;window.speakOpts=speakOpts;
+window.__heroTest={SUBJECTS,BADGES,PROFILES,getState:()=>S,getProfile:()=>PROFILE,switchProfile,loadProfile};
 touchDay();render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
