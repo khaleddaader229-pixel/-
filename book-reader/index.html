@@ -35,7 +35,7 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <body>
 <div class="wrap">
 <h1>📖 قارئ الكتب الصوتي</h1>
-<p class="sub">ارفع كتاب PDF عربي أو إنجليزي من جهازك، وسيقرأه بصوت الجهاز. حتى لو كانت الصفحات مصورة (سكانر) سيحوّلها البرنامج إلى نص بالتعرف الضوئي OCR ثم يقرأها. الملف لا يُرفع لأي خادم ويبقى على جهازك.</p>
+<p class="sub">ارفع كتاب PDF عربي أو إنجليزي من جهازك، وسيقرأه بأصوات عصبية طبيعية (امرأة/رجل). حتى لو كانت الصفحات مصورة (سكانر) سيحوّلها البرنامج إلى نص بالتعرف الضوئي OCR ثم يقرأها. الملف لا يُرفع لأي خادم ويبقى على جهازك.</p>
 
 <div class="card">
 <label class="file" for="pdfFile">📂 اختر كتاب PDF من جهازك</label>
@@ -50,6 +50,7 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 <div class="voicegrid">
 <label>اللغة<select id="langSel"><option value="ar" selected>العربية</option><option value="en">English — الإنجليزية</option><option value="auto">تلقائي حسب النص</option></select></label>
 <label>نوع الصوت<select id="genderSel"><option value="female" selected>♀ امرأة</option><option value="male">♂ رجل</option><option value="">تلقائي</option></select></label>
+<label>محرك الصوت<select id="engineSel"><option value="neural" selected>أصوات عصبية طبيعية ⭐</option><option value="device">صوت الجهاز</option></select></label>
 <label>الصوت على جهازك<select id="voiceSel"><option value="">تلقائي</option></select></label>
 </div>
 <p id="voiceNote" class="small"></p>
@@ -94,7 +95,7 @@ textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border
 
 <div class="card"><div id="pageText">نص الصفحة سيظهر هنا. اضغط أي جملة ليبدأ القراءة منها.</div></div>
 <p class="small">© 2026 د. خالد يوسف — جميع الحقوق محفوظة.</p>
-<p class="small">ملاحظة: يعمل مع PDF النصي مباشرة، ومع الصفحات المصورة بعد تحويلها بـOCR أعلاه (أو تلقائيًا أثناء القراءة). جودة الصوت العربي تعتمد على أصوات جهازك.</p>
+<p class="small">ملاحظة: يعمل مع PDF النصي مباشرة، ومع الصفحات المصورة بعد تحويلها بـOCR أعلاه (أو تلقائيًا أثناء القراءة). الأصوات العصبية: سلمى/شاكر للعربية وAria/Guy للإنجليزية، وتعمل بأفضل شكل في متصفح Edge؛ لو رفض المتصفح الاتصال (مثل سفاري) ينتقل البرنامج تلقائيًا لصوت طبيعي بديل. القراءة العصبية ترسل الجملة المقروءة فقط لخدمة الصوت، والكتاب نفسه يبقى على جهازك.</p>
 </div>
 
 <div class="controls"><div class="row">
@@ -396,6 +397,7 @@ function pitchFor(voice){
   return gender==="female"?1.4:0.72;
 }
 function updateVoiceNote(){
+  if($("engineSel").value==="neural"){$("voiceNote").textContent="أصوات عصبية طبيعية: العربية سلمى ♀ / شاكر ♂ — الإنجليزية Aria ♀ / Guy ♂. تعمل مباشرة في متصفح Edge، وفي سفاري ينتقل البرنامج لصوت طبيعي بديل.";return}
   const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
   const list=langVoices(lang), gender=$("genderSel").value;
   const note=$("voiceNote");
@@ -410,8 +412,129 @@ function updateVoiceNote(){
   note.textContent=list.length+" صوت "+(lang==="ar"?"عربي":"إنجليزي")+" على جهازك: "+list.map(v=>v.name).join("، ")+
     (gender&&!hasGender?". لا يوجد صوت "+(gender==="female"?"امرأة":"رجل")+" منفصل، فنرفع/نخفض طبقة الصوت الوحيد ليختلف بوضوح.":"");
 }
+
+/* ---------- Neural voices (Microsoft Edge neural TTS, free, no key) ----------
+   ar: Salma (female) / Shakir (male) — en: Aria (female) / Guy (male).
+   Direct WebSocket works in Edge browsers; Safari/Chrome reject the
+   handshake (403, User-Agent check we cannot spoof), so we fall back to
+   Google Translate's natural voice with a lowered pitch for male. */
+const NEURAL_VOICES={ar:{female:"ar-EG-SalmaNeural",male:"ar-EG-ShakirNeural"},
+                     en:{female:"en-US-AriaNeural",male:"en-US-GuyNeural"}};
+const NEURAL_NAMES={"ar-EG-SalmaNeural":"سلمى ♀","ar-EG-ShakirNeural":"شاكر ♂",
+                    "en-US-AriaNeural":"Aria ♀","en-US-GuyNeural":"Guy ♂"};
+let audioEl=null,playToken=0,neuralFailed=false,fallbackNoted=false;
+const audioCache=new Map();
+function neuralVoice(lang){
+  const g=$("genderSel").value||"female";
+  return NEURAL_VOICES[lang][g==="male"?"male":"female"];
+}
+async function secMsGec(){
+  const token="6A5AA1D4EAFF4E9FB37E23D68491D6F4"; // public Edge read-aloud client constant
+  let ticks=(Date.now()/1000+11644473600)*1e7;
+  ticks-=ticks%3e9;
+  const data=new TextEncoder().encode(ticks.toFixed(0)+token);
+  const hash=await crypto.subtle.digest("SHA-256",data);
+  return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+}
+function xmlEscape(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;")}
+async function edgeSynthesize(text,voice){
+  const gec=await secMsGec();
+  const connId=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  const url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1"
+    +"?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+connId
+    +"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
+  return await new Promise((resolve,reject)=>{
+    const ws=new WebSocket(url); ws.binaryType="arraybuffer";
+    const chunks=[]; let settled=false;
+    const timer=setTimeout(()=>finish(new Error("timeout")),20000);
+    function finish(err,val){if(settled)return;settled=true;clearTimeout(timer);try{ws.close()}catch(e){} err?reject(err):resolve(val)}
+    ws.onopen=()=>{
+      const ts=new Date().toISOString();
+      ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"
+        +JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
+      const lang=voice.slice(0,5);
+      const ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+lang+"'>"
+        +"<voice name='"+voice+"'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>"
+        +xmlEscape(text)+"</prosody></voice></speak>";
+      ws.send("X-RequestId:"+connId+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml);
+    };
+    ws.onmessage=ev=>{
+      if(typeof ev.data==="string"){
+        if(ev.data.includes("Path:turn.end")){
+          if(chunks.length)finish(null,new Blob(chunks,{type:"audio/mpeg"}));
+          else finish(new Error("no audio"));
+        }
+      }else{
+        const buf=new Uint8Array(ev.data);
+        const headerLen=(buf[0]<<8)|buf[1];
+        const header=new TextDecoder().decode(buf.slice(2,2+headerLen));
+        if(header.includes("Path:audio"))chunks.push(buf.slice(2+headerLen));
+      }
+    };
+    ws.onerror=()=>finish(new Error("websocket error"));
+    ws.onclose=()=>{if(chunks.length)finish(null,new Blob(chunks,{type:"audio/mpeg"}));else finish(new Error("closed"))};
+  });
+}
+function gttsUrls(text,lang){
+  const parts=[];let rest=text;
+  while(rest.length>170){
+    let cut=Math.max(rest.lastIndexOf("،",170),rest.lastIndexOf(",",170),rest.lastIndexOf(" ",170));
+    if(cut<50)cut=170;
+    parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim();
+  }
+  if(rest)parts.push(rest);
+  return parts.map(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q));
+}
+async function neuralAudio(text,lang){
+  const voice=neuralVoice(lang);
+  const key=voice+"|"+text;
+  if(audioCache.has(key))return audioCache.get(key);
+  let result;
+  if(!neuralFailed){
+    try{
+      const blob=await edgeSynthesize(text,voice);
+      result={urls:[URL.createObjectURL(blob)],engine:"edge",voice};
+    }catch(e){neuralFailed=true}
+  }
+  if(!result){
+    result={urls:gttsUrls(text,lang),engine:"gtts",voice};
+    if(!fallbackNoted){fallbackNoted=true;
+      setStatus("المتصفح رفض الصوت العصبي المباشر، فانتقلنا لصوت طبيعي بديل. لأصوات سلمى/شاكر افتح البرنامج في متصفح Edge.");}
+  }
+  if(audioCache.size>40){const k=audioCache.keys().next().value;audioCache.delete(k)}
+  audioCache.set(key,result);
+  return result;
+}
+function stopAudio(){playToken++;if(audioEl){audioEl.pause();audioEl.removeAttribute("src");audioEl=null}if("speechSynthesis" in window)speechSynthesis.cancel()}
+async function speakNeural(text,lang,token){
+  const {urls,engine,voice}=await neuralAudio(text,lang);
+  if(token!==playToken||!playing)return false;
+  const speed=parseFloat($("rate").value);
+  const male=$("genderSel").value==="male";
+  for(const url of urls){
+    if(token!==playToken||!playing)return false;
+    await new Promise((resolve,reject)=>{
+      audioEl=new Audio(url);
+      if(engine==="gtts"&&male){audioEl.preservesPitch=false;audioEl.playbackRate=0.8*speed}
+      else{audioEl.preservesPitch=true;audioEl.playbackRate=speed}
+      audioEl.onended=resolve;
+      audioEl.onerror=()=>reject(new Error("audio error"));
+      audioEl.play().catch(reject);
+    });
+  }
+  return true;
+}
+function prefetchNext(){
+  if($("engineSel").value!=="neural")return;
+  for(let i=1;i<=2;i++){
+    const s=sentences[sentIdx+i];
+    if(s)neuralAudio(s,selectedLang(s)).catch(()=>{});
+  }
+}
+
 async function speakCurrent(){
   if(!playing)return;
+  stopAudio(); // silence previous sentence/engine before starting this one
   if(!sentences.length&&pdf&&isScannedPage(page)&&!ocrBusy){
     setStatus("صفحة مصورة — جاري تحويلها بـOCR ثم قراءتها…");
     try{await ocrPage(page)}catch(err){setStatus("تعذر تحويل الصفحة: "+err.message);playing=false;$("playBtn").textContent="▶ اقرأ";return}
@@ -428,6 +551,17 @@ async function speakCurrent(){
   highlight();savePos();
   const text=sentences[sentIdx];
   const lang=selectedLang(text);
+  if($("engineSel").value==="neural"){
+    const token=++playToken;
+    prefetchNext();
+    try{
+      const ok=await speakNeural(text,lang,token);
+      if(ok&&playing&&token===playToken){sentIdx++;speakCurrent()}
+    }catch(e){
+      if(playing&&token===playToken){setStatus("تعذر تشغيل الصوت: "+e.message);playing=false;$("playBtn").textContent="▶ اقرأ"}
+    }
+    return;
+  }
   const voice=pickVoice(lang);
   const chunks=speechChunks(text);
   let ci=0;
@@ -448,7 +582,7 @@ async function speakCurrent(){
 }
 $("pdfFile").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
-  speechSynthesis.cancel();playing=false;
+  stopAudio();playing=false;
   bookKey=file.name+":"+file.size;
   bookNameStr=file.name;
   scannedPages=new Set();ocrDonePages=new Set();
@@ -483,10 +617,10 @@ $("playBtn").onclick=()=>{
   playing=true;$("playBtn").textContent="🔊 يقرأ الآن…";speakCurrent();
 };
 $("pauseBtn").onclick=()=>{
-  if(playing){playing=false;speechSynthesis.cancel();$("playBtn").textContent="▶ استكمال القراءة";savePos();setStatus("إيقاف مؤقت — الموضع محفوظ")}
+  if(playing){playing=false;stopAudio();$("playBtn").textContent="▶ استكمال القراءة";savePos();setStatus("إيقاف مؤقت — الموضع محفوظ")}
 };
 $("stopBtn").onclick=()=>{
-  playing=false;speechSynthesis.cancel();sentIdx=0;$("playBtn").textContent="▶ اقرأ";highlight();savePos();
+  playing=false;stopAudio();sentIdx=0;$("playBtn").textContent="▶ اقرأ";highlight();savePos();
 };
 function unlockSpeech(){
   loadVoices();
@@ -494,8 +628,18 @@ function unlockSpeech(){
 }
 document.addEventListener("touchstart",unlockSpeech,{once:true});
 document.addEventListener("click",unlockSpeech,{once:true});
-$("testVoice").onclick=()=>{
+$("testVoice").onclick=async()=>{
   unlockSpeech();
+  if($("engineSel").value==="neural"){
+    const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
+    const wasPlaying=playing; playing=true;
+    const token=++playToken;
+    setStatus("جاري تجهيز صوت "+NEURAL_NAMES[neuralVoice(lang)]+"…");
+    try{await speakNeural(lang==="ar"?"أهلًا بك، هذه تجربة لصوت القراءة باللغة العربية.":"Hello, this is a test of the reading voice.",lang,token);
+      setStatus("صوت "+NEURAL_NAMES[neuralVoice(lang)]+" ✓");}
+    catch(e){setStatus("تعذر تجربة الصوت: "+e.message)}
+    playing=wasPlaying; updateVoiceNote(); return;
+  }
   const lang=$("langSel").value==="auto"?"ar":$("langSel").value;
   const voice=pickVoice(lang);
   const u=new SpeechSynthesisUtterance(lang==="ar"?"أهلًا بك، هذه تجربة لصوت القراءة باللغة العربية.":"Hello, this is a test of the reading voice.");
@@ -506,9 +650,10 @@ $("testVoice").onclick=()=>{
   updateVoiceNote();
 };
 $("langSel").onchange=()=>{localStorage.setItem("reader:lang",$("langSel").value);loadVoices();if(playing)speakCurrent()};
-$("genderSel").onchange=()=>{localStorage.setItem("reader:gender",$("genderSel").value);$("voiceSel").value="";loadVoices();if(playing)speakCurrent()};
+$("genderSel").onchange=()=>{localStorage.setItem("reader:gender",$("genderSel").value);$("voiceSel").value="";stopAudio();loadVoices();if(playing)speakCurrent()};
+$("engineSel").onchange=()=>{localStorage.setItem("reader:engine",$("engineSel").value);stopAudio();neuralFailed=false;fallbackNoted=false;updateVoiceNote();if(playing)speakCurrent()};
 $("voiceSel").onchange=()=>{updateVoiceNote();if(playing)speakCurrent()};
-$("rate").onchange=()=>{savePos();if(playing)speakCurrent()};
+$("rate").onchange=()=>{savePos();if(audioEl){const male=$("genderSel").value==="male";audioEl.playbackRate=(audioEl.preservesPitch?1:0.8)*parseFloat($("rate").value)}else if(playing)speakCurrent()};
 $("prevPage").onclick=()=>{if(page>1){page--;sentIdx=0;renderPage();if(playing)speakCurrent()}};
 $("nextPage").onclick=()=>{if(page<pages.length){page++;sentIdx=0;renderPage();if(playing)speakCurrent()}};
 $("goPage").onclick=()=>{
@@ -538,7 +683,7 @@ async function copyText(text,label){
 $("readPaste").onclick=()=>{
   const text=$("pasteText").value.trim();
   if(!text){setStatus("الصق نصًا أولًا");return}
-  speechSynthesis.cancel();
+  stopAudio();
   pdf=null;scannedPages=new Set();ocrDonePages=new Set();bookNameStr="pasted-text";
   pages=chunkText(text);page=1;sentIdx=0;bookKey="pasted:"+text.length+":"+text.slice(0,40);
   $("bookName").textContent="نص ملصق";
@@ -572,6 +717,7 @@ function loadVoices(){
 try{
   const savedLang=localStorage.getItem("reader:lang"); if(savedLang)$("langSel").value=savedLang;
   const savedGender=localStorage.getItem("reader:gender"); if(savedGender!==null)$("genderSel").value=savedGender;
+  const savedEngine=localStorage.getItem("reader:engine"); if(savedEngine)$("engineSel").value=savedEngine;
 }catch(e){}
 if("speechSynthesis" in window){
   loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
