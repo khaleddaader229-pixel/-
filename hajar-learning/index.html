@@ -126,7 +126,7 @@ function _gttsUrls(text,lang){return["https://translate.googleapis.com/translate
  "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(text)]}
 function _playUrl(url,id){return new Promise(res=>{if(id!==_playId)return res(true);
  const a=_getAudio();let done=false;const fin=v=>{if(done)return;done=true;a.onended=a.onerror=null;res(v)};
- a.onended=()=>fin(true);a.onerror=()=>fin(false);a.src=url;a.playbackRate=.85;
+ a.onended=()=>fin(true);a.onerror=()=>fin(false);a.referrerPolicy="no-referrer";a.muted=false;a.volume=1;a.src=url;a.playbackRate=.85;
  const pr=a.play();if(pr)pr.then(()=>{_unlocked=true}).catch(()=>fin(false));
  setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false)},4000)})}
 function _deviceSpeak(part,lang){return new Promise(res=>{try{
