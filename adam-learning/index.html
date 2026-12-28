@@ -120,8 +120,15 @@ function nextLesson(s){const i=s.lessons.findIndex((l,j)=>!S.done[s.id+"-"+j]);r
 /* صوت طبيعي عصبي: سلمى (عربي مصري) / Aria (إنجليزي) — ليس صوت الجهاز الروبوتي.
    يعمل مباشرة في Edge؛ سفاري/كروم يرفضان الاتصال المباشر فينتقل تلقائيًا
    لصوت جوجل الطبيعي، وصوت الجهاز آخر حل فقط عند انقطاع الإنترنت. */
-let _audio=null,_playId=0,_neuralFail=false;const _audioCache=new Map();
-function stopSpeak(){_playId++;if(_audio){_audio.pause();_audio=null}try{speechSynthesis.cancel()}catch(e){}}
+let _audio=null,_playId=0,_neuralFail=false,_unlocked=false;const _audioCache=new Map();
+const _isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function _el(){if(!_audio){_audio=new Audio();_audio.preload="auto";_audio.setAttribute("playsinline","")}return _audio}
+function unlockAudio(){const a=_el();if(_unlocked)return;try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=unlockAudio._c||(unlockAudio._c=new C());c.resume()}}catch(e){}
+ /* تشغيل صامت داخل لمسة المستخدم يفك قفل سفاري لنفس عنصر الصوت */
+ try{a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";const pr=a.play();if(pr)pr.then(()=>{a.pause();a.muted=false;_unlocked=true}).catch(()=>{a.muted=false})}catch(e){}}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("touchend",unlockAudio,{passive:true});
+function stopSpeak(){_playId++;if(_audio){try{_audio.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}}
 async function _secMsGec(){const token="6A5AA1D4EAFF4E9FB37E23D68491D6F4";let ticks=(Date.now()/1000+11644473600)*1e7;ticks-=ticks%3e9;
  const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ticks.toFixed(0)+token));
  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()}
@@ -130,7 +137,7 @@ async function _edgeTTS(text,voice){const gec=await _secMsGec();
  const cid=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
  const url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+cid+"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
  return await new Promise((resolve,reject)=>{const ws=new WebSocket(url);ws.binaryType="arraybuffer";const chunks=[];let done=false;
-  const timer=setTimeout(()=>fin(new Error("timeout")),20000);
+  const timer=setTimeout(()=>fin(new Error("timeout")),12000);
   function fin(e,v){if(done)return;done=true;clearTimeout(timer);try{ws.close()}catch(_){}e?reject(e):resolve(v)}
   ws.onopen=()=>{const ts=new Date().toISOString();
    ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
@@ -139,25 +146,30 @@ async function _edgeTTS(text,voice){const gec=await _secMsGec();
   ws.onmessage=ev=>{if(typeof ev.data==="string"){if(ev.data.includes("Path:turn.end"))chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("no audio"))}
    else{const buf=new Uint8Array(ev.data),hl=(buf[0]<<8)|buf[1],hdr=new TextDecoder().decode(buf.slice(2,2+hl));if(hdr.includes("Path:audio"))chunks.push(buf.slice(2+hl))}};
   ws.onerror=()=>fin(new Error("ws error"));ws.onclose=()=>chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("closed"))})}
-function _gttsUrls(text,lang){const parts=[];let rest=text;
- while(rest.length>160){let cut=Math.max(rest.lastIndexOf("،",160),rest.lastIndexOf(",",160),rest.lastIndexOf(" ",160));if(cut<40)cut=160;parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim()}
- if(rest)parts.push(rest);
- return parts.map(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q))}
-function _chunks(text){return text.replace(/\s+/g," ").match(/[^.!؟?؛]+[.!؟?؛]?/g)?.map(t=>t.trim()).filter(Boolean)||[text]}
+function _split(text,max){const parts=[];let rest=text.trim();
+ while(rest.length>max){let cut=Math.max(rest.lastIndexOf("،",max),rest.lastIndexOf(",",max),rest.lastIndexOf(" ",max));if(cut<40)cut=max;parts.push(rest.slice(0,cut+1).trim());rest=rest.slice(cut+1).trim()}
+ if(rest)parts.push(rest);return parts}
+function _gttsUrls(text,lang){return _split(text,160).map(q=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(q))}
+function _chunks(text){return text.replace(/\s+/g," ").split(/(?<=[.!؟?؛])\s+/).map(t=>t.trim()).filter(Boolean).flatMap(t=>_split(t,220))}
+function _playUrl(url,id){return new Promise(res=>{if(id!==_playId)return res(true);const a=_el();a.muted=false;a.playbackRate=.95;a.onended=()=>res(true);a.onerror=()=>res(false);a.src=url;const pr=a.play();if(pr)pr.then(()=>{_unlocked=true}).catch(()=>res(false))})}
+function _deviceSpeak(part,lang){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="en"?"en-US":lang==="fr"?"fr-FR":lang==="de"?"de-DE":"ar-EG";u.rate=.88;const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang));if(vs.length)u.voice=vs.find(v=>/natural|premium|enhanced/i.test(v.name))||vs[0];u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}
 async function speak(text,lang){stopSpeak();const id=_playId;lang=(lang||"ar-EG").slice(0,2);
  text=String(text).replace(/[ً-ٰٟ]/g,"").replace(/«|»/g,"");
  const voice=lang==="en"?"en-US-AriaNeural":lang==="fr"?"fr-FR-DeniseNeural":lang==="de"?"de-DE-KatjaNeural":"ar-EG-SalmaNeural";
- for(const part of _chunks(text)){if(id!==_playId)return;
+ const parts=_chunks(text);
+ /* سفاري: لا ننتظر Edge (يرفضه ويضيع إذن اللمسة) — صوت جوجل الطبيعي يبدأ فورًا داخل اللمسة */
+ if(_isIOS||_neuralFail){
+   const urls=parts.flatMap(part=>_gttsUrls(part,lang));
+   for(const url of urls){if(id!==_playId)return;const ok=await _playUrl(url,id);if(!ok){await _deviceSpeak(decodeURIComponent(new URL(url).searchParams.get("q")||""),lang)}}
+   return}
+ for(const part of parts){if(id!==_playId)return;
   let urls=null;const key=voice+"|"+part;
   if(_audioCache.has(key))urls=_audioCache.get(key);
   else if(!_neuralFail){try{const blob=await _edgeTTS(part,voice);urls=[URL.createObjectURL(blob)]}catch(e){_neuralFail=true}}
   if(!urls)urls=_gttsUrls(part,lang);
   if(_audioCache.size>60)_audioCache.delete(_audioCache.keys().next().value);
   _audioCache.set(key,urls);
-  for(const url of urls){if(id!==_playId)return;
-   const ok=await new Promise(res=>{_audio=new Audio(url);_audio.playbackRate=.95;_audio.onended=()=>res(true);_audio.onerror=()=>res(false);_audio.play().catch(()=>res(false))});
-   if(!ok){/* آخر حل: صوت الجهاز عند انقطاع الإنترنت */
-    await new Promise(res=>{try{const u=new SpeechSynthesisUtterance(part);u.lang=lang==="en"?"en-US":lang==="fr"?"fr-FR":lang==="de"?"de-DE":"ar-EG";u.rate=.88;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}catch(e){res()}})}}}}
+  for(const url of urls){if(id!==_playId)return;const ok=await _playUrl(url,id);if(!ok)await _deviceSpeak(part,lang)}}}
 function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.35)}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#6c4cf1","#ffc93c","#2ec27e","#ff8ac2","#3aa7ff"];for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>${esc(S.name)} • ثالثة إعدادي • منهج مصري ترم أول</p></div>
