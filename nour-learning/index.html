@@ -249,8 +249,10 @@ function shuffleOpts(q){const order=q.opts.map((o,i)=>i);for(let i=order.length-
 function startReview(){const refs=Object.keys(S.mistakes).slice(0,8);if(!refs.length)return;
  const qs=refs.map(r=>{const[a,b,c]=r.split("-");const src=+c>=100?(EXAM[a+"-"+b]||[])[+c-100]:subj(a).lessons[+b].qs[+c];return src?{...src,kind:+c>=100?"exam":"train",ref:r}:null}).filter(Boolean).map(shuffleOpts);
  quiz={mode:"review",qs,idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+function exitQuiz(dest){try{stopSpeak()}catch(e){}const sid=quiz&&quiz.sid,li=quiz&&quiz.li;quiz=null;if(dest==="lessons"&&sid){cur={subject:sid}}else if(dest==="lesson"&&sid){cur={subject:sid,lesson:li}}else{cur=null}view="home";render();window.scrollTo(0,0)}
+window.exitQuiz=exitQuiz;
 function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):null;
- app.innerHTML=header()+`<div class="card"><div class="row" style="justify-content:space-between">
+ app.innerHTML=header()+`<div style="position:sticky;top:8px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px;background:#fff;border:3px solid #6c4cf1;border-radius:18px;box-shadow:0 8px 22px #3a2a7a33">${quiz.sid?`<button class="btn primary" style="flex:1;min-width:150px;font-size:19px" onclick="exitQuiz('lessons')">⬅️ رجوع لدروس المادة</button><button class="btn ghost" style="flex:1;min-width:140px;font-size:17px" onclick="exitQuiz('lesson')">📖 رجوع لشرح الدرس</button>`:`<button class="btn primary" style="flex:1;min-width:150px;font-size:19px" onclick="exitQuiz('home')">⬅️ رجوع للدروس</button>`}<button class="btn" style="flex:1;min-width:140px;font-size:17px" onclick="exitQuiz('home')">🏠 خروج للرئيسية</button></div><div class="card"><div class="row" style="justify-content:space-between">
  <b>${quiz.mode==="review"?"🔁 مراجعة الأخطاء":s.icon+" "+s.lessons[quiz.li].t}</b><span class="pill">سؤال ${quiz.idx+1} من ${quiz.qs.length}</span></div>
  <div style="margin:10px 0"><span class="examTag">${q.listen?"👂 اسمع واختار":q.kind==="exam"?"📝 سؤال شبه الامتحان":"🎮 سؤال تدريب"}</span></div>
  <div class="bar"><i style="width:${quiz.idx/quiz.qs.length*100}%"></i></div>
@@ -261,6 +263,7 @@ function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):nul
  ${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">${["أ","ب","ج"][i]} ) ${o}</button>`).join("")}
  <div class="feedback" id="fb"></div>
  <button class="btn primary" id="nextBtn" style="display:none" onclick="nextQ()">${quiz.idx+1<quiz.qs.length?"السؤال اللي بعده ➡️":"شوف النتيجة 🏆"}</button>
+ <div style="margin-top:16px"><button class="btn ghost" style="font-size:18px" onclick="exitQuiz('${quiz.sid?"lessons":"home"}')">⬅️ خروج من الأسئلة ورجوع للدروس</button></div>
  </div>`;
  if(S.autoRead&&quiz._spoken!==quiz.idx){quiz._spoken=quiz.idx;setTimeout(()=>{if(quiz&&!quiz.answered)speakQAll()},350)}}
 function qLang(){const s=quiz.sid?subj(quiz.sid):null;const q=quiz.qs[quiz.idx];if(q.listen&&/^[A-Za-zÄÖÜäöüß]/.test(q.listen))return s?subjLang(s):"en-US";return s&&s.id!=="ict"?subjLang(s):(/^[A-Za-z]/.test(q.q)?"en-US":"ar-EG")}
@@ -453,6 +456,63 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))Promise.re
       },600);
     }
   },1200);
+})();
+</script>
+
+
+<script>
+/* ===== صوت عصبي طبيعي مُجهّز مسبقًا (Salma/Aria/Katja/Denise) =====
+   الملفات في audio/*.b64.txt (base64 لملف mp3) لأن النشر عبر GitHub
+   يقبل نصوص UTF-8 فقط. لو الملف ما اشتغلش، بنرجع للصوت القديم تلقائيًا. */
+(function(){
+  var seq=0, el=null, cache={};
+  function audioEl(){ if(!el){ el=new Audio(); el.playsInline=true; el.preload="auto"; } return el; }
+  var unlocked=false;
+  function unlock(){ if(unlocked)return; try{ var a=audioEl(); a.muted=true;
+    a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+    var p=a.play(); if(p)p.then(function(){a.pause();a.muted=false;unlocked=true}).catch(function(){a.muted=false});
+  }catch(e){} }
+  ["pointerdown","touchend","click"].forEach(function(ev){document.addEventListener(ev,unlock,{passive:true})});
+  function stopMine(){ seq++; if(el)try{el.pause()}catch(e){} }
+  function playFile(name){
+    var my=++seq;
+    return new Promise(function(res){
+      function start(url){
+        if(my!==seq)return res(true);
+        var a=audioEl(), done=false;
+        var fin=function(v){ if(done)return; done=true; a.onended=a.onerror=null; res(v); };
+        a.onended=function(){fin(true)};
+        a.onerror=function(){fin(false)};
+        a.muted=false; a.volume=1; a.playbackRate=1; a.src=url;
+        var p=a.play(); if(p)p.catch(function(){fin(false)});
+        setTimeout(function(){ if(!done&&a.paused&&a.currentTime===0)fin(false); },8000);
+      }
+      if(cache[name])return start(cache[name]);
+      fetch("audio/"+name+".b64.txt").then(function(r){
+        if(!r.ok)throw new Error(r.status); return r.text();
+      }).then(function(b64){
+        var bin=atob(b64.trim()), bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        var url=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+        cache[name]=url; start(url);
+      }).catch(function(){ res(false); });
+    });
+  }
+  window.__playPregenerated=playFile;
+  var origStop=window.stopSpeak;
+  window.stopSpeak=function(){ stopMine(); if(origStop)origStop(); };
+  var origSpeak=window.speak;
+  if(origSpeak)window.speak=function(){ stopMine(); return origSpeak.apply(null,arguments); };
+
+  var origSpeakLesson=window.speakLesson;
+  window.speakLesson=function(){
+    try{
+      var s=subj(cur.subject), name=s.id+"-"+cur.lesson;
+      if(origStop)origStop();
+      playFile(name).then(function(ok){ if(!ok&&origSpeakLesson)origSpeakLesson(); });
+    }catch(e){ if(origSpeakLesson)origSpeakLesson(); }
+  };
+
 })();
 </script>
 </body>

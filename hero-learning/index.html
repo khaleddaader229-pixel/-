@@ -479,8 +479,10 @@ function shuffleOpts(q){const order=q.opts.map((o,i)=>i);for(let i=order.length-
 function startReview(){const refs=Object.keys(S.mistakes).slice(0,8);if(!refs.length)return;
  const qs=refs.map(r=>{const[a,b,c]=r.split("-");const src=+c>=100?(EXAM[a+"-"+b]||[])[+c-100]:subj(a).lessons[+b].qs[+c];return src?{...src,kind:+c>=100?"exam":"train",ref:r}:null}).filter(Boolean).map(shuffleOpts);
  quiz={mode:"review",qs,idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+function exitQuiz(dest){try{stopSpeak()}catch(e){}const sid=quiz&&quiz.sid,li=quiz&&quiz.li;quiz=null;if(dest==="lessons"&&sid){cur={subject:sid}}else if(dest==="lesson"&&sid){cur={subject:sid,lesson:li}}else{cur=null}view="home";render();window.scrollTo(0,0)}
+window.exitQuiz=exitQuiz;
 function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):null;
- app.innerHTML=header()+`<div class="card"><div class="row" style="justify-content:space-between">
+ app.innerHTML=header()+`<div style="position:sticky;top:8px;z-index:60;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px;background:#fff;border:3px solid #6c4cf1;border-radius:18px;box-shadow:0 8px 22px #3a2a7a33">${quiz.sid?`<button class="btn primary" style="flex:1;min-width:150px;font-size:19px" onclick="exitQuiz('lessons')">⬅️ رجوع لدروس المادة</button><button class="btn ghost" style="flex:1;min-width:140px;font-size:17px" onclick="exitQuiz('lesson')">📖 رجوع لشرح الدرس</button>`:`<button class="btn primary" style="flex:1;min-width:150px;font-size:19px" onclick="exitQuiz('home')">⬅️ رجوع للدروس</button>`}<button class="btn" style="flex:1;min-width:140px;font-size:17px" onclick="exitQuiz('home')">🏠 خروج للرئيسية</button></div><div class="card"><div class="row" style="justify-content:space-between">
  <b>${quiz.mode==="review"?"🔁 مراجعة الأخطاء":s.icon+" "+s.lessons[quiz.li].t}</b><span class="pill">سؤال ${quiz.idx+1} من ${quiz.qs.length}</span></div>
  <div style="margin:10px 0"><span class="examTag">${q.listen?"👂 اسمع واختار":q.kind==="exam"?"📝 سؤال شبه الامتحان":"🎮 سؤال تدريب"}</span></div>
  <div class="bar"><i style="width:${quiz.idx/quiz.qs.length*100}%"></i></div>
@@ -491,6 +493,7 @@ function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):nul
  ${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">${["أ","ب","ج"][i]} ) ${o}</button>`).join("")}
  <div class="feedback" id="fb"></div>
  <button class="btn primary" id="nextBtn" style="display:none" onclick="nextQ()">${quiz.idx+1<quiz.qs.length?"السؤال اللي بعده ➡️":"شوف النتيجة 🏆"}</button>
+ <div style="margin-top:16px"><button class="btn ghost" style="font-size:18px" onclick="exitQuiz('${quiz.sid?"lessons":"home"}')">⬅️ خروج من الأسئلة ورجوع للدروس</button></div>
  </div>`;
  if(S.autoRead&&quiz._spoken!==quiz.idx){quiz._spoken=quiz.idx;setTimeout(()=>{if(quiz&&!quiz.answered)speakQAll()},350)}}
 function qLang(){const s=quiz.sid?subj(quiz.sid):null;const q=quiz.qs[quiz.idx];if(q.listen&&/^[A-Za-zÄÖÜäöüß]/.test(q.listen))return s?subjLang(s):"en-US";return s&&s.id!=="ict"?subjLang(s):(/^[A-Za-z]/.test(q.q)?"en-US":"ar-EG")}
