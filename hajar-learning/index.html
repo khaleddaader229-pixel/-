@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>هاجر تلعب وتتعلّم 🌈</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff8ac2">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fff3fa,#e8f6ff 55%,#fffbe8);min-height:100vh;color:#4a2b5c}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.top{text-align:center;padding:8px 0 2px}
+.top .face{font-size:64px;line-height:1;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+h1{margin:4px 0 2px;font-size:34px;color:#d63384}
+.sub{font-size:18px;color:#7a5c8f;margin:0 0 8px}
+.stars{font-size:22px;background:#fff;border-radius:999px;display:inline-block;padding:6px 20px;box-shadow:0 3px 10px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.cat{border:0;border-radius:28px;padding:22px 8px 16px;cursor:pointer;color:#fff;font-family:inherit;box-shadow:0 6px 0 #0002,0 10px 18px #0002;transition:transform .12s}
+.cat:active{transform:scale(.94)}
+.cat .e{font-size:58px;display:block;line-height:1.15}
+.cat .t{font-size:25px;font-weight:800;display:block}
+.cat .s{font-size:16px;opacity:.92}
+.back{border:0;background:#fff;color:#d63384;font-size:21px;font-weight:800;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 12px #0002;font-family:inherit}
+h2.title{text-align:center;font-size:32px;margin:14px 0 4px}
+.hint{text-align:center;font-size:19px;color:#7a5c8f;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.card{border:0;border-radius:26px;background:#fff;padding:16px 6px 12px;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 #0001,0 8px 16px #0001;transition:transform .12s}
+.card:active{transform:scale(.92)}
+.card .e{font-size:62px;display:block;line-height:1.2}
+.card .w{font-size:27px;font-weight:800;color:#4a2b5c;display:block}
+.card .w2{font-size:19px;color:#9a7bb0;display:block}
+.card.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.14) rotate(-2deg)}}
+.big{text-align:center;background:#fff;border-radius:32px;padding:22px 14px;box-shadow:0 8px 22px #0001;margin-bottom:16px}
+.big .e{font-size:120px;line-height:1.15;display:block;animation:bob 2.4s ease-in-out infinite}
+.big .w{font-size:52px;font-weight:900;color:#d63384}
+.big .w2{font-size:28px;color:#7a5c8f}
+.say{border:0;background:#ff8ac2;color:#fff;font-size:26px;font-weight:900;border-radius:999px;padding:16px 38px;cursor:pointer;box-shadow:0 6px 0 #d63384;font-family:inherit;margin:8px 4px}
+.say:active{transform:translateY(4px);box-shadow:0 2px 0 #d63384}
+.say.alt{background:#3aa7ff;box-shadow:0 6px 0 #1c7ed6}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{border:4px solid transparent;border-radius:26px;background:#fff;padding:18px 4px;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px #0001}
+.opt .e{font-size:70px;display:block;line-height:1.2}
+.opt .w{font-size:24px;font-weight:800;color:#4a2b5c}
+.opt.good{border-color:#2ec27e;background:#eafff3;animation:pop .6s}
+.opt.bad{border-color:#ffb3b3;opacity:.55}
+.praise{text-align:center;font-size:34px;font-weight:900;color:#2ec27e;min-height:46px;margin:12px 0}
+.song{background:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 6px 16px #0001;text-align:center}
+.song .e{font-size:56px}
+.song p{font-size:22px;line-height:1.9;margin:8px 0;white-space:pre-line}
+.parent{background:#fff;border-radius:26px;padding:20px;box-shadow:0 6px 16px #0001;font-size:18px;line-height:1.9}
+.parent h3{color:#d63384;margin:14px 0 4px}
+.confetti i{position:fixed;top:-14px;width:12px;height:18px;border-radius:3px;z-index:99;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.foot{text-align:center;color:#9a7bb0;font-size:15px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== بيانات هاجر (٣ سنوات): لمس، سمع، تكرار ===== */
+const CATS=[
+{id:"ar",e:"🔤",t:"حروف عربي",s:"أ ب ت",c:"#ff8ac2",lang:"ar",items:[
+["أ","أسد","🦁"],["ب","بطة","🦆"],["ت","تفاحة","🍎"],["ث","ثعلب","🦊"],["ج","جمل","🐪"],["ح","حصان","🐴"],["خ","خروف","🐑"],["د","دجاجة","🐔"],["ذ","ذئب","🐺"],["ر","أرنب","🐰"],["ز","زرافة","🦒"],["س","سمكة","🐠"],["ش","شمس","☀️"],["ص","صقر","🦅"],["ض","ضفدع","🐸"],["ط","طائرة","✈️"],["ظ","ظبي","🦌"],["ع","عنب","🍇"],["غ","غيمة","☁️"],["ف","فيل","🐘"],["ق","قمر","🌙"],["ك","كتاب","📖"],["ل","ليمون","🍋"],["م","موز","🍌"],["ن","نجمة","⭐"],["هـ","هلال","🌙"],["و","وردة","🌹"],["ي","يد","✋"]]},
+{id:"en",e:"ABC",t:"English Letters",s:"A B C",c:"#3aa7ff",lang:"en",items:[
+["A","Apple","🍎"],["B","Ball","⚽"],["C","Cat","🐱"],["D","Dog","🐶"],["E","Elephant","🐘"],["F","Fish","🐠"],["G","Grapes","🍇"],["H","Horse","🐴"],["I","Ice cream","🍦"],["J","Juice","🧃"],["K","Kite","🪁"],["L","Lion","🦁"],["M","Moon","🌙"],["N","Nose","👃"],["O","Orange","🍊"],["P","Penguin","🐧"],["Q","Queen","👸"],["R","Rabbit","🐰"],["S","Sun","☀️"],["T","Tiger","🐯"],["U","Umbrella","☂️"],["V","Violin","🎻"],["W","Whale","🐳"],["X","Box","📦"],["Y","Yo-yo","🪀"],["Z","Zebra","🦓"]]},
+{id:"num",e:"🔢",t:"الأرقام",s:"١ ٢ ٣ • 1 2 3",c:"#2ec27e",lang:"ar",items:[
+["١","واحد • One","🍎"],["٢","اثنان • Two","🍎🍎"],["٣","ثلاثة • Three","⭐⭐⭐"],["٤","أربعة • Four","🎈🎈🎈🎈"],["٥","خمسة • Five","✋"],["٦","ستة • Six","🐥🐥🐥🐥🐥🐥"],["٧","سبعة • Seven","🌈"],["٨","ثمانية • Eight","🕷️"],["٩","تسعة • Nine","🎈"],["١٠","عشرة • Ten","🙌"]]},
+{id:"col",e:"🎨",t:"الألوان",s:"Colors",c:"#ff6b6b",lang:"ar",items:[
+["أحمر","Red","🍓","#e63946"],["أزرق","Blue","💙","#1c7ed6"],["أصفر","Yellow","🌻","#f2b705"],["أخضر","Green","🍏","#2ec27e"],["برتقالي","Orange","🍊","#f76707"],["وردي","Pink","🌸","#ff8ac2"],["بنفسجي","Purple","🍇","#845ef7"],["أبيض","White","🤍","#adb5bd"],["أسود","Black","🖤","#343a40"],["بني","Brown","🐻","#a0522d"]]},
+{id:"shape",e:"🔷",t:"الأشكال",s:"Shapes",c:"#845ef7",lang:"ar",items:[
+["دائرة","Circle","⭕"],["مربع","Square","🟦"],["مثلث","Triangle","🔺"],["نجمة","Star","⭐"],["قلب","Heart","❤️"],["مستطيل","Rectangle","▭"]]},
+{id:"animal",e:"🐶",t:"الحيوانات وأصواتها",s:"Animals",c:"#f76707",lang:"ar",items:[
+["قطة","مياو مياو","🐱"],["كلب","هوهو","🐶"],["بقرة","مووو","🐮"],["خروف","ماء ماء","🐑"],["بطة","بط بط","🦆"],["دجاجة","كوكو","🐔"],["حصان","إييي","🐴"],["أسد","زئير","🦁"],["فيل","بوق","🐘"],["ضفدع","نقيق","🐸"],["عصفور","زقزقة","🐦"],["سمكة","تسبح في الماء","🐠"]]},
+{id:"body",e:"👀",t:"جسمي",s:"My Body",c:"#e64980",lang:"ar",items:[
+["عين","Eye","👀"],["أنف","Nose","👃"],["فم","Mouth","👄"],["أذن","Ear","👂"],["يد","Hand","✋"],["رجل","Leg","🦵"],["رأس","Head","🙂"],["شعر","Hair","💇"],["أسنان","Teeth","🦷"],["بطن","Tummy","🤰"]]},
+{id:"family",e:"👨‍👩‍👧",t:"عائلتي",s:"My Family",c:"#15aabf",lang:"ar",items:[
+["بابا","Daddy","👨"],["ماما","Mommy","👩"],["هاجر","أنا هاجر","👧"],["أخ","Brother","👦"],["أخت","Sister","👧"],["جدو","Grandpa","👴"],["تيتة","Grandma","👵"],["بيبي","Baby","👶"]]},
+{id:"food",e:"🍎",t:"أكل وفاكهة",s:"Food",c:"#94d82d",lang:"ar",items:[
+["تفاحة","Apple","🍎"],["موز","Banana","🍌"],["عنب","Grapes","🍇"],["برتقال","Orange","🍊"],["فراولة","Strawberry","🍓"],["بطيخ","Watermelon","🍉"],["حليب","Milk","🥛"],["خبز","Bread","🍞"],["بيضة","Egg","🥚"],["جبن","Cheese","🧀"]]},
+{id:"words",e:"💬",t:"كلماتي الأولى",s:"First Words",c:"#fab005",lang:"ar",items:[
+["سلام","Hello","👋"],["شكرًا","Thank you","🙏"],["من فضلك","Please","🥺"],["ماء","Water","💧"],["كرة","Ball","⚽"],["سيارة","Car","🚗"],["شمس","Sun","☀️"],["قمر","Moon","🌙"],["نجمة","Star","⭐"],["حب","Love","❤️"]]}
+];
+const SONGS=[
+{e:"⭐",t:"نجمة صغيرة",lang:"ar",lines:"نجمة صغيرة تلمع في السماء\nأحب أن أراكِ يا نجمة\nفوق فوق في الأعالي\nنجمة صغيرة تلمع في السماء"},
+{e:"🚌",t:"العجلات تدور",lang:"ar",lines:"عجلات الحافلة تدور تدور\nتدور تدور تدور\nعجلات الحافلة تدور تدور\nطول الطريق"},
+{e:"🌟",t:"Twinkle Twinkle",lang:"en",lines:"Twinkle twinkle little star\nHow I wonder what you are\nUp above the world so high\nLike a diamond in the sky"},
+{e:"🐑",t:"Mary Had a Lamb",lang:"en",lines:"Mary had a little lamb\nLittle lamb little lamb\nMary had a little lamb\nIts fleece was white as snow"}
+];
+let stars=+(localStorage.getItem("hajar-stars")||0);
+let view="home",cat=null,idx=0,quiz=null;
+const $=s=>document.querySelector(s);
+function saveStars(){localStorage.setItem("hajar-stars",stars)}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ===== صوت طبيعي: عصبي في Edge، جوجل الطبيعي في سفاري/كروم، الجهاز آخر حل ===== */
+let _audio=null,_playId=0,_neuralFail=false,_unlocked=false,_utter=null;const _cache=new Map();
+const _isEdge=/Edg\//.test(navigator.userAgent);
+function _getAudio(){if(!_audio){_audio=new Audio();_audio.playsInline=true;_audio.preload="auto"}return _audio}
+function unlockAudio(){try{const a=_getAudio();if(_unlocked)return;
+ a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+ const pr=a.play();if(pr)pr.then(()=>{a.pause();a.muted=false;_unlocked=true}).catch(()=>{a.muted=false});
+ try{speechSynthesis.getVoices()}catch(e){}}catch(e){}}
+["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
+function stopSpeak(){_playId++;if(_audio)try{_audio.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+async function _secMsGec(){const token="6A5AA1D4EAFF4E9FB37E23D68491D6F4";let ticks=(Date.now()/1000+11644473600)*1e7;ticks-=ticks%3e9;
+ const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ticks.toFixed(0)+token));
+ return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()}
+function _xmlEsc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+async function _edgeTTS(text,voice){const gec=await _secMsGec();
+ const cid=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ const url="wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId="+cid+"&Sec-MS-GEC="+gec+"&Sec-MS-GEC-Version=2-143.0.3650.75";
+ return await new Promise((resolve,reject)=>{const ws=new WebSocket(url);ws.binaryType="arraybuffer";const chunks=[];let done=false;
+  const timer=setTimeout(()=>fin(new Error("timeout")),7000);
+  function fin(e,v){if(done)return;done=true;clearTimeout(timer);try{ws.close()}catch(_){}e?reject(e):resolve(v)}
+  ws.onopen=()=>{const ts=new Date().toISOString();
+   ws.send("X-Timestamp:"+ts+"\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n"+JSON.stringify({context:{synthesis:{audio:{metadataoptions:{sentenceBoundaryEnabled:false,wordBoundaryEnabled:false},outputFormat:"audio-24khz-48kbitrate-mono-mp3"}}}}));
+   const ssml="<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='"+voice.slice(0,5)+"'><voice name='"+voice+"'><prosody pitch='+8%' rate='-18%' volume='+0%'>"+_xmlEsc(text)+"</prosody></voice></speak>";
+   ws.send("X-RequestId:"+cid+"\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:"+ts+"Z\r\nPath:ssml\r\n\r\n"+ssml)};
+  ws.onmessage=ev=>{if(typeof ev.data==="string"){if(ev.data.includes("Path:turn.end"))chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("no audio"))}
+   else{const buf=new Uint8Array(ev.data),hl=(buf[0]<<8)|buf[1],hdr=new TextDecoder().decode(buf.slice(2,2+hl));if(hdr.includes("Path:audio"))chunks.push(buf.slice(2+hl))}};
+  ws.onerror=()=>fin(new Error("ws"));ws.onclose=()=>chunks.length?fin(null,new Blob(chunks,{type:"audio/mpeg"})):fin(new Error("closed"))})}
+function _gttsUrls(text,lang){return["https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl="+lang+"&q="+encodeURIComponent(text),
+ "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(text)]}
+function _playUrl(url,id){return new Promise(res=>{if(id!==_playId)return res(true);
+ const a=_getAudio();let done=false;const fin=v=>{if(done)return;done=true;a.onended=a.onerror=null;res(v)};
+ a.onended=()=>fin(true);a.onerror=()=>fin(false);a.src=url;a.playbackRate=.85;
+ const pr=a.play();if(pr)pr.then(()=>{_unlocked=true}).catch(()=>fin(false));
+ setTimeout(()=>{if(!done&&a.paused&&a.currentTime===0)fin(false)},4000)})}
+function _deviceSpeak(part,lang){return new Promise(res=>{try{
+ const u=new SpeechSynthesisUtterance(part);_utter=u;
+ u.lang=lang==="en"?"en-US":"ar-EG";u.rate=.75;u.pitch=1.15;
+ const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));
+ if(v)u.voice=v;let done=false;const fin=()=>{if(done)return;done=true;res()};
+ u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);speechSynthesis.resume();
+ setTimeout(fin,Math.max(4000,part.length*260))}catch(e){res()}})}
+async function speak(text,lang){stopSpeak();const id=_playId;lang=(lang||"ar").slice(0,2);
+ text=String(text).replace(/\s+/g," ").trim();if(!text)return;
+ const voice=lang==="en"?"en-US-AriaNeural":"ar-EG-SalmaNeural";
+ const parts=text.split(/(?<=[.!؟?\n])\s+/).filter(Boolean);
+ for(const part of parts){if(id!==_playId)return;
+  let urls=null;const key=voice+"|"+part;
+  if(_cache.has(key))urls=_cache.get(key);
+  else if(_isEdge&&!_neuralFail){try{const blob=await _edgeTTS(part,voice);urls=[URL.createObjectURL(blob)]}catch(e){_neuralFail=true}}
+  if(!urls)urls=_gttsUrls(part,lang);
+  if(_cache.size>120)_cache.delete(_cache.keys().next().value);
+  _cache.set(key,urls);
+  let played=false;
+  for(const url of urls){if(id!==_playId)return;if(await _playUrl(url,id)){played=true;break}}
+  if(!played&&id===_playId)await _deviceSpeak(part,lang)}}
+function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?990:330;g.gain.setValueAtTime(.16,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.4);o.start();o.stop(C.currentTime+.4)}catch(e){}}
+function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#ff8ac2","#ffc93c","#2ec27e","#3aa7ff","#845ef7"];
+ for(let i=0;i<60;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+function praise(){const p=["برافو يا هاجر! 🎉","شاطرة! ⭐","أحسنتِ! 🌈","رائع! 🎈"];return p[Math.floor(Math.random()*p.length)]}
+
+/* ===== الشاشات ===== */
+function header(){return`<div class="top"><div class="face">👧🌈</div><h1>هاجر تلعب وتتعلّم</h1>
+<p class="sub">المسي، اسمعي، وكرّري معايا 💕</p><span class="stars">⭐ ${stars} نجمة</span></div>`}
+function render(){const app=$("#app");
+ if(view==="home"){app.innerHTML=header()+`<div class="grid">${CATS.map(c=>
+  `<button class="cat" style="background:${c.c}" onclick="openCat('${c.id}')"><span class="e">${c.e}</span><span class="t">${c.t}</span><span class="s">${c.s}</span></button>`).join("")}
+  <button class="cat" style="background:#ff922b" onclick="go('songs')"><span class="e">🎵</span><span class="t">أغاني</span><span class="s">غنّي معايا</span></button>
+  <button class="cat" style="background:#9775fa" onclick="startQuiz()"><span class="e">🎮</span><span class="t">لعبة فين؟</span><span class="s">اسمعي واختاري</span></button>
+  </div>
+  <div style="text-align:center;margin-top:20px"><button class="back" onclick="go('parent')">👨‍👩‍👧 دليل ماما وبابا</button></div>
+  <p class="foot">برنامج هاجر • ٣ سنوات • الصوت يحتاج إنترنت</p>`;return}
+ if(view==="cat"){const c=cat,it=c.items[idx];
+  app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+  <h2 class="title">${c.e} ${c.t}</h2><p class="hint">المسي الصورة واسمعي وكرّري 👇</p>
+  <div class="big"><span class="e">${it[2]}</span><div class="w" ${it[3]?`style="color:${it[3]}"`:""}>${esc(it[0])}</div>
+  <div class="w2">${esc(it[1])}</div>
+  <button class="say" onclick="sayItem()">🔊 اسمعي وكرّري</button>
+  <button class="say alt" onclick="nextItem()">التالي ⏭️</button></div>
+  <div class="cards">${c.items.map((x,i)=>`<button class="card" id="card${i}" onclick="pick(${i})">
+   <span class="e">${x[2]}</span><span class="w" ${x[3]?`style="color:${x[3]}"`:""}>${esc(x[0])}</span><span class="w2">${esc(x[1])}</span></button>`).join("")}</div>`;
+  return}
+ if(view==="songs"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+  <h2 class="title">🎵 أغاني هاجر</h2><p class="hint">المسي وغنّي معايا</p>
+  ${SONGS.map((s,i)=>`<div class="song"><div class="e">${s.e}</div><h3 style="margin:4px;font-size:26px">${s.t}</h3>
+  <p>${esc(s.lines)}</p><button class="say" onclick="sing(${i})">▶️ غنّي</button></div>`).join("")}`;return}
+ if(view==="quiz"){const q=quiz;
+  app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+  <h2 class="title">🎮 لعبة فين؟</h2>
+  <div style="text-align:center"><button class="say" onclick="askQuiz()">🔊 اسمعي السؤال</button></div>
+  <div class="praise" id="praise">${q.msg||""}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">
+   <span class="e">${o[2]}</span><span class="w">${esc(o[0])}</span></button>`).join("")}</div>
+  <div style="text-align:center;margin-top:16px"><span class="stars">⭐ ${stars} نجمة</span></div>`;return}
+ if(view==="parent"){app.innerHTML=`<button class="back" onclick="go('home')">🏠 الرئيسية</button>
+  <h2 class="title">👨‍👩‍👧 دليل ماما وبابا</h2><div class="parent">
+  <h3>إزاي تلعبوا؟</h3>
+  <p>١٠–١٥ دقيقة بس في اليوم، واقعدوا جنبها. كل بطاقة: تلمس، تسمع، وتكرر بصوت عالٍ. لو نطقت أي صوت قريب شجعوها فورًا «برافو» وصفقوا. ما تصححوش بقسوة، قولوا الكلمة الصح بابتسامة وخلوها تكرر.</p>
+  <h3>خطة أسبوع بسيطة</h3>
+  <p>السبت: ألوان وحيوانات • الأحد: حروف عربي (٥ بس) • الاثنين: أرقام وجسمي • الثلاثاء: English Letters (٥) • الأربعاء: عائلتي وكلماتي • الخميس: أشكال وأكل • الجمعة: أغاني ولعبة فين؟</p>
+  <h3>بره الشاشة أهم</h3>
+  <p>سمّوا الحاجات الحقيقية طول اليوم: «دي تفاحة حمراء»، عدّوا السلالم، غنّوا الأغاني، اقرأوا قصة مصورة قبل النوم، والعبوا «فين الأنف؟» على جسمها. الكلام معاها هو أقوى معلم.</p>
+  <h3>ملحوظة</h3>
+  <p>ده برنامج تأسيسي باللعب لأصوات وكلمات عمر ٣ سنوات بالعربي والإنجليزي، مش بديل عن حضانة أو متابعة نمو. لو تأخر الكلام ملحوظ، استشيروا طبيب أطفال أو أخصائي تخاطب.</p>
+  </div>`;return}
+}
+function go(v){stopSpeak();view=v;render();window.scrollTo(0,0)}
+function openCat(id){cat=CATS.find(c=>c.id===id);idx=0;view="cat";render();window.scrollTo(0,0);setTimeout(sayItem,350)}
+function itemText(c,it){
+ if(c.id==="ar")return `حرف ${it[0]}. ${it[1]}. كرري: ${it[1]}`;
+ if(c.id==="en")return `${it[0]}. ${it[1]}. Say: ${it[1]}`;
+ if(c.id==="animal")return `${it[0]} تقول: ${it[1]}. كرري: ${it[0]}`;
+ if(c.id==="num")return `${it[1].split("•")[0].trim()}. كرري: ${it[1].split("•")[0].trim()}`;
+ return `${it[0]}. كرري: ${it[0]}`}
+function sayItem(){speak(itemText(cat,cat.items[idx]),cat.lang)}
+function pick(i){idx=i;render();const el=$("#card"+i);if(el){el.classList.add("pop");el.scrollIntoView({behavior:"smooth",block:"center"})}sayItem()}
+function nextItem(){idx=(idx+1)%cat.items.length;render();sayItem()}
+function sing(i){const s=SONGS[i];speak(s.lines.replace(/\n/g,". "),s.lang)}
+/* لعبة فين؟ */
+function startQuiz(){view="quiz";newQuiz();render();setTimeout(askQuiz,400)}
+function newQuiz(){const pool=CATS.filter(c=>["animal","col","food","body","shape","family"].includes(c.id));
+ const c=pool[Math.floor(Math.random()*pool.length)];
+ const shuffled=[...c.items].sort(()=>Math.random()-.5);
+ const opts=shuffled.slice(0,3);const target=opts[Math.floor(Math.random()*3)];
+ quiz={cat:c,opts,target,msg:"",done:false}}
+function askQuiz(){if(!quiz)return;speak(`فين ${quiz.target[0]}؟ المسِي ${quiz.target[0]}`,"ar")}
+function answer(i){if(quiz.done)return;const o=quiz.opts[i],el=$("#opt"+i);
+ if(o===quiz.target){quiz.done=true;el.classList.add("good");stars++;saveStars();beep(true);confetti();
+  quiz.msg=praise();$("#praise").textContent=quiz.msg;
+  speak(`${praise().replace(/[🎉⭐🌈🎈]/g,"")} دي ${o[0]}`,"ar");
+  setTimeout(()=>{newQuiz();render();askQuiz()},2600)}
+ else{el.classList.add("bad");beep(false);speak(`دي ${o[0]}. دوري تاني، فين ${quiz.target[0]}؟`,"ar")}}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
