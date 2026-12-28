@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطل التعلّم — رابعة ابتدائي</title>
+<meta name="description" content="برنامج تعليم ممتع للصف الرابع الابتدائي المصري: عربي وإنجليزي ورياضيات وعلوم ودراسات، دروس قصيرة ونجوم وخطة يومية.">
+<meta name="theme-color" content="#6c4cf1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--p:#6c4cf1;--p2:#8b6cff;--y:#ffc93c;--g:#2ec27e;--r:#ff6b6b;--b:#3aa7ff;--ink:#23203a;--mut:#6f6a8a;--bg:#f4f1ff;--card:#fff;--rad:22px}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#efeaff,#f7f5ff 40%,#fff7e8);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+.wrap{max-width:920px;margin:0 auto;padding:14px 14px 96px}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--p),#ff8ac2);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 20px #6c4cf155}
+.top h1{font-size:22px;margin:0}.top p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.pills{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:#fff;border:2px solid #e7e1ff;border-radius:999px;padding:6px 11px;font-weight:800;font-size:14px}
+.hero{background:linear-gradient(135deg,var(--p),#9a5cff 55%,#ff8ac2);color:#fff;border-radius:28px;padding:22px;box-shadow:0 16px 34px #6c4cf144;position:relative;overflow:hidden}
+.hero:after{content:"⭐";position:absolute;inset-inline-end:14px;top:8px;font-size:64px;opacity:.35;transform:rotate(15deg)}
+.hero h2{margin:0 0 6px;font-size:28px}.hero p{margin:0;opacity:.95;line-height:1.7;max-width:560px}
+.nameRow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1}
+.nameRow input{flex:1;min-width:170px;padding:13px 16px;border-radius:16px;border:0;font-size:17px;font-family:inherit}
+.avatars{display:flex;gap:6px}.avatars button{width:48px;height:48px;border-radius:16px;font-size:26px;background:#ffffff33;border:2px solid transparent}
+.avatars button.sel{background:#fff;border-color:var(--y)}
+.btn{background:var(--y);color:#4a3200;font-weight:900;font-size:17px;padding:13px 22px;border-radius:16px;box-shadow:0 5px 0 #d9a400;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a400}
+.btn.primary{background:var(--p);color:#fff;box-shadow:0 5px 0 #4a32b8}
+.btn.green{background:var(--g);color:#fff;box-shadow:0 5px 0 #1e8f5a}
+.btn.ghost{background:#fff;color:var(--p);box-shadow:none;border:2px solid #ddd2ff}
+.btn:disabled{opacity:.45;cursor:default}
+h2.sec{font-size:21px;margin:24px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.subj{background:var(--card);border-radius:var(--rad);padding:18px;text-align:start;box-shadow:0 8px 22px #3a2a7a14;border:3px solid transparent;transition:.15s;width:100%}
+.subj:hover{transform:translateY(-3px)}
+.subj .ic{font-size:42px}.subj h3{margin:8px 0 4px;font-size:19px}.subj p{margin:0;color:var(--mut);font-size:13px;line-height:1.6}
+.bar{height:12px;background:#eee9ff;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#7be0a3);border-radius:99px;transition:width .5s}
+.card{background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:0 8px 22px #3a2a7a14;margin-bottom:14px}
+.mission{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid #eee9ff;border-radius:18px;margin-bottom:10px;background:#fff;width:100%;text-align:start}
+.mission .ic{font-size:32px}.mission b{font-size:16px}.mission small{display:block;color:var(--mut);margin-top:2px;line-height:1.5}
+.mission .go{margin-inline-start:auto;font-size:22px}
+.mission.done{border-color:#b8ecd2;background:#f0fff6}
+.lesson{display:flex;align-items:center;gap:12px;padding:15px;border:2px solid #eee9ff;border-radius:18px;margin-bottom:10px;background:#fff;width:100%;text-align:start}
+.lesson .n{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:#efeaff;display:grid;place-items:center;font-weight:900;color:var(--p);font-size:18px}
+.lesson.done .n{background:var(--g);color:#fff}
+.lesson b{font-size:16px}.lesson small{display:block;color:var(--mut);margin-top:2px}
+.lesson .st{margin-inline-start:auto;font-size:15px;letter-spacing:2px}
+.explain{font-size:19px;line-height:2;background:#fff8e1;border:2px dashed #ffd66b;border-radius:18px;padding:16px}
+.example{font-size:18px;line-height:1.9;background:#eef7ff;border-radius:18px;padding:14px 16px;margin-top:12px}
+.qtext{font-size:23px;font-weight:800;line-height:1.7;margin:8px 0 16px}
+.opt{display:block;width:100%;text-align:start;background:#fff;border:3px solid #e7e1ff;border-radius:18px;padding:16px;font-size:19px;font-weight:700;margin-bottom:11px;transition:.15s}
+.opt:hover{border-color:var(--p2)}
+.opt.right{background:#e6fff1;border-color:var(--g)}
+.opt.wrong{background:#fff0f0;border-color:var(--r);animation:shake .4s}
+.opt:disabled{cursor:default;opacity:.95}
+@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.feedback{border-radius:18px;padding:16px;font-size:17px;line-height:1.8;margin:6px 0 14px;display:none}
+.feedback.ok{display:block;background:#e6fff1;border:2px solid #9fe8c0}
+.feedback.no{display:block;background:#fff4e5;border:2px solid #ffd66b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.voice{background:#efeaff;color:var(--p);border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px}
+.nav{position:fixed;bottom:0;inset-inline:0;background:#fffffff2;backdrop-filter:blur(8px);border-top:2px solid #eee9ff;display:flex;justify-content:center;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:50}
+.nav button{background:none;padding:7px 13px;border-radius:14px;font-size:13px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:22px}
+.nav button.sel{background:#efeaff;color:var(--p)}
+.bigstars{font-size:56px;letter-spacing:8px;text-align:center}
+.center{text-align:center}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:#fff8e1;border:2px solid #ffd66b;border-radius:18px;padding:13px 16px;margin:5px;font-weight:800;font-size:13px;min-width:104px}
+.badge span{font-size:34px}.badge.lock{opacity:.4;filter:grayscale(1)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid #eee9ff;text-align:start}
+th{color:var(--mut);font-size:13px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.confetti i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:800}
+.mut{color:var(--mut);line-height:1.8}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:11px}
+.kpi div{background:#f7f4ff;border-radius:18px;padding:16px;text-align:center}
+.kpi b{font-size:27px;display:block;color:var(--p)}
+@media(max-width:560px){.hero h2{font-size:24px}.qtext{font-size:21px}.opt{font-size:18px}.pills .pill{padding:5px 8px;font-size:13px}}
+@media print{.nav,.top .pills,.btn{display:none}body{background:#fff}.wrap{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="nav" id="nav"></nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const Q=(q,opts,a,why)=>({q,opts,a,why});
+const SUBJECTS=[
+{id:"arabic",name:"اللغة العربية",icon:"📚",color:"#ff8ac2",desc:"نحو وقراءة وإملاء خطوة خطوة",lessons:[
+{t:"أنواع الكلمة",ex:"الكلمة في العربية ثلاثة أنواع: اسم وهو ما دلّ على إنسان أو حيوان أو شيء، وفعل وهو ما دلّ على حدث في زمن، وحرف يربط الكلمات مثل: في، إلى، على.",eg:"مثال: «ذهبَ أحمدُ إلى المدرسةِ» — ذهبَ: فعل، أحمد والمدرسة: اسمان، إلى: حرف.",qs:[
+Q("كلمة «كتاب» نوعها إيه؟",["اسم","فعل","حرف"],0,"كتاب شيء نراه ونمسكه، فهو اسم."),
+Q("كلمة «يلعبُ» نوعها إيه؟",["اسم","فعل","حرف"],1,"يلعب حدث يحدث الآن، فهو فعل."),
+Q("كلمة «في» نوعها إيه؟",["اسم","فعل","حرف"],2,"«في» حرف جر يربط الكلمات."),
+Q("في جملة «شربَ القطُّ اللبنَ» الفعل هو:",["القط","شربَ","اللبن"],1,"شربَ حدث حدث وانتهى، فهو فعل ماضٍ."),
+Q("أي كلمة اسم؟",["يكتب","مدرسة","على"],1,"مدرسة مكان، فهي اسم.")]},
+{t:"الفاعل",ex:"الفاعل هو من قام بالفعل، ونسأل عنه بـ«مَن الذي فعل؟». الفاعل دائمًا مرفوع، وعلامة رفعه غالبًا الضمة.",eg:"مثال: «لعبَ الولدُ بالكرةِ» — مَن الذي لعب؟ الولدُ، فهو الفاعل.",qs:[
+Q("في «كتبَ التلميذُ الدرسَ» الفاعل هو:",["كتبَ","التلميذُ","الدرسَ"],1,"مَن الذي كتب؟ التلميذ."),
+Q("في «طارتِ العصفورةُ» الفاعل هو:",["طارت","العصفورةُ","لا يوجد"],1,"مَن الذي طار؟ العصفورة."),
+Q("الفاعل يكون دائمًا:",["منصوبًا","مجرورًا","مرفوعًا"],2,"الفاعل مرفوع دائمًا."),
+Q("في «شربتْ مريمُ الماءَ» الفاعل هو:",["مريمُ","الماءَ","شربت"],0,"مَن التي شربت؟ مريم."),
+Q("نسأل عن الفاعل بـ:",["ماذا؟","مَن الذي فعل؟","أين؟"],1,"سؤال الفاعل: مَن الذي فعل؟")]},
+{t:"المبتدأ والخبر",ex:"الجملة الاسمية تبدأ باسم. الاسم الأول اسمه المبتدأ، والكلمة التي تخبرنا عنه اسمها الخبر. الاثنان مرفوعان.",eg:"مثال: «الجوُّ جميلٌ» — الجوُّ: مبتدأ، جميلٌ: خبر أخبرنا عن الجو.",qs:[
+Q("في «العلمُ نورٌ» المبتدأ هو:",["العلمُ","نورٌ","لا يوجد"],0,"الجملة بدأت بـ«العلم» فهو المبتدأ."),
+Q("في «الحديقةُ واسعةٌ» الخبر هو:",["الحديقةُ","واسعةٌ","الاثنان"],1,"واسعة أخبرتنا عن الحديقة."),
+Q("الجملة الاسمية تبدأ بـ:",["فعل","حرف","اسم"],2,"تبدأ باسم، عشان كده اسمها اسمية."),
+Q("في «أخي مجتهدٌ» الخبر هو:",["أخي","مجتهدٌ","لا يوجد"],1,"مجتهد أخبرنا عن أخي."),
+Q("المبتدأ والخبر يكونان:",["مرفوعين","منصوبين","مجرورين"],0,"الاثنان مرفوعان بالضمة غالبًا.")]},
+{t:"علامات الترقيم والإملاء",ex:"النقطة في آخر الجملة الخبرية، وعلامة الاستفهام «؟» بعد السؤال، وعلامة التعجب «!» بعد الدهشة. والتاء المربوطة «ة» تُنطق هاء عند الوقف، والمفتوحة «ت» تُنطق تاء دائمًا.",eg:"مثال: «ما اسمُك؟» سؤال. «ما أجملَ السماءَ!» تعجب. «مدرسة» بالتاء المربوطة.",qs:[
+Q("«أين تسكن» نضع في آخرها:",[".","؟","!"],1,"ده سؤال، فنضع علامة استفهام."),
+Q("«ما أسرعَ هذا القطار» نضع:",[".","؟","!"],2,"فيها دهشة وتعجب."),
+Q("كلمة «شجرة» تنتهي بـ:",["تاء مربوطة","تاء مفتوحة","هاء"],0,"شجرة بالتاء المربوطة."),
+Q("كلمة «بنت» تنتهي بـ:",["تاء مربوطة","تاء مفتوحة","ألف"],1,"بنت بالتاء المفتوحة."),
+Q("«ذهبنا إلى الحديقة» نضع في آخرها:",["؟","!","."],2,"جملة خبرية تنتهي بنقطة.")]},
+{t:"المفرد والمثنى والجمع",ex:"المفرد يدل على واحد، والمثنى على اثنين ونضيف له «ان» أو «ين»، والجمع يدل على أكثر من اثنين مثل: معلمون، كتب، بنات.",eg:"مثال: قلم ← قلمان ← أقلام. معلم ← معلمان ← معلمون.",qs:[
+Q("مثنى «كتاب» هو:",["كتب","كتابان","كتابون"],1,"المثنى نضيف «ان»: كتابان."),
+Q("جمع «معلم» هو:",["معلمان","معلمون","معلمة"],1,"جمع مذكر سالم: معلمون."),
+Q("كلمة «بنات» تدل على:",["واحدة","اثنتين","جمع"],2,"بنات أكثر من اثنتين."),
+Q("مثنى «ولد» هو:",["أولاد","ولدان","ولدون"],1,"ولد + ان = ولدان."),
+Q("جمع «قلم» هو:",["قلمان","أقلام","قلمون"],1,"جمع تكسير: أقلام.")]}]},
+{id:"english",name:"English إنجليزي",icon:"🔤",color:"#3aa7ff",desc:"كلمات وجمل بسيطة بالصوت",lessons:[
+{t:"My Family عائلتي",ex:"نتعلم كلمات العائلة: father أب، mother أم، brother أخ، sister أخت، grandfather جد، grandmother جدة. اضغط زر الصوت واسمع النطق وردّد.",eg:"Example: This is my mother. = دي أمي.",qs:[
+Q("كلمة «أم» بالإنجليزية:",["father","mother","sister"],1,"mother يعني أم."),
+Q("كلمة «أخ» بالإنجليزية:",["brother","grandfather","mother"],0,"brother يعني أخ."),
+Q("This is my father. معناها:",["ده أخويا","ده أبويا","دي أختي"],1,"father يعني أب."),
+Q("كلمة «جدة» بالإنجليزية:",["sister","grandmother","mother"],1,"grandmother يعني جدة."),
+Q("كلمة «أخت» بالإنجليزية:",["brother","father","sister"],2,"sister يعني أخت.")]},
+{t:"School Things أدوات المدرسة",ex:"أدوات المدرسة: book كتاب، pen قلم جاف، pencil قلم رصاص، bag شنطة، ruler مسطرة، rubber أستيكة.",eg:"Example: I have a book. = عندي كتاب.",qs:[
+Q("كلمة «شنطة» بالإنجليزية:",["bag","book","pen"],0,"bag يعني شنطة."),
+Q("كلمة «مسطرة» بالإنجليزية:",["rubber","ruler","pencil"],1,"ruler يعني مسطرة."),
+Q("I have a pen. معناها:",["عندي كتاب","عندي قلم","عندي شنطة"],1,"pen يعني قلم جاف."),
+Q("كلمة «أستيكة» بالإنجليزية:",["book","bag","rubber"],2,"rubber يعني أستيكة."),
+Q("كلمة «قلم رصاص» بالإنجليزية:",["pencil","pen","ruler"],0,"pencil يعني قلم رصاص.")]},
+{t:"He / She / It + verb",ex:"مع he وshe وit نضيف حرف s لآخر الفعل في المضارع البسيط: He plays. She reads. أما مع I وyou وwe وthey فلا نضيف s: They play.",eg:"Example: She likes apples. / They like apples.",qs:[
+Q("He ___ football every day.",["play","plays","playing"],1,"مع He نضيف s: plays."),
+Q("They ___ to school by bus.",["go","goes","going"],0,"مع They بدون s: go."),
+Q("She ___ a story.",["read","reads","reading"],1,"مع She نضيف s: reads."),
+Q("I ___ my homework.",["does","do","doing"],1,"مع I نستخدم do."),
+Q("The cat ___ milk.",["drink","drinks","drinking"],1,"القطة it، فنضيف s: drinks.")]},
+{t:"Can / Can't أقدر / ما أقدرش",ex:"نستخدم can للقدرة: I can swim = أنا أقدر أعوم. وcan't لعدم القدرة: I can't fly = ما أقدرش أطير. بعد can يأتي الفعل بدون أي إضافة.",eg:"Example: A bird can fly, but it can't swim.",qs:[
+Q("A fish ___ swim.",["can","can't","cans"],0,"السمكة تقدر تعوم: can."),
+Q("I ___ fly like a bird.",["can","can't","am"],1,"الإنسان ما يقدرش يطير: can't."),
+Q("She can ___ very well.",["sings","sing","singing"],1,"بعد can الفعل بدون إضافة: sing."),
+Q("معنى can:",["يجب","يقدر","يريد"],1,"can يعني يقدر / يستطيع."),
+Q("He ___ ride a bike. (هو يقدر)",["can't","can","cans"],1,"يقدر = can.")]},
+{t:"Numbers & Colors أرقام وألوان",ex:"الأرقام: ten 10، twenty 20، thirty 30، forty 40، fifty 50، hundred 100. الألوان: red أحمر، blue أزرق، green أخضر، yellow أصفر، black أسود، white أبيض.",eg:"Example: I have twenty books. The sky is blue.",qs:[
+Q("رقم 30 بالإنجليزية:",["twenty","thirty","forty"],1,"thirty يعني ثلاثين."),
+Q("لون «أخضر» بالإنجليزية:",["green","yellow","black"],0,"green يعني أخضر."),
+Q("hundred معناها:",["عشرة","خمسين","مائة"],2,"hundred يعني مائة."),
+Q("لون «أصفر» بالإنجليزية:",["red","yellow","white"],1,"yellow يعني أصفر."),
+Q("رقم 50 بالإنجليزية:",["forty","fifty","ten"],1,"fifty يعني خمسين.")]}]},
+{id:"math",name:"الرياضيات",icon:"🔢",color:"#2ec27e",desc:"أعداد وحساب وكسور وهندسة",lessons:[
+{t:"القيمة المكانية",ex:"كل رقم له مكان وقيمة: آحاد، عشرات، مئات، ألوف. في العدد ٤٥٣٢ الرقم ٥ في مكان المئات وقيمته ٥٠٠، والرقم ٤ في الألوف وقيمته ٤٠٠٠.",eg:"مثال: ٧٨٩١ = ٧٠٠٠ + ٨٠٠ + ٩٠ + ١",qs:[
+Q("قيمة الرقم ٦ في العدد ٦٤٢٥ هي:",["٦","٦٠٠","٦٠٠٠"],2,"الـ٦ في مكان الألوف فقيمتها ٦٠٠٠."),
+Q("الرقم في مكان المئات في ٣٨٥١ هو:",["٣","٨","٥"],1,"٣ ألوف، ٨ مئات، ٥ عشرات، ١ آحاد."),
+Q("العدد «خمسة آلاف وثلاثمائة» يُكتب:",["٥٣٠٠","٥٠٣٠","٣٥٠٠"],0,"٥ ألوف و٣ مئات = ٥٣٠٠."),
+Q("أكبر عدد من الأرقام ٢،٩،٥ هو:",["٢٥٩","٥٩٢","٩٥٢"],2,"نرتب من الأكبر: ٩٥٢."),
+Q("قيمة الرقم ٧ في ٢٧٤ هي:",["٧","٧٠","٧٠٠"],1,"الـ٧ في مكان العشرات فقيمتها ٧٠.")]},
+{t:"الجمع والطرح",ex:"نجمع ونطرح من الآحاد أولًا ثم العشرات ثم المئات. لو الآحاد أكبر من ٩ نرحّل واحدًا للعشرات. وفي الطرح لو الرقم صغير نستلف من اللي جنبه.",eg:"مثال: ٤٧ + ٣٨ = ٨٥. و٩٢ − ٤٥ = ٤٧.",qs:[
+Q("٥٦ + ٢٧ = ؟",["٧٣","٨٣","٨٤"],1,"٦+٧=١٣ نكتب ٣ ونرحل ١، ٥+٢+١=٨ فالناتج ٨٣."),
+Q("٨٤ − ٣٩ = ؟",["٤٥","٥٥","٤٤"],0,"٨٤−٣٩=٤٥."),
+Q("١٢٥ + ٢٥٠ = ؟",["٣٦٥","٣٧٥","٤٧٥"],1,"١٢٥+٢٥٠=٣٧٥."),
+Q("٣٠٠ − ١٥٠ = ؟",["٢٥٠","١٥٠","١٠٠"],1,"٣٠٠−١٥٠=١٥٠."),
+Q("مع أحمد ٧٥ جنيهًا اشترى لعبة بـ٤٠، تبقى معه:",["١١٥","٣٥","٢٥"],1,"٧٥−٤٠=٣٥ جنيهًا.")]},
+{t:"الضرب",ex:"الضرب جمع متكرر: ٤ × ٣ يعني ٤+٤+٤ = ١٢. أي عدد في صفر يساوي صفر، وأي عدد في واحد يساوي نفسه. جدول الضرب هو صديقك، احفظه بالتكرار.",eg:"مثال: ٦ × ٧ = ٤٢. و٨ × ٥ = ٤٠.",qs:[
+Q("٧ × ٨ = ؟",["٥٤","٥٦","٦٤"],1,"٧×٨=٥٦."),
+Q("٩ × ٦ = ؟",["٤٨","٥٤","٥٦"],1,"٩×٦=٥٤."),
+Q("٢٥ × ٤ = ؟",["٨٠","١٠٠","١٢٥"],1,"٢٥×٤=١٠٠."),
+Q("أي عدد × صفر يساوي:",["نفس العدد","واحد","صفر"],2,"الضرب في صفر نتيجته صفر."),
+Q("في الفصل ٥ صفوف في كل صف ٦ تلاميذ، العدد كله:",["١١","٣٠","٥٦"],1,"٥×٦=٣٠ تلميذًا.")]},
+{t:"القسمة والكسور",ex:"القسمة توزيع بالتساوي: ١٢ ÷ ٣ = ٤. والكسر جزء من كل: النصف ١/٢، والربع ١/٤، والثلث ١/٣. الرقم اللي فوق اسمه البسط واللي تحت المقام.",eg:"مثال: قسمنا بيتزا على ٤ بالتساوي، كل واحد أخذ ربعًا ١/٤.",qs:[
+Q("٢٤ ÷ ٦ = ؟",["٣","٤","٦"],1,"٦×٤=٢٤ إذن ٢٤÷٦=٤."),
+Q("نصف العدد ٢٠ هو:",["٥","١٠","٤٠"],1,"٢٠÷٢=١٠."),
+Q("في الكسر ٣/٤ البسط هو:",["٣","٤","٧"],0,"البسط هو الرقم اللي فوق: ٣."),
+Q("٣٦ ÷ ٩ = ؟",["٤","٦","٩"],0,"٩×٤=٣٦."),
+Q("أي كسر أكبر؟",["١/٤","١/٢","١/٨"],1,"النصف أكبر من الربع والثمن.")]},
+{t:"الهندسة والمحيط",ex:"المربع له ٤ أضلاع متساوية و٤ زوايا قائمة. المستطيل ضلعاه المتقابلان متساويان. محيط أي شكل هو مجموع أطوال أضلاعه.",eg:"مثال: مربع طول ضلعه ٥ سم، محيطه = ٥×٤ = ٢٠ سم.",qs:[
+Q("محيط مربع طول ضلعه ٦ سم:",["١٢ سم","٢٤ سم","٣٦ سم"],1,"٦×٤=٢٤ سم."),
+Q("عدد أضلاع المثلث:",["٣","٤","٥"],0,"المثلث ٣ أضلاع."),
+Q("مستطيل طوله ٨ وعرضه ٣، محيطه:",["١١","٢٢","٢٤"],1,"(٨+٣)×٢=٢٢."),
+Q("الزاوية القائمة قياسها:",["٤٥°","٩٠°","١٨٠°"],1,"الزاوية القائمة ٩٠ درجة."),
+Q("الشكل الذي أضلاعه الأربعة متساوية وزواياه قائمة:",["المستطيل","المربع","المثلث"],1,"ده تعريف المربع.")]}]},
+{id:"science",name:"العلوم",icon:"🔬",color:"#ffb020",desc:"كائنات وطاقة ومادة حولنا",lessons:[
+{t:"الكائنات الحية وغير الحية",ex:"الكائن الحي ينمو ويتنفس ويتغذى ويتكاثر ويستجيب للمؤثرات، مثل الإنسان والنبات والحيوان. أما الجماد فلا يفعل ذلك، مثل الحجر والكرسي.",eg:"مثال: الشجرة كائن حي لأنها تنمو، أما الصخرة فغير حية.",qs:[
+Q("أي مما يلي كائن حي؟",["حجر","عصفور","كرسي"],1,"العصفور يتنفس وينمو ويتكاثر."),
+Q("من خصائص الكائن الحي:",["النمو","الجمود","عدم التنفس"],0,"الكائنات الحية تنمو."),
+Q("النبات كائن حي لأنه:",["لا يتحرك","ينمو ويتغذى","لونه أخضر فقط"],1,"النبات ينمو ويصنع غذاءه."),
+Q("أي مما يلي غير حي؟",["سمكة","زهرة","قلم"],2,"القلم جماد لا ينمو."),
+Q("الكائن الحي يحتاج إلى:",["غذاء وماء وهواء","حجر فقط","لا يحتاج شيئًا"],0,"يحتاج غذاء وماء وهواء ليعيش.")]},
+{t:"أجزاء النبات والبناء الضوئي",ex:"الجذر يمتص الماء من التربة، والساق يحمل النبات وينقل الماء، والورقة تصنع الغذاء بعملية البناء الضوئي باستخدام ضوء الشمس والماء والهواء، ويخرج الأكسجين.",eg:"مثال: بدون ضوء الشمس لا يستطيع النبات صنع غذائه فيذبل.",qs:[
+Q("الجزء الذي يمتص الماء من التربة:",["الورقة","الجذر","الزهرة"],1,"الجذر يمتص الماء والأملاح."),
+Q("البناء الضوئي يحدث في:",["الجذر","الساق","الورقة"],2,"الورقة هي مصنع الغذاء."),
+Q("النبات يحتاج للبناء الضوئي إلى:",["ضوء الشمس","الظلام","الثلج"],0,"ضوء الشمس أساسي."),
+Q("الغاز الذي يخرجه النبات:",["ثاني أكسيد الكربون","الأكسجين","النيتروجين"],1,"يخرج الأكسجين الذي نتنفسه."),
+Q("وظيفة الساق:",["امتصاص الماء","حمل النبات ونقل الماء","صنع البذور"],1,"الساق يحمل وينقل.")]},
+{t:"حالات المادة",ex:"المادة ثلاث حالات: صلبة لها شكل ثابت مثل الثلج والخشب، وسائلة تأخذ شكل الإناء مثل الماء والزيت، وغازية تنتشر في الهواء مثل بخار الماء والأكسجين.",eg:"مثال: الماء سائل، لو تجمد صار ثلجًا صلبًا، ولو غلى صار بخارًا غازًا.",qs:[
+Q("الثلج مادة:",["سائلة","صلبة","غازية"],1,"الثلج صلب له شكل ثابت."),
+Q("عند غليان الماء يتحول إلى:",["ثلج","بخار","زيت"],1,"يتحول لبخار ماء غازي."),
+Q("أي مما يلي سائل؟",["حليب","حجر","هواء"],0,"الحليب سائل يأخذ شكل الإناء."),
+Q("عند تجميد الماء يصبح:",["بخارًا","ثلجًا","غازًا"],1,"يتجمد ويصبح ثلجًا صلبًا."),
+Q("الهواء الذي نتنفسه مادة:",["صلبة","سائلة","غازية"],2,"الهواء غاز ينتشر حولنا.")]},
+{t:"الطاقة والضوء",ex:"الطاقة تجعل الأشياء تتحرك وتعمل. الشمس مصدر رئيسي للضوء والحرارة. الضوء يسير في خطوط مستقيمة، والجسم المعتم يكوّن ظلًا عندما يحجب الضوء.",eg:"مثال: المصباح يحوّل الطاقة الكهربائية إلى ضوء وحرارة.",qs:[
+Q("المصدر الرئيسي للضوء والحرارة على الأرض:",["القمر","الشمس","المصباح"],1,"الشمس مصدرنا الرئيسي."),
+Q("الظل يتكون عندما:",["يمر الضوء","جسم معتم يحجب الضوء","نطفئ النور"],1,"الجسم المعتم يحجب الضوء فيتكون الظل."),
+Q("الضوء يسير في:",["خطوط منحنية","خطوط مستقيمة","دوائر"],1,"الضوء يسير مستقيمًا."),
+Q("المروحة تعمل بـ:",["الطاقة الكهربائية","طاقة الماء فقط","لا تحتاج طاقة"],0,"المروحة تعمل بالكهرباء."),
+Q("من مصادر الطاقة المتجددة:",["الفحم","الشمس","البنزين"],1,"طاقة الشمس متجددة لا تنفد.")]},
+{t:"الجهاز الهضمي والغذاء الصحي",ex:"الطعام يبدأ هضمه في الفم بالأسنان واللعاب، ثم ينزل للمعدة، ثم الأمعاء الدقيقة حيث يُمتص الغذاء للدم. الغذاء الصحي فيه خضار وفاكهة وبروتين، ونقلل الحلويات والمشروبات الغازية.",eg:"مثال: امضغ الطعام جيدًا واشرب ماء كافيًا كل يوم.",qs:[
+Q("يبدأ هضم الطعام في:",["المعدة","الفم","الأمعاء"],1,"يبدأ في الفم بالمضغ واللعاب."),
+Q("امتصاص الغذاء إلى الدم يحدث في:",["الأمعاء الدقيقة","الفم","الأسنان"],0,"الأمعاء الدقيقة تمتص الغذاء."),
+Q("من الغذاء الصحي:",["الحلويات الكثيرة","الخضار والفاكهة","المشروبات الغازية"],1,"الخضار والفاكهة غذاء صحي."),
+Q("وظيفة الأسنان:",["امتصاص الغذاء","تقطيع وطحن الطعام","ضخ الدم"],1,"الأسنان تقطع وتطحن."),
+Q("المعدة وظيفتها:",["هضم الطعام","التنفس","السمع"],0,"المعدة تهضم الطعام.")] } ]},
+{id:"social",name:"الدراسات الاجتماعية",icon:"🗺️",color:"#ff6b6b",desc:"مصر والخريطة وحضارتنا",lessons:[
+{t:"موقع مصر والخريطة",ex:"مصر تقع في شمال شرق قارة أفريقيا، ولها جزء في قارة آسيا وهو شبه جزيرة سيناء. يحدها البحر المتوسط شمالًا والبحر الأحمر شرقًا. الخريطة رسم مصغر لسطح الأرض، والاتجاهات: شمال وجنوب وشرق وغرب.",eg:"مثال: عاصمة مصر القاهرة، وتقع على نهر النيل.",qs:[
+Q("عاصمة مصر هي:",["الإسكندرية","القاهرة","الأقصر"],1,"القاهرة عاصمة مصر."),
+Q("مصر تقع في قارة:",["أوروبا","أفريقيا","أمريكا"],1,"مصر في شمال شرق أفريقيا."),
+Q("البحر الذي يحد مصر شمالًا:",["الأحمر","المتوسط","العربي"],1,"البحر المتوسط شمالًا."),
+Q("شبه جزيرة سيناء تقع في قارة:",["أفريقيا","آسيا","أوروبا"],1,"سيناء الجزء الآسيوي من مصر."),
+Q("الاتجاه عكس الشمال هو:",["الشرق","الغرب","الجنوب"],2,"عكس الشمال الجنوب.")]},
+{t:"نهر النيل",ex:"نهر النيل أطول أنهار العالم تقريبًا، يمر بمصر من الجنوب إلى الشمال ويصب في البحر المتوسط. حوله قامت الزراعة والحضارة، والسد العالي في أسوان يحجز المياه ويولّد الكهرباء.",eg:"مثال: قال هيرودوت: «مصر هبة النيل» لأن النيل سبب الزراعة والحياة.",qs:[
+Q("نهر النيل يصب في:",["البحر الأحمر","البحر المتوسط","المحيط"],1,"يصب في البحر المتوسط شمالًا."),
+Q("السد العالي يقع في:",["القاهرة","أسوان","المنصورة"],1,"السد العالي في أسوان."),
+Q("النيل يمر بمصر من:",["الشمال للجنوب","الجنوب للشمال","الشرق للغرب"],1,"من الجنوب إلى الشمال."),
+Q("من فوائد السد العالي:",["توليد الكهرباء وحجز المياه","صنع المطر","زيادة الملوحة"],0,"يحجز المياه ويولد الكهرباء."),
+Q("قامت الزراعة في مصر حول:",["الصحراء","نهر النيل","البحر الأحمر"],1,"حول النيل قامت الزراعة.")]},
+{t:"الحضارة المصرية القديمة",ex:"المصريون القدماء بنوا الأهرامات والمعابد، واخترعوا الكتابة الهيروغليفية، وكان الملك يسمى الفرعون. أهرامات الجيزة من عجائب الدنيا، وأبو الهول جسم أسد ورأس إنسان.",eg:"مثال: الملك خوفو بنى الهرم الأكبر في الجيزة.",qs:[
+Q("الكتابة المصرية القديمة اسمها:",["المسمارية","الهيروغليفية","الأبجدية"],1,"الهيروغليفية كتابة الفراعنة."),
+Q("الهرم الأكبر بناه الملك:",["خوفو","رمسيس","تحتمس"],0,"خوفو بنى الهرم الأكبر."),
+Q("أبو الهول جسمه جسم:",["حصان","أسد","جمل"],1,"جسم أسد ورأس إنسان."),
+Q("الأهرامات توجد في:",["الجيزة","أسوان","الإسكندرية"],0,"أهرامات الجيزة المشهورة."),
+Q("كان ملك مصر القديمة يسمى:",["السلطان","الفرعون","الإمبراطور"],1,"الفرعون ملك مصر القديمة.")]},
+{t:"محافظات مصر ومواردها",ex:"مصر مقسمة إلى محافظات، لكل محافظة عاصمة. من موارد مصر: نهر النيل، والأرض الزراعية، والبترول والغاز، والسياحة بآثارها وشواطئها، وقناة السويس التي تربط البحرين المتوسط والأحمر.",eg:"مثال: قناة السويس تختصر الطريق بين أوروبا وآسيا للسفن.",qs:[
+Q("قناة السويس تربط بين:",["النيل والمتوسط","البحر المتوسط والبحر الأحمر","مصر وليبيا"],1,"تربط المتوسط بالأحمر."),
+Q("من موارد مصر الطبيعية:",["البترول والغاز","الثلج","الغابات المطيرة"],0,"البترول والغاز من مواردها."),
+Q("السياحة في مصر تعتمد على:",["الآثار والشواطئ","الثلج","الجبال الجليدية"],0,"آثار وشواطئ جميلة."),
+Q("مصر مقسمة إداريًا إلى:",["ولايات","محافظات","إمارات"],1,"محافظات لكل منها عاصمة."),
+Q("من المحاصيل المصرية المشهورة:",["القطن والقمح","الأرز البري فقط","البن"],0,"القطن والقمح من محاصيل مصر.")]},
+{t:"البيئة والحفاظ عليها",ex:"البيئة هي كل ما حولنا من هواء وماء وأرض وكائنات. نحافظ عليها بعدم إلقاء القمامة في النيل والشوارع، وترشيد الماء والكهرباء، وزراعة الأشجار لأنها تنقي الهواء.",eg:"مثال: إغلاق الحنفية أثناء غسل الأسنان يوفر الماء.",qs:[
+Q("من طرق الحفاظ على الماء:",["ترك الحنفية مفتوحة","ترشيد الاستهلاك","إهدار الماء"],1,"الترشيد يحافظ على الماء."),
+Q("الأشجار تفيدنا لأنها:",["تلوث الهواء","تنقي الهواء وتظلل","تستهلك الماء فقط"],1,"تنقي الهواء وتعطي ظلًا."),
+Q("إلقاء القمامة في النيل:",["مفيد","يضر بالماء والكائنات","لا يؤثر"],1,"يلوث الماء ويضر الكائنات."),
+Q("البيئة تشمل:",["الهواء والماء والأرض","البيت فقط","المدرسة فقط"],0,"كل ما حولنا."),
+Q("للحفاظ على الكهرباء:",["نترك الأنوار مضاءة","نطفئ ما لا نحتاجه","نشغل كل الأجهزة"],1,"نطفئ غير المحتاج.")] } ]}
+];
+const BADGES=[{id:"first",icon:"🚀",name:"أول خطوة",test:s=>Object.keys(s.done).length>=1},{id:"five",icon:"🌟",name:"٥ دروس",test:s=>Object.keys(s.done).length>=5},{id:"ten",icon:"🏅",name:"١٠ دروس",test:s=>Object.keys(s.done).length>=10},{id:"stars20",icon:"⭐",name:"٢٠ نجمة",test:s=>s.stars>=20},{id:"perfect",icon:"💯",name:"علامة كاملة",test:s=>Object.values(s.done).some(d=>d.score===d.total)},{id:"streak3",icon:"🔥",name:"٣ أيام متتالية",test:s=>s.streak.count>=3},{id:"allsubj",icon:"🦸",name:"بطل المواد",test:s=>SUBJECTS.every(x=>x.lessons.some((l,i)=>s.done[x.id+"-"+i]))},{id:"xp500",icon:"👑",name:"ملك النقاط",test:s=>s.xp>=500}];
+const today=()=>new Date().toISOString().slice(0,10);
+let S=load();
+function def(){return{name:"",avatar:"🦸",xp:0,stars:0,coins:0,done:{},mistakes:{},answered:0,correct:0,streak:{last:"",count:0},daily:{date:"",done:[]}}}
+function load(){try{return Object.assign(def(),JSON.parse(localStorage.getItem("hero-learning-v1")||"{}"))}catch(e){return def()}}
+function save(){localStorage.setItem("hero-learning-v1",JSON.stringify(S))}
+function touchDay(){const t=today();if(S.daily.date!==t)S.daily={date:t,done:[]};
+ if(S.streak.last!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak.count=(S.streak.last===y)?S.streak.count+1:1;S.streak.last=t}save()}
+let view="home",cur=null,quiz=null;
+function subj(id){return SUBJECTS.find(s=>s.id===id)}
+function subjProg(s){const d=s.lessons.filter((l,i)=>S.done[s.id+"-"+i]).length;return{done:d,total:s.lessons.length,pct:Math.round(d/s.lessons.length*100)}}
+function nextLesson(s){const i=s.lessons.findIndex((l,j)=>!S.done[s.id+"-"+j]);return i<0?0:i}
+function speak(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[ً-ٰٟ]/g,""));u.lang=lang||"ar-EG";u.rate=.88;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith((lang||"ar").slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function beep(ok){try{const C=new(window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.35);o.start();o.stop(C.currentTime+.35)}catch(e){}}
+function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#6c4cf1","#ffc93c","#2ec27e","#ff8ac2","#3aa7ff"];for(let i=0;i<70;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=cols[i%5];p.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+function header(){return`<div class="top"><div class="logo">${S.avatar||"🦸"}</div><div><h1>بطل التعلّم</h1><p>رابعة ابتدائي • دروس قصيرة وممتعة</p></div>
+<div class="pills"><span class="pill">⭐ ${S.stars}</span><span class="pill">🪙 ${S.coins}</span><span class="pill">🔥 ${S.streak.count} يوم</span><span class="pill">⚡ ${S.xp}</span></div></div>`}
+function nav(){const items=[["home","🏠","الرئيسية"],["plan","📅","خطة اليوم"],["progress","🏆","تقدمي"],["parent","👨‍👩‍👦","ولي الأمر"]];
+ $("#nav").innerHTML=items.map(i=>`<button class="${view===i[0]?"sel":""}" onclick="go('${i[0]}')"><span>${i[1]}</span>${i[2]}</button>`).join("")}
+function go(v){view=v;cur=null;quiz=null;render();window.scrollTo(0,0)}
+function render(){nav();const app=$("#app");
+ if(quiz)return renderQuiz(app);
+ if(cur&&cur.lesson!==undefined)return renderLesson(app);
+ if(cur)return renderSubject(app);
+ if(view==="plan")return renderPlan(app);
+ if(view==="progress")return renderProgress(app);
+ if(view==="parent")return renderParent(app);
+ renderHome(app)}
+function renderHome(app){touchDay();const totalDone=Object.keys(S.done).length,totalLessons=SUBJECTS.reduce((a,s)=>a+s.lessons.length,0);
+ app.innerHTML=header()+`
+ <section class="hero"><h2>أهلًا يا ${esc(S.name||"بطل")} ${S.avatar} 👋</h2>
+ <p>كل يوم ٣ مهمات صغيرة بس، كل مهمة درس قصير و٥ أسئلة. اجمع النجوم والعملات وافتح الشارات. غلطت؟ عادي، هنشرح لك وتحاول تاني 💪</p>
+ <div class="nameRow"><input id="nm" placeholder="اسمك إيه يا بطل؟" value="${esc(S.name)}" maxlength="20">
+ <div class="avatars">${["🦸","🦁","🚀","🐼","🦊","⭐"].map(a=>`<button class="${S.avatar===a?"sel":""}" onclick="setAvatar('${a}')">${a}</button>`).join("")}</div>
+ <button class="btn" onclick="saveName()">احفظ اسمي ✅</button></div></section>
+ <h2 class="sec">📅 مهمات النهارده <span class="mut" style="font-size:14px">(${S.daily.done.length}/٣ خلصت)</span></h2>
+ ${dailyMissions().map(m=>missionHtml(m)).join("")}
+ <h2 class="sec">📚 اختار المادة</h2>
+ <div class="grid">${SUBJECTS.map(s=>{const p=subjProg(s);return`<button class="subj" style="border-color:${s.color}33" onclick="openSubject('${s.id}')">
+ <div class="ic">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="bar"><i style="width:${p.pct}%"></i></div>
+ <p style="margin-top:7px;font-weight:800;color:${s.color}">${p.done} من ${p.total} دروس • ${p.pct}%</p></button>`}).join("")}</div>
+ ${Object.keys(S.mistakes).length?`<h2 class="sec">🎯 راجع أخطاءك واكسب نجوم زيادة</h2><div class="card"><p class="mut" style="margin-top:0">عندك ${Object.keys(S.mistakes).length} سؤال محتاج مراجعة. المراجعة هي سر التفوق!</p><button class="btn primary" onclick="startReview()">ابدأ المراجعة 🔁</button></div>`:""}
+ <div class="card center"><b>تقدمك الكلي: ${totalDone} من ${totalLessons} درس</b><div class="bar"><i style="width:${Math.round(totalDone/totalLessons*100)}%"></i></div>
+ <p class="mut">📱 للتثبيت على الموبايل: افتح قائمة المتصفح واختار «إضافة إلى الشاشة الرئيسية». البرنامج يشتغل بعدها حتى بدون إنترنت.</p></div>`}
+function setAvatar(a){S.avatar=a;save();render()}
+function saveName(){S.name=$("#nm").value.trim();save();beep(true);render()}
+function dailyMissions(){return SUBJECTS.map(s=>({s,i:nextLesson(s)})).sort((a,b)=>subjProg(a.s).pct-subjProg(b.s).pct).slice(0,3)}
+function missionHtml(m){const key=m.s.id+"-"+m.i,done=S.daily.done.includes(key)||!!S.done[key];
+ return`<button class="mission ${done?"done":""}" onclick="openLesson('${m.s.id}',${m.i})"><span class="ic">${done?"✅":m.s.icon}</span>
+ <span><b>${m.s.name}: ${m.s.lessons[m.i].t}</b><small>درس قصير + ٥ أسئلة • حوالي ٥ دقائق</small></span><span class="go">${done?"⭐":"▶️"}</span></button>`}
+function renderPlan(app){touchDay();app.innerHTML=header()+`<h2 class="sec">📅 خطة النهارده</h2>
+ <div class="card"><p style="font-size:18px;line-height:1.9;margin-top:0">هدف النهارده: <b>٣ مهمات صغيرة</b> بس. خلّص مهمة، خد استراحة، وبعدين اللي بعدها. القليل كل يوم أحسن من الكتير مرة واحدة 🌈</p>
+ <div class="bar"><i style="width:${Math.min(100,S.daily.done.length/3*100)}%"></i></div>
+ <p class="mut">${S.daily.done.length>=3?"🎉 برافو! خلصت هدف النهارده، أنت بطل حقيقي!":"خلصت "+S.daily.done.length+" من ٣ مهمات"}</p></div>
+ ${dailyMissions().map(m=>missionHtml(m)).join("")}
+ <div class="card"><h3 style="margin-top:0">💡 نصيحة للبطل</h3><p class="mut">اقرأ الدرس بصوت عالي، واضغط زر الصوت لو كلمة صعبة. لو غلطت في سؤال اقرأ الشرح كويس، وبعدين هيجيلك في المراجعة عشان تثبّته.</p></div>`}
+function openSubject(id){cur={subject:id};render();window.scrollTo(0,0)}
+function renderSubject(app){const s=subj(cur.subject),p=subjProg(s);
+ app.innerHTML=header()+`<button class="btn ghost" onclick="go('home')">⬅️ كل المواد</button>
+ <h2 class="sec">${s.icon} ${s.name} <span class="mut" style="font-size:15px">${p.done}/${p.total} دروس</span></h2>
+ ${s.lessons.map((l,i)=>{const d=S.done[s.id+"-"+i];return`<button class="lesson ${d?"done":""}" onclick="openLesson('${s.id}',${i})">
+ <span class="n">${d?"✓":i+1}</span><span><b>${l.t}</b><small>${d?"أحسنت! تقدر تعيده وتزوّد نجومك":"شرح بسيط + ٥ أسئلة"}</small></span>
+ <span class="st">${d?"⭐".repeat(d.stars):"☆☆☆"}</span></button>`}).join("")}`}
+function openLesson(id,i){cur={subject:id,lesson:i};render();window.scrollTo(0,0)}
+function renderLesson(app){const s=subj(cur.subject),l=s.lessons[cur.lesson];
+ app.innerHTML=header()+`<button class="btn ghost" onclick="openSubject('${s.id}')">⬅️ ${s.name}</button>
+ <div class="card" style="margin-top:14px"><h2 style="margin-top:0;font-size:26px">${s.icon} ${l.t}</h2>
+ <div class="explain">${l.ex}</div><div class="example">${l.eg}</div>
+ <div class="row" style="margin-top:16px"><button class="voice" onclick="speakLesson()">🔊 اسمع الشرح</button>
+ ${s.id==="english"?`<button class="voice" onclick="speakEnglish()">🔊 اسمع الإنجليزي</button>`:""}
+ <button class="btn green" onclick="startQuiz()">يلا الأسئلة 🎮</button></div>
+ <p class="mut">٥ أسئلة بس. كل إجابة صح = ١٠ نقاط + عملة 🪙</p></div>`}
+function speakLesson(){const s=subj(cur.subject),l=s.lessons[cur.lesson];speak(l.t+". "+l.ex.replace(/«|»/g,""),"ar-EG")}
+function speakEnglish(){const s=subj(cur.subject),l=s.lessons[cur.lesson];const m=(l.ex+" "+l.eg).match(/[A-Za-z][A-Za-z' ]{2,}/g);speak(m?m.join(". "):l.t,"en-US")}
+function startQuiz(){const s=subj(cur.subject),l=s.lessons[cur.lesson];
+ quiz={mode:"lesson",sid:s.id,li:cur.lesson,qs:l.qs.map((q,i)=>({...q,ref:s.id+"-"+cur.lesson+"-"+i})),idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+function startReview(){const refs=Object.keys(S.mistakes).slice(0,8);if(!refs.length)return;
+ const qs=refs.map(r=>{const[a,b,c]=r.split("-");return{...subj(a).lessons[+b].qs[+c],ref:r}});
+ quiz={mode:"review",qs,idx:0,score:0,answered:false};render();window.scrollTo(0,0)}
+function renderQuiz(app){const q=quiz.qs[quiz.idx],s=quiz.sid?subj(quiz.sid):null;
+ app.innerHTML=header()+`<div class="card"><div class="row" style="justify-content:space-between">
+ <b>${quiz.mode==="review"?"🔁 مراجعة الأخطاء":s.icon+" "+s.lessons[quiz.li].t}</b><span class="pill">سؤال ${quiz.idx+1} من ${quiz.qs.length}</span></div>
+ <div class="bar"><i style="width:${quiz.idx/quiz.qs.length*100}%"></i></div>
+ <p class="qtext">${q.q}</p>
+ <div class="row" style="margin-bottom:14px"><button class="voice" onclick="speakQ()">🔊 اسمع السؤال</button>
+ ${s&&s.id==="english"?`<button class="voice" onclick="speakOpts()">🔊 اسمع الاختيارات</button>`:""}</div>
+ ${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">${["أ","ب","ج"][i]} ) ${o}</button>`).join("")}
+ <div class="feedback" id="fb"></div>
+ <button class="btn primary" id="nextBtn" style="display:none" onclick="nextQ()">${quiz.idx+1<quiz.qs.length?"السؤال اللي بعده ➡️":"شوف النتيجة 🏆"}</button>
+ </div>`}
+function speakQ(){const q=quiz.qs[quiz.idx];speak(q.q.replace(/___/g,""),/^[A-Za-z]/.test(q.q)?"en-US":"ar-EG")}
+function speakOpts(){speak(quiz.qs[quiz.idx].opts.join(". "),"en-US")}
+function answer(i){if(quiz.answered)return;quiz.answered=true;const q=quiz.qs[quiz.idx],ok=i===q.a;
+ S.answered++;if(ok){S.correct++;quiz.score++;S.xp+=10;S.coins+=1;delete S.mistakes[q.ref]}else{S.mistakes[q.ref]=1}
+ save();beep(ok);
+ q.opts.forEach((o,j)=>{const b=$("#opt"+j);b.disabled=true;if(j===q.a)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+ const fb=$("#fb");fb.className="feedback "+(ok?"ok":"no");
+ fb.innerHTML=(ok?"🎉 <b>برافو عليك! إجابة صحيحة</b> +١٠ نقاط 🪙":"💪 <b>قربت! الإجابة الصحيحة مظللة بالأخضر.</b>")+"<br>"+q.why+(ok?"":"<br>هنراجع السؤال ده مع بعض بعدين عشان يثبت 🔁");
+ $("#nextBtn").style.display="inline-block";nav()}
+function nextQ(){quiz.idx++;quiz.answered=false;if(quiz.idx>=quiz.qs.length)return finishQuiz();render();window.scrollTo(0,0)}
+function finishQuiz(){const total=quiz.qs.length,score=quiz.score;
+ const stars=score===total?3:score>=total-1?2:score>=Math.ceil(total/2)?1:0;
+ let newBadges=[];
+ if(quiz.mode==="lesson"){const key=quiz.sid+"-"+quiz.li,prev=S.done[key];
+  const before=BADGES.filter(b=>b.test(S)).map(b=>b.id);
+  if(!prev||score>prev.score){S.stars+=(stars-(prev?prev.stars:0));S.done[key]={score,total,stars,date:today(),attempts:(prev?prev.attempts:0)+1}}
+  else S.done[key].attempts++;
+  touchDay();if(!S.daily.done.includes(key))S.daily.done.push(key);
+  if(score===total)S.coins+=5;
+  newBadges=BADGES.filter(b=>b.test(S)&&!before.includes(b.id))}
+ save();const mode=quiz.mode,sid=quiz.sid;quiz=null;cur=sid?{subject:sid}:null;view="home";nav();
+ if(stars>=2||mode==="review")confetti();
+ const msg=score===total?"علامة كاملة! أنت نجم 🌟":score>=total-1?"ممتاز جدًا! قربت من الكمال 💪":score>=Math.ceil(total/2)?"كويس! راجع الشرح وحاول تاني 🌈":"محاولة شجاعة! عيد الدرس وهتتحسن أكيد 🌱";
+ $("#app").innerHTML=header()+`<div class="card center"><h2 style="font-size:28px">${msg}</h2>
+ <div class="bigstars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
+ <p style="font-size:20px">جبت <b>${score} من ${total}</b> • نقاطك ⚡ ${S.xp} • عملاتك 🪙 ${S.coins}</p>
+ ${newBadges.length?`<p><b>🎖️ شارة جديدة!</b></p>${newBadges.map(b=>`<span class="badge"><span>${b.icon}</span>${b.name}</span>`).join("")}`:""}
+ <div class="row" style="justify-content:center;margin-top:16px">
+ ${sid?`<button class="btn primary" onclick="openSubject('${sid}')">كمّل دروس المادة 📚</button>`:""}
+ <button class="btn" onclick="go('plan')">مهمة تانية 📅</button>
+ <button class="btn ghost" onclick="go('home')">الرئيسية 🏠</button></div></div>`;window.scrollTo(0,0)}
+function renderProgress(app){const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+ app.innerHTML=header()+`<h2 class="sec">🏆 تقدمي وشاراتي</h2>
+ <div class="kpi"><div><b>${S.xp}</b>نقطة ⚡</div><div><b>${S.stars}</b>نجمة ⭐</div><div><b>${S.coins}</b>عملة 🪙</div>
+ <div><b>${S.streak.count}</b>يوم متتالي 🔥</div><div><b>${acc}%</b>دقة الإجابات 🎯</div><div><b>${Object.keys(S.done).length}</b>درس خلص 📚</div></div>
+ <h2 class="sec">🎖️ الشارات</h2><div class="card center">${BADGES.map(b=>`<span class="badge ${b.test(S)?"":"lock"}"><span>${b.icon}</span>${b.name}</span>`).join("")}</div>
+ <h2 class="sec">📚 تقدم كل مادة</h2><div class="card">${SUBJECTS.map(s=>{const p=subjProg(s);return`<p style="margin:14px 0 4px"><b>${s.icon} ${s.name}</b> — ${p.done}/${p.total} دروس (${p.pct}%)</p><div class="bar"><i style="width:${p.pct}%"></i></div>`}).join("")}</div>`}
+function renderParent(app){const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+ const weak=SUBJECTS.map(s=>({s,p:subjProg(s)})).sort((a,b)=>a.p.pct-b.p.pct)[0];
+ const weakLessons=Object.entries(S.done).filter(([k,d])=>d.score<d.total).map(([k,d])=>{const[a,b]=k.split("-");return subj(a).name+": "+subj(a).lessons[+b].t+" ("+d.score+"/"+d.total+")"});
+ app.innerHTML=header()+`<h2 class="sec">👨‍👩‍👦 تقرير ولي الأمر</h2>
+ <div class="card"><p class="mut" style="margin-top:0">البرنامج مصمم لطفل تحصيله ضعيف: دروس قصيرة جدًا (٥ دقائق)، ٣ مهمات يوميًا فقط، تشجيع بدون عقاب، ومراجعة تلقائية للأخطاء. الأهم هو الانتظام اليومي ولو ١٥ دقيقة، والاحتفال بالنجوم معه.</p>
+ <div class="kpi"><div><b>${Object.keys(S.done).length}</b>درس مكتمل</div><div><b>${acc}%</b>دقة الإجابات</div>
+ <div><b>${S.streak.count}</b>أيام متتالية</div><div><b>${Object.keys(S.mistakes).length}</b>سؤال للمراجعة</div></div></div>
+ <div class="card"><table><tr><th>المادة</th><th>الدروس</th><th>التقدم</th><th>آخر نتيجة</th></tr>
+ ${SUBJECTS.map(s=>{const p=subjProg(s);const last=s.lessons.map((l,i)=>S.done[s.id+"-"+i]).filter(Boolean).pop();
+ return`<tr><td><b>${s.icon} ${s.name}</b></td><td>${p.done}/${p.total}</td><td>${p.pct}%</td><td>${last?last.score+"/"+last.total+" ⭐".repeat(last.stars):"—"}</td></tr>`}).join("")}</table></div>
+ <div class="card"><h3 style="margin-top:0">🎯 يحتاج تركيز</h3>
+ <p class="mut">أضعف مادة حاليًا: <b>${weak.s.name}</b> (${weak.p.pct}%). ${weakLessons.length?"دروس لم يحقق فيها العلامة الكاملة: "+weakLessons.join("، ")+".":"لا توجد دروس ناقصة العلامة حتى الآن."}</p>
+ <p class="mut">نصيحة: اجلس بجانبه في أول أسبوع، اقرأ معه بصوت عالٍ، واسأله بعد كل درس: «علّمني اللي اتعلمته» — الشرح للغير أقوى وسيلة تثبيت.</p>
+ <div class="row"><button class="btn primary" onclick="window.print()">🖨️ طباعة التقرير</button>
+ <button class="btn ghost" onclick="if(confirm('متأكد؟ هيتمسح كل التقدم والنجوم')){localStorage.removeItem('hero-learning-v1');S=def();go('home')}">تصفير التقدم</button></div></div>
+ <div class="card"><h3 style="margin-top:0">ℹ️ عن المحتوى</h3><p class="mut">٢٥ درسًا تأسيسيًا (٥ لكل مادة: عربي، إنجليزي، رياضيات، علوم، دراسات) موافقة لموضوعات الصف الرابع الابتدائي المصري، تبدأ من الأساسيات لمعالجة ضعف التحصيل ثم تتدرج. المحتوى تدريبي مساعد وليس بديلًا عن الكتاب المدرسي والمعلم. التقدم يُحفظ على نفس الجهاز فقط.</p></div>`}
+window.go=go;window.openSubject=openSubject;window.openLesson=openLesson;window.startQuiz=startQuiz;window.startReview=startReview;
+window.answer=answer;window.nextQ=nextQ;window.setAvatar=setAvatar;window.saveName=saveName;
+window.speakLesson=speakLesson;window.speakEnglish=speakEnglish;window.speakQ=speakQ;window.speakOpts=speakOpts;
+window.__heroTest={SUBJECTS,BADGES,getState:()=>S};
+touchDay();render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
