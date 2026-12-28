@@ -27,6 +27,8 @@ select,input[type=number]{background:#334155;color:var(--text);border:1px solid 
 #status{color:var(--accent);min-height:24px}
 .progress{height:8px;background:#334155;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);width:0}
 .small{font-size:14px;color:var(--muted);line-height:1.8}
+textarea{width:100%;min-height:150px;background:#0f172a;color:var(--text);border:1px solid #475569;border-radius:12px;padding:12px;font-size:18px;line-height:1.8;font-family:inherit;resize:vertical}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
@@ -40,6 +42,20 @@ select,input[type=number]{background:#334155;color:var(--text);border:1px solid 
 <p id="status"></p>
 <div class="meta"><span id="bookName">لم يُختر كتاب بعد</span><span id="pageInfo"></span></div>
 <div class="progress"><i id="bar"></i></div>
+</div>
+
+<div class="card">
+<h2 style="margin:0 0 8px;font-size:20px">✂️ أو الصق نصًا ليُقرأ</h2>
+<textarea id="pasteText" placeholder="الصق هنا أي نص عربي أو إنجليزي…"></textarea>
+<div class="btnrow">
+<button id="readPaste">▶ اقرأ النص الملصق</button>
+<button class="secondary" id="pasteBtn">📋 لصق من الحافظة</button>
+<button class="secondary" id="clearPaste">مسح</button>
+</div>
+<div class="btnrow">
+<button class="secondary" id="copyPage">نسخ نص الصفحة</button>
+<button class="secondary" id="copyAll">نسخ النص كله</button>
+</div>
 </div>
 
 <div class="card">
@@ -218,6 +234,46 @@ $("goPage").onclick=()=>{
   const n=parseInt($("pageInput").value,10);
   if(n>=1&&n<=pages.length){page=n;sentIdx=0;renderPage();if(playing)speakCurrent()}
 };
+function chunkText(text){
+  const paras=text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const out=[];let buf="";
+  for(const para of paras.length?paras:[text]){
+    if(buf && buf.length+para.length>3000){out.push(buf);buf=para}
+    else buf=buf?buf+"\n\n"+para:para;
+    while(buf.length>3000){out.push(buf.slice(0,3000));buf=buf.slice(3000)}
+  }
+  if(buf)out.push(buf);
+  return out.length?out:[""];
+}
+async function copyText(text,label){
+  if(!text.trim()){setStatus("لا يوجد نص لنسخه بعد");return}
+  try{await navigator.clipboard.writeText(text);setStatus("نُسخ "+label+" ✓ ("+text.length+" حرف)")}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();
+    setStatus("نُسخ "+label+" ✓ ("+text.length+" حرف)");
+  }
+}
+$("readPaste").onclick=()=>{
+  const text=$("pasteText").value.trim();
+  if(!text){setStatus("الصق نصًا أولًا");return}
+  speechSynthesis.cancel();
+  pages=chunkText(text);page=1;sentIdx=0;bookKey="pasted:"+text.length+":"+text.slice(0,40);
+  $("bookName").textContent="نص ملصق";
+  renderPage();
+  playing=true;$("playBtn").textContent="🔊 يقرأ الآن…";
+  setStatus("يقرأ النص الملصق ✓");
+  speakCurrent();
+};
+$("pasteBtn").onclick=async()=>{
+  try{const t=await navigator.clipboard.readText();
+    if(t){$("pasteText").value=t;setStatus("لُصق من الحافظة ✓ دوس «اقرأ النص الملصق»")}
+    else setStatus("الحافظة فارغة — الصق يدويًا في الخانة");
+  }catch(e){$("pasteText").focus();setStatus("المتصفح منع اللصق التلقائي — الصق يدويًا في الخانة")}
+};
+$("clearPaste").onclick=()=>{$("pasteText").value="";$("pasteText").focus()};
+$("copyPage").onclick=()=>copyText(pages[page-1]||"","نص الصفحة");
+$("copyAll").onclick=()=>copyText(pages.join("\n\n"),"النص كله");
 function loadVoices(){
   voices=speechSynthesis.getVoices();
   const sel=$("voiceSel");const cur=sel.value;
