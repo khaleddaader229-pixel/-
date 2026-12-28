@@ -183,12 +183,20 @@ async function ocrCachePut(n,text){
 }
 function loadTesseract(){
   if(window.Tesseract)return Promise.resolve();
+  const urls=[
+    "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+    "https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"
+  ];
   return new Promise((resolve,reject)=>{
-    const s=document.createElement("script");
-    s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-    s.onload=resolve;
-    s.onerror=()=>reject(new Error("تعذر تحميل محرك OCR — تأكد من الإنترنت أول مرة"));
-    document.head.appendChild(s);
+    const tryNext=i=>{
+      if(i>=urls.length){reject(new Error("تعذر تحميل محرك OCR — تأكد من الإنترنت أول مرة"));return}
+      const s=document.createElement("script");
+      s.src=urls[i];
+      s.onload=()=>window.Tesseract?resolve():tryNext(i+1);
+      s.onerror=()=>tryNext(i+1);
+      document.head.appendChild(s);
+    };
+    tryNext(0);
   });
 }
 async function getOcrWorker(){
@@ -196,6 +204,9 @@ async function getOcrWorker(){
   setOcrStatus("جاري تجهيز محرك OCR (أول مرة قد ينزّل بيانات اللغة العربية والإنجليزية)…");
   await loadTesseract();
   ocrWorker=await Tesseract.createWorker("ara+eng",1,{
+    workerPath:"https://unpkg.com/tesseract.js@5/dist/worker.min.js",
+    corePath:"https://unpkg.com/tesseract.js-core@5",
+    langPath:"https://raw.githubusercontent.com/naptha/tessdata/gh-pages/4.0.0_best_int",
     logger:m=>{
       if(m.status==="recognizing text"&&ocrCurrentPage){
         setOcrStatus("جاري تحويل صفحة "+ocrCurrentPage+"… "+Math.round(m.progress*100)+"%");
