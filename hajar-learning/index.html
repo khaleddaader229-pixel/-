@@ -776,7 +776,7 @@ var EP=CFG.endpoint||"";
 var KIDS=CFG.kids||[]; // [{id:'adam',name:'آدم'}]
 var APP=CFG.app||"kids";
 var msgs=[],audioCache={},recBlob=null,recMime="",recorder=null,recChunks=[],recTimer=null,recStart=0;
-var pc=null,localStream=null,callId=null,callRole=null,pollTimer=null,sigIdx=0,incoming=null,ringTimer=null;
+var pc=null,localStream=null,callId=null,callRole=null,pollTimer=null,sigIdx=0,incoming=null,ringTimer=null,ringInterval=null,ringCtx=null,seenCalls={};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function jsonp(params){
@@ -897,16 +897,17 @@ function newPC(){
   return p;
 }
 function sendSignal(sig){
-  var data={action:"callSignal",callId:callId,from:callRole,child:toSel.value,signal:JSON.stringify(sig)};
-    return post(data);
+  var payload=JSON.stringify(sig);
+  return post({action:"callSignal",callId:callId,from:callRole,child:toSel.value,signalType:sig.type,payload:payload,signal:payload});
 }
 function pollSignals(){
   if(!callId)return;
   jsonp({action:"callSignals",callId:callId,from:callRole==="parent"?"kid":"parent",since:sigIdx}).then(function(d){
     if(d&&d.ok&&Array.isArray(d.signals)){
-      d.signals.forEach(function(s){
-        sigIdx++;
-        var sig;try{sig=JSON.parse(s)}catch(e){return}
+      var fresh=d.signals.slice(sigIdx);sigIdx=d.signals.length;
+      fresh.forEach(function(s){
+        var raw=(s&&typeof s==="object")?(s.payload||s.signal||s):s;
+        var sig;try{sig=(typeof raw==="string")?JSON.parse(raw):raw}catch(e){return}
         if(sig.type==="offer"&&callRole==="kid")handleOffer(sig);
         else if(sig.type==="answer"&&pc)pc.setRemoteDescription(sig).catch(function(){});
         else if(sig.type==="ice"&&pc)pc.addIceCandidate(sig.candidate).catch(function(){});
@@ -940,31 +941,50 @@ function endCall(notify){
   callId=null;callRole=null;clearTimeout(pollTimer);
   if(pc){try{pc.close()}catch(e){}pc=null}
   if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
-  $("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
+  stopRing();incoming=null;$("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
 }
 $("kmHang").onclick=function(){endCall(true)};
+function ringTone(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!ringCtx)ringCtx=new AC();
+    if(ringCtx.state==="suspended")ringCtx.resume();
+    [880,660,880].forEach(function(freq,i){
+      var o=ringCtx.createOscillator(),g=ringCtx.createGain(),t=ringCtx.currentTime+i*0.35;
+      o.type="sine";o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.3);
+      o.connect(g);g.connect(ringCtx.destination);o.start(t);o.stop(t+0.32);
+    });
+  }catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch(e){}
+}
+function startRing(){stopRing();ringTone();ringInterval=setInterval(ringTone,2500)}
+function stopRing(){if(ringInterval)clearInterval(ringInterval);ringInterval=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+document.addEventListener("pointerdown",function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!ringCtx)ringCtx=new AC();if(ringCtx.state==="suspended")ringCtx.resume()}}catch(e){}},{passive:true});
 function pollIncoming(){
   if(callId||incoming)return;
   jsonp({action:"callIncoming",child:KIDS.map(function(k){return k.id}).join(",")}).then(function(d){
-    if(d&&d.ok&&d.callId){incoming=d;$("kmRing").style.display="flex";
-      try{navigator.vibrate&&navigator.vibrate([300,200,300])}catch(e){}
-      ringTimer=setTimeout(function(){incoming=null;$("kmRing").style.display="none"},45000);
+    if(d&&d.ok&&d.callId&&!seenCalls[d.callId]){
+      var age=d.createdAt?(Date.now()-new Date(d.createdAt).getTime()):0;
+      if(age>60000){seenCalls[d.callId]=1;return}
+      incoming=d;$("kmRing").style.display="flex";startRing();
+      ringTimer=setTimeout(function(){if(incoming)seenCalls[incoming.callId]=1;incoming=null;stopRing();$("kmRing").style.display="none"},45000);
     }
   }).catch(function(){});
 }
 $("kmAnswer").onclick=function(){
   if(!incoming)return;
-  clearTimeout(ringTimer);callId=incoming.callId;callRole="kid";sigIdx=0;incoming=null;
+  clearTimeout(ringTimer);stopRing();callId=incoming.callId;callRole="kid";sigIdx=0;incoming=null;
   $("kmRing").style.display="none";showCall("بنوصّل المكالمة…");
   startMedia().then(function(){pollSignals()}).catch(function(){$("kmCallState").textContent="لازم تسمح باستخدام المايك";endCall(true)});
 };
 $("kmReject").onclick=function(){
-  if(incoming){callId=incoming.callId;callRole="kid";sendSignal({type:"hangup"});callId=null;callRole=null;incoming=null}
-  clearTimeout(ringTimer);$("kmRing").style.display="none";
+  if(incoming){seenCalls[incoming.callId]=1;callId=incoming.callId;callRole="kid";sendSignal({type:"hangup"});callId=null;callRole=null;incoming=null}
+  clearTimeout(ringTimer);stopRing();$("kmRing").style.display="none";
 };
 load();
 setInterval(load,60000);
-setInterval(pollIncoming,6000);
+pollIncoming();setInterval(pollIncoming,3000);
 })();
 </script>
 <!-- /KIDS-MESSAGES-WIDGET -->
