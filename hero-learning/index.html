@@ -7,7 +7,7 @@
 <title>بطل التعلّم — حمزة ومالك رابعة ابتدائي</title>
 <meta name="description" content="برنامج تعليم ممتع للصف الرابع الابتدائي المصري: عربي وإنجليزي ورياضيات وعلوم ودراسات، دروس قصيرة ونجوم وخطة يومية.">
 <meta name="theme-color" content="#6c4cf1">
-<link rel="manifest" href="manifest.webmanifest?fresh=20261229-8">
+<link rel="manifest" href="manifest.webmanifest?fresh=20261229-9">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -746,5 +746,265 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))Promise.re
 
 })();
 </script>
+<script>window.KM_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbx-vtCmpsGe2ki6UrxdoDAjHkej4gK6V0hDuZNT9U4et9sRBUHPOA4J4iGuokSuXcdd/exec", "app": "hero", "kids": [{"id": "hamza", "name": "حمزة"}, {"id": "malek", "name": "مالك"}]};</script>
+<!-- KIDS-MESSAGES-WIDGET v1 -->
+<style>
+#kmBtn{position:fixed;left:14px;bottom:14px;z-index:99990;background:#ff5d8f;color:#fff;border:3px solid #fff;border-radius:999px;padding:12px 18px;font-size:19px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+#kmBadge{background:#fff;color:#d81b60;border-radius:999px;padding:0 8px;margin-right:6px;display:none}
+#kmPanel{position:fixed;inset:0;z-index:99991;background:rgba(20,10,40,.55);display:none;align-items:flex-end;justify-content:center}
+#kmCard{background:#fff8fb;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;direction:rtl;font-family:inherit;color:#33222e;box-sizing:border-box}
+#kmCard h2{margin:0 0 10px;font-size:26px}
+.kmMsg{background:#fff;border:2px solid #ffd3e2;border-radius:16px;padding:12px;margin:10px 0}
+.kmMsg time{color:#977;font-size:13px}
+.kmMsg p{margin:6px 0;font-size:19px;white-space:pre-wrap;word-break:break-word}
+.kmPlay{background:#7c4dff;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer}
+.kmRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kmBtn2{flex:1;border:0;border-radius:14px;padding:13px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+#kmClose{background:#eee}#kmParentBtn{background:#ffe3ee}
+#kmCompose{display:none;border-top:2px dashed #ffb3cd;margin-top:14px;padding-top:14px}
+#kmCompose textarea{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;min-height:80px}
+#kmCompose input,#kmCompose select{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;margin:6px 0;background:#fff}
+#kmRec{background:#e53935;color:#fff}#kmSend{background:#2e9e5b;color:#fff}#kmCall{background:#1565c0;color:#fff}
+#kmStatus{margin-top:10px;font-size:16px;font-weight:700;min-height:22px}
+#kmRing{position:fixed;inset:0;z-index:99992;background:rgba(10,30,60,.8);display:none;align-items:center;justify-content:center;direction:rtl}
+#kmRingCard{background:#fff;border-radius:24px;padding:28px;text-align:center;width:min(400px,90%);font-family:inherit}
+#kmRingCard .big{font-size:64px;animation:kmShake .5s infinite alternate}
+@keyframes kmShake{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+#kmAnswer{background:#2e9e5b;color:#fff}#kmReject{background:#e53935;color:#fff}
+#kmInCall{display:none;text-align:center;padding:10px}
+#kmHang{background:#e53935;color:#fff}
+</style>
+<button id="kmBtn" type="button">💌 رسائل بابا<span id="kmBadge"></span></button>
+<div id="kmPanel"><div id="kmCard">
+<h2>💌 رسائل بابا</h2>
+<div id="kmList">بنحمّل الرسائل…</div>
+<div class="kmRow"><button class="kmBtn2" id="kmClose" type="button">اقفل</button><button class="kmBtn2" id="kmParentBtn" type="button">🔒 أنا بابا</button></div>
+<div id="kmCompose">
+<h2>✉️ ابعت رسالة</h2>
+<input id="kmPin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري بتاع بابا">
+<select id="kmTo"></select>
+<textarea id="kmText" placeholder="اكتب الرسالة هنا…"></textarea>
+<div class="kmRow"><button class="kmBtn2" id="kmRec" type="button">🎙️ سجّل صوت</button><button class="kmBtn2" id="kmSend" type="button">ابعت ✅</button></div>
+<div class="kmRow"><button class="kmBtn2" id="kmCall" type="button">📞 اتصل بيهم دلوقتي</button></div>
+<div id="kmPreview"></div><div id="kmStatus"></div>
+</div>
+<div id="kmInCall"><div style="font-size:54px">📞</div><div id="kmCallState" style="font-size:20px;font-weight:800;margin:8px"></div>
+<button class="kmBtn2" id="kmHang" type="button">اقفل المكالمة</button></div>
+</div></div>
+<div id="kmRing"><div id="kmRingCard"><div class="big">📞</div>
+<h2>بابا بيتصل بيك!</h2>
+<div class="kmRow"><button class="kmBtn2" id="kmAnswer" type="button">رد ✅</button><button class="kmBtn2" id="kmReject" type="button">مش دلوقتي</button></div>
+</div></div>
+<audio id="kmRemote" autoplay playsinline></audio>
+<script>
+(function(){
+"use strict";
+var CFG=window.KM_CONFIG||{};
+var EP=CFG.endpoint||"";
+var KIDS=CFG.kids||[]; // [{id:'adam',name:'آدم'}]
+var APP=CFG.app||"kids";
+var msgs=[],audioCache={},recBlob=null,recMime="",recorder=null,recChunks=[],recTimer=null,recStart=0;
+var pc=null,localStream=null,callId=null,callRole=null,pollTimer=null,sigIdx=0,incoming=null,ringTimer=null;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function jsonp(params){
+  return new Promise(function(res,rej){
+    var cb="kmcb"+Math.random().toString(36).slice(2);
+    var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(params[k])}).join("&");
+    var s=document.createElement("script");var done=false;
+    window[cb]=function(d){done=true;cleanup();res(d)};
+    function cleanup(){delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}
+    s.onerror=function(){if(!done){cleanup();rej(new Error("net"))}};
+    s.src=EP+"?"+q+"&callback="+cb+"&_="+Date.now();
+    document.body.appendChild(s);
+    setTimeout(function(){if(!done){cleanup();rej(new Error("timeout"))}},20000);
+  });
+}
+function post(data){
+  return fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+}
+function readIds(){try{return JSON.parse(localStorage.getItem("kmRead-"+APP)||"[]")}catch(e){return[]}}
+function saveRead(ids){try{localStorage.setItem("kmRead-"+APP,JSON.stringify(ids.slice(-200)))}catch(e){}}
+function fmtDate(ts){try{return new Date(ts).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function kidName(id){for(var i=0;i<KIDS.length;i++)if(KIDS[i].id===id)return KIDS[i].name;return""}
+function render(){
+  var read=readIds(),unread=0,html="";
+  if(!msgs.length)html="<p style='font-size:19px'>لسه مفيش رسائل من بابا 💌</p>";
+  msgs.slice().reverse().forEach(function(m){
+    if(read.indexOf(m.id)<0)unread++;
+    html+="<div class='kmMsg'><time>"+esc(fmtDate(m.ts))+(KIDS.length>1&&m.child?" — لـ"+esc(m.child.split(",").map(kidName).join(" و")):"")+"</time>";
+    if(m.text)html+="<p>"+esc(m.text)+"</p>";
+    if(m.audioId)html+="<button class='kmPlay' data-audio='"+esc(m.audioId)+"'>▶️ اسمع صوت بابا</button>";
+    html+="</div>";
+  });
+  $("kmList").innerHTML=html;
+  var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
+  Array.prototype.forEach.call(document.querySelectorAll(".kmPlay"),function(btn){
+    btn.onclick=function(){playAudio(btn.getAttribute("data-audio"),btn)};
+  });
+}
+function playAudio(id,btn){
+  if(audioCache[id]){new Audio(audioCache[id]).play();return}
+  btn.textContent="بنحمّل الصوت…";
+  jsonp({action:"audio",id:id}).then(function(d){
+    if(!d||!d.ok||!d.base64)throw new Error("no");
+    var bin=atob(d.base64),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([arr],{type:d.mime||"audio/mp4"}));
+    audioCache[id]=url;btn.textContent="▶️ اسمع صوت بابا";new Audio(url).play();
+  }).catch(function(){btn.textContent="الصوت ما اتحمّلش، جرّب تاني"});
+}
+function load(){
+  if(!EP)return Promise.resolve();
+  return jsonp({action:"list",child:KIDS.map(function(k){return k.id}).join(",")}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.messages)){msgs=d.messages;render()}
+  }).catch(function(){});
+}
+$("kmBtn").onclick=function(){$("kmPanel").style.display="flex";load().then(function(){
+  var ids=readIds();msgs.forEach(function(m){if(ids.indexOf(m.id)<0)ids.push(m.id)});saveRead(ids);render();
+})};
+$("kmClose").onclick=function(){$("kmPanel").style.display="none"};
+$("kmParentBtn").onclick=function(){
+  var c=$("kmCompose");c.style.display=c.style.display==="block"?"none":"block";
+  try{$("kmPin").value=localStorage.getItem("kmPin")||""}catch(e){}
+};
+var toSel=$("kmTo");
+KIDS.forEach(function(k){var o=document.createElement("option");o.value=k.id;o.textContent="لـ"+k.name;toSel.appendChild(o)});
+if(KIDS.length>1){var o2=document.createElement("option");o2.value=KIDS.map(function(k){return k.id}).join(",");o2.textContent="للكل";toSel.appendChild(o2)}
+function status(t){$("kmStatus").textContent=t}
+$("kmRec").onclick=function(){
+  if(recorder&&recorder.state==="recording"){recorder.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){status("التسجيل مش متاح في المتصفح ده");return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recMime=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"");
+    recorder=new MediaRecorder(stream,recMime?{mimeType:recMime}:undefined);
+    recChunks=[];recStart=Date.now();
+    recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+    recorder.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop()});clearInterval(recTimer);
+      recBlob=new Blob(recChunks,{type:recMime||"audio/mp4"});
+      $("kmRec").textContent="🎙️ سجّل صوت تاني";
+      $("kmPreview").innerHTML="<audio controls style='width:100%;margin-top:8px' src='"+URL.createObjectURL(recBlob)+"'></audio>";
+      status("اتسجلت ✅ اسمعها وبعدين ابعت");
+    };
+    recorder.start();$("kmRec").textContent="⏹️ وقّف التسجيل (0)";
+    recTimer=setInterval(function(){
+      var s=Math.floor((Date.now()-recStart)/1000);
+      $("kmRec").textContent="⏹️ وقّف التسجيل ("+s+")";
+      if(s>=120&&recorder.state==="recording")recorder.stop();
+    },500);
+  }).catch(function(){status("لازم تسمح باستخدام المايك")});
+};
+function blobB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+$("kmSend").onclick=function(){
+  var pin=$("kmPin").value.trim(),text=$("kmText").value.trim();
+  if(!pin){status("اكتب الرقم السري الأول");return}
+  if(!text&&!recBlob){status("اكتب رسالة أو سجّل صوت الأول");return}
+  status("بنبعت…");
+  var cid="c"+Date.now()+Math.random().toString(36).slice(2,10);
+  var send=function(b64){
+    post({action:"send",pin:pin,child:toSel.value,text:text,audioBase64:b64||"",mime:recMime||"audio/mp4",clientId:cid}).then(function(){
+      var tries=0;
+      (function check(){
+        load().then(function(){
+          if(msgs.some(function(m){return m.clientId===cid})){
+            try{localStorage.setItem("kmPin",pin)}catch(e){}
+            $("kmText").value="";recBlob=null;$("kmPreview").innerHTML="";
+            status("وصلت ✅ هتظهر عندهم لما يفتحوا البرنامج");
+          }else if(++tries<8)setTimeout(check,2000);
+          else status("ما تأكدش الوصول — اتأكد من الرقم السري وجرّب تاني");
+        });
+      })();
+    }).catch(function(){status("الإرسال فشل، اتأكد من النت")});
+  };
+  if(recBlob)blobB64(recBlob).then(send);else send("");
+};
+/* ---------- مكالمة صوتية WebRTC ---------- */
+function newPC(){
+  var p=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+  p.ontrack=function(e){$("kmRemote").srcObject=e.streams[0];$("kmCallState").textContent="بتتكلموا دلوقتي 🎙️"};
+  p.onicecandidate=function(e){if(e.candidate)sendSignal({type:"ice",candidate:e.candidate.toJSON()})};
+  p.onconnectionstatechange=function(){
+    if(p.connectionState==="connected")$("kmCallState").textContent="بتتكلموا دلوقتي 🎙️";
+    if(["disconnected","failed","closed"].indexOf(p.connectionState)>=0&&callId)endCall(false);
+  };
+  return p;
+}
+function sendSignal(sig){
+  var data={action:"callSignal",callId:callId,from:callRole,child:toSel.value,signal:JSON.stringify(sig)};
+  if(callRole==="parent")data.pin=$("kmPin").value.trim();
+  return post(data);
+}
+function pollSignals(){
+  if(!callId)return;
+  jsonp({action:"callSignals",callId:callId,from:callRole==="parent"?"kid":"parent",since:sigIdx}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.signals)){
+      d.signals.forEach(function(s){
+        sigIdx++;
+        var sig;try{sig=JSON.parse(s)}catch(e){return}
+        if(sig.type==="offer"&&callRole==="kid")handleOffer(sig);
+        else if(sig.type==="answer"&&pc)pc.setRemoteDescription(sig).catch(function(){});
+        else if(sig.type==="ice"&&pc)pc.addIceCandidate(sig.candidate).catch(function(){});
+        else if(sig.type==="hangup")endCall(false);
+      });
+    }
+  }).catch(function(){}).then(function(){if(callId)pollTimer=setTimeout(pollSignals,2000)});
+}
+function startMedia(){
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    localStream=stream;pc=newPC();
+    stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+  });
+}
+function showCall(state){$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
+$("kmCall").onclick=function(){
+  var pin=$("kmPin").value.trim();
+  if(!pin){status("اكتب الرقم السري الأول");return}
+  if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
+  callId="call"+Date.now()+Math.random().toString(36).slice(2,14);callRole="parent";sigIdx=0;
+  showCall("بنتصل… لازم البرنامج يكون مفتوح عندهم");
+  startMedia().then(function(){return pc.createOffer()}).then(function(offer){
+    return pc.setLocalDescription(offer).then(function(){return sendSignal({type:"offer",sdp:offer.sdp})});
+  }).then(function(){pollSignals()}).catch(function(){status("لازم تسمح باستخدام المايك");endCall(false)});
+};
+function handleOffer(sig){
+  pc.setRemoteDescription(sig).then(function(){return pc.createAnswer()}).then(function(ans){
+    return pc.setLocalDescription(ans).then(function(){return sendSignal({type:"answer",sdp:ans.sdp})});
+  }).catch(function(){});
+}
+function endCall(notify){
+  if(notify&&callId)sendSignal({type:"hangup"});
+  callId=null;callRole=null;clearTimeout(pollTimer);
+  if(pc){try{pc.close()}catch(e){}pc=null}
+  if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
+  $("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
+}
+$("kmHang").onclick=function(){endCall(true)};
+function pollIncoming(){
+  if(callId||incoming)return;
+  jsonp({action:"callIncoming",child:KIDS.map(function(k){return k.id}).join(",")}).then(function(d){
+    if(d&&d.ok&&d.callId){incoming=d;$("kmRing").style.display="flex";
+      try{navigator.vibrate&&navigator.vibrate([300,200,300])}catch(e){}
+      ringTimer=setTimeout(function(){incoming=null;$("kmRing").style.display="none"},45000);
+    }
+  }).catch(function(){});
+}
+$("kmAnswer").onclick=function(){
+  if(!incoming)return;
+  clearTimeout(ringTimer);callId=incoming.callId;callRole="kid";sigIdx=0;incoming=null;
+  $("kmRing").style.display="none";showCall("بنوصّل المكالمة…");
+  startMedia().then(function(){pollSignals()}).catch(function(){$("kmCallState").textContent="لازم تسمح باستخدام المايك";endCall(true)});
+};
+$("kmReject").onclick=function(){
+  if(incoming){callId=incoming.callId;callRole="kid";sendSignal({type:"hangup"});callId=null;callRole=null;incoming=null}
+  clearTimeout(ringTimer);$("kmRing").style.display="none";
+};
+load();
+setInterval(load,60000);
+setInterval(pollIncoming,6000);
+})();
+</script>
+<!-- /KIDS-MESSAGES-WIDGET -->
+
 </body>
 </html>
