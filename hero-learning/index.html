@@ -7,6 +7,8 @@
 <title>بطل التعلّم — حمزة ومالك رابعة ابتدائي</title>
 <meta name="description" content="برنامج تعليم ممتع للصف الرابع الابتدائي المصري: عربي وإنجليزي ورياضيات وعلوم ودراسات، دروس قصيرة ونجوم وخطة يومية.">
 <meta name="theme-color" content="#6c4cf1">
+<link rel="apple-touch-icon" href="kids-photo.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest?fresh=20261229-9">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -574,7 +576,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))Promise.re
   // إلغاء أي Service Worker قديم ومسح كاشه حتى تصل النسخة الجديدة فورًا
   try{
     if("serviceWorker" in navigator){
-      navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){});
+      /* keep push service worker */
     }
     if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})}).catch(function(){})}
   }catch(e){}
@@ -729,7 +731,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http"))Promise.re
 
 })();
 </script>
-<script>window.KM_CONFIG={"endpoint": "https://script.google.com/macros/s/AKfycbx-vtCmpsGe2ki6UrxdoDAjHkej4gK6V0hDuZNT9U4et9sRBUHPOA4J4iGuokSuXcdd/exec", "app": "hero", "kids": [{"id": "hamza", "name": "حمزة"}, {"id": "malek", "name": "مالك"}]};</script>
+<script>window.KM_CONFIG={"vapidPublicKey": "BLwSIVHOufVyY01wZ01XNBiEy9GkgQkkSH3O_V4J-rLE7YScr8L1XX4HTvo_CLqMPhsjjZRdvvDQQFR-4KNDYsQ", "endpoint": "https://script.google.com/macros/s/AKfycbx-vtCmpsGe2ki6UrxdoDAjHkej4gK6V0hDuZNT9U4et9sRBUHPOA4J4iGuokSuXcdd/exec", "app": "hero", "kids": [{"id": "hamza", "name": "حمزة"}, {"id": "malek", "name": "مالك"}]};</script>
 <!-- KIDS-MESSAGES-WIDGET v1 -->
 <style>
 body{padding-top:104px!important;padding-bottom:96px!important}
@@ -762,6 +764,7 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 <div id="kmPanel"><div id="kmCard">
 <h2>💌 رسائل بابا</h2>
 <div id="kmList">بنحمّل الرسائل…</div>
+<div class="kmRow"><button class="kmBtn2" id="kmPushBtn" type="button" style="background:#1565c0;color:#fff">🔔 فعّل رنة الاتصال والبرنامج مقفول</button></div><div id="kmPushStatus" style="margin-top:8px;font-size:16px;font-weight:700"></div>
 <div class="kmRow"><button class="kmBtn2" id="kmClose" type="button">اقفل</button></div>
 <div id="kmCompose">
 <h2>✉️ ابعت رسالة</h2>
@@ -996,6 +999,48 @@ $("kmReject").onclick=function(){
 };
 load();
 setInterval(load,60000);
+
+/* ===== Push ringing while program is closed ===== */
+function kmB64Key(s){var pad='='.repeat((4-s.length%4)%4);var b=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function kmStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function kmIsIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function kmPushStatus(t){var el=$("kmPushStatus");if(el)el.textContent=t}
+function kmPushBtn(){
+  var b=$("kmPushBtn");if(!b)return;
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+    b.textContent=kmIsIOS()&&!kmStandalone()?"🔔 ثبّت البرنامج على الشاشة الرئيسية الأول عشان الرنة":"🔔 الرنة والبرنامج مقفول مش متاحة على الجهاز ده";
+    kmPushStatus(kmIsIOS()?"آيفون: افتح من سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية، وبعدين افتح البرنامج من الأيقونة ودوس الزر ده.":"");return;
+  }
+  if(Notification.permission==="granted"){b.textContent="🔔 رنة الاتصال مفعّلة ✅";kmPushStatus("هيرن حتى لو البرنامج مقفول، طول ما الإشعارات مسموحة والموبايل مش صامت.")}
+  else if(Notification.permission==="denied"){b.textContent="🔔 الإشعارات مقفولة من إعدادات الموبايل";kmPushStatus("افتح إعدادات الموبايل واسمح بإشعارات البرنامج، وبعدين ارجع دوس هنا.")}
+  else{b.textContent="🔔 فعّل رنة الاتصال والبرنامج مقفول";kmPushStatus(kmIsIOS()&&!kmStandalone()?"آيفون لازم تثبيت البرنامج على الشاشة الرئيسية الأول.":"دوس مرة واحدة واسمح بالإشعارات.")}
+}
+function kmEnsurePush(fromTap){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
+  var kids=KIDS.map(function(k){return k.id}).join(",");
+  return navigator.serviceWorker.register("sw.js?v=20261230-push1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  .then(function(reg){
+    window.__kmReg=reg;
+    if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
+    return reg;
+  }).then(function(reg){
+    kmPushBtn();
+    if(Notification.permission!=="granted")return false;
+    return reg.pushManager.getSubscription().then(function(sub){
+      return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:kmB64Key(CFG.vapidPublicKey)});
+    }).then(function(sub){
+      return post({action:"pushSubscribe",app:APP,kids:kids,subscription:sub.toJSON()}).then(function(){
+        try{localStorage.setItem("kmPush-"+APP,"1")}catch(e){}
+        kmPushBtn();return true;
+      });
+    });
+  }).catch(function(){kmPushStatus("ما قدرناش نفعّل الرنة، جرّب تاني وانت متصل بالنت.");return false});
+}
+var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
+kmPushBtn();
+if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20261230-push1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+
 pollIncoming();setInterval(pollIncoming,3000);
 })();
 </script>
