@@ -1,4 +1,4 @@
-/* Kids call push service worker v20261230-push2
+/* Kids call push service worker v20261230-baba1
    No page cache: learning pages always come from network so fixes arrive.
    Push has no payload; a push means "dad is calling" and tapping opens
    the program, whose existing pollIncoming shows the answer screen. */

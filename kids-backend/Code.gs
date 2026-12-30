@@ -1,11 +1,10 @@
 /**
  * Lead Capture + Kids Messages & Calls — Khalid's own Google account, $0.
  * Lead capture: POST {name,email,phone,message,source} -> Sheet + email.
- * Kids messages: parent sends text/voice with secret PIN (Script Property
- *   PARENT_PIN, set by setupKidsMessages). Voice files live in Drive folder
- *   "Kids Voice Messages". Kids apps read via JSONP (action=list/audio).
- * Kids calls: WebRTC signaling rows in sheet "Kids Calls". Parent offer
- *   requires the PIN; kid answers are tied to a random callId.
+ * Kids messages/calls: separate father identity 'baba' and child identities.
+ * No PIN (Khalid removed it). Father app sends to selected children;
+ * child apps send/call only baba. Voice files live in Drive folder
+ * "Kids Voice Messages". Progress snapshots sync for the father dashboard.
  */
 var NOTIFY_EMAIL = 'Khaliddaader29@gmail.com';
 var SHEET_NAME = 'Lead Capture Log';
@@ -15,9 +14,10 @@ var KIDS = ['hamza', 'malek', 'adam', 'nour', 'hajar'];
 function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
-    if (p.action === 'list') return out_(p, listMessages_(p.child || ''));
+    if (p.action === 'list') return out_(p, listMessages_(p.child || '', p.viewer || ''));
+    if (p.action === 'progress') return out_(p, getProgress_());
     if (p.action === 'audio') return out_(p, getAudio_(p.id || ''));
-    if (p.action === 'callIncoming') return out_(p, callIncoming_(p.child || ''));
+    if (p.action === 'callIncoming') return out_(p, callIncoming_(p.child || '', p.viewer || ''));
     if (p.action === 'callSignals') return out_(p, callSignals_(p.callId || '', p.from || '', Number(p.since || 0)));
     if (p.action === 'pushStatus') return out_(p, pushStatus_());
   } catch (err) { return out_(p, { ok: false, error: String(err) }); }
@@ -31,6 +31,7 @@ function doPost(e) {
     if (data.action === 'callSignal') return json_(callSignal_(data));
     if (data.action === 'pushSubscribe') return json_(pushSubscribe_(data));
     if (data.action === 'pushPing') return json_(pushPing_(data));
+    if (data.action === 'progressSync') return json_(progressSync_(data));
     if (data.website_hp || data.honeypot) return json_({ ok: true });
     var lead = {
       name: clean_(data.name, 200) || 'Unknown',
@@ -49,16 +50,6 @@ function doPost(e) {
 }
 
 /* ---------- kids messages ---------- */
-function checkPin_(pin) {
-  var props = PropertiesService.getScriptProperties();
-  var real = props.getProperty('PARENT_PIN') || '';
-  var cache = CacheService.getScriptCache();
-  var fails = Number(cache.get('pinFails') || 0);
-  if (fails >= 10) return false; // locked ~10 min after 10 wrong tries
-  if (real && String(pin || '') === real) { cache.remove('pinFails'); return true; }
-  cache.put('pinFails', String(fails + 1), 600);
-  return false;
-}
 function kidsSheet_(name, headers) {
   var props = PropertiesService.getScriptProperties();
   var id = props.getProperty('LEAD_SHEET_ID');
@@ -69,9 +60,15 @@ function kidsSheet_(name, headers) {
   return sh;
 }
 function sendMessage_(data) {
-    var child = clean_(data.child, 60);
-  var targets = child.split(',').filter(function (c) { return KIDS.indexOf(c) >= 0; });
-  if (!targets.length) return { ok: false, error: 'bad child' };
+  var sender = clean_(data.from, 60) || 'baba';
+  var child = clean_(data.child, 60);
+  var targets;
+  if (sender === 'baba') {
+    targets = child.split(',').filter(function (c) { return KIDS.indexOf(c) >= 0; });
+    if (!targets.length) return { ok: false, error: 'bad child' };
+  } else if (KIDS.indexOf(sender) >= 0) {
+    targets = [sender]; // child -> baba; child column keeps author identity
+  } else return { ok: false, error: 'bad sender' };
   var text = clean_(data.text, 2000);
   var audioId = '', mime = clean_(data.mime, 60) || 'audio/mp4';
   if (data.audioBase64) {
@@ -86,8 +83,8 @@ function sendMessage_(data) {
   var id = 'm' + Date.now() + Math.random().toString(36).slice(2, 8);
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
-    kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId'])
-      .appendRow([id, Date.now(), targets.join(','), text, audioId, mime, clean_(data.clientId, 60)]);
+    kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId', 'sender'])
+      .appendRow([id, Date.now(), targets.join(','), text, audioId, mime, clean_(data.clientId, 60), sender]);
   } finally { lock.releaseLock(); }
   return { ok: true, id: id };
 }
@@ -99,24 +96,27 @@ function voiceFolder_() {
   props.setProperty('KIDS_VOICE_FOLDER_ID', f.getId());
   return f;
 }
-function listMessages_(childCsv) {
+function listMessages_(childCsv, viewer) {
   var wanted = String(childCsv || '').split(',').filter(Boolean);
-  var sh = kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId']);
+  var sh = kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId', 'sender']);
   var rows = sh.getDataRange().getValues(), out = [];
   for (var i = 1; i < rows.length; i++) {
     var child = String(rows[i][2] || '');
-    var hit = child.split(',').some(function (c) { return wanted.indexOf(c) >= 0; });
+    var sender = String(rows[i][7] || 'baba');
+    var hit;
+    if (viewer === 'baba') hit = true; // father sees sent + replies from all children
+    else hit = (sender === 'baba' && child.split(',').some(function (c) { return wanted.indexOf(c) >= 0; })) || wanted.indexOf(sender) >= 0;
     if (!hit) continue;
     out.push({ id: String(rows[i][0]), ts: Number(rows[i][1]), child: child,
       text: String(rows[i][3] || ''), audioId: String(rows[i][4] || ''),
-      mime: String(rows[i][5] || ''), clientId: String(rows[i][6] || '') });
+      mime: String(rows[i][5] || ''), clientId: String(rows[i][6] || ''), sender: sender });
   }
-  return { ok: true, messages: out.slice(-50) };
+  return { ok: true, messages: out.slice(-80) };
 }
 function getAudio_(id) {
   if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return { ok: false };
   // Only serve files that are registered as kids voice messages.
-  var sh = kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId']);
+  var sh = kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId', 'sender']);
   var rows = sh.getDataRange().getValues(), mime = '';
   for (var i = 1; i < rows.length; i++) if (String(rows[i][4]) === id) { mime = String(rows[i][5] || 'audio/mp4'); break; }
   if (!mime) return { ok: false };
@@ -143,28 +143,33 @@ function callSignal_(data) {
     for (var i = 1; i < rows.length; i++) { if (Number(rows[i][0]) < cutoff) del++; else break; }
     if (del > 0) sh.deleteRows(2, del);
   } finally { lock.releaseLock(); }
-  if (from === 'parent' && signal.indexOf('"offer"') >= 0) {
-    try { sendPushToKids_(clean_(data.child, 60), 3); } catch (x) {}
+  if (signal.indexOf('"offer"') >= 0) {
+    try {
+      if (from === 'parent') sendPushToKids_(clean_(data.child, 60), 3);
+      else sendPushToKids_('baba', 3, clean_(data.child, 60));
+    } catch (x) {}
   }
   return { ok: true };
 }
-function callIncoming_(childCsv) {
+function callIncoming_(childCsv, viewer) {
   var wanted = String(childCsv || '').split(',').filter(Boolean);
   var rows = callsSheet_().getDataRange().getValues();
   var cutoff = Date.now() - 60000, answered = {}, offers = [];
+  var wantFrom = viewer === 'baba' ? 'kid' : 'parent';
   for (var i = 1; i < rows.length; i++) {
     var sig = String(rows[i][4] || '');
-    if (String(rows[i][3]) === 'kid' && sig.indexOf('"hangup"') >= 0) answered[String(rows[i][1])] = true;
-    if (String(rows[i][3]) === 'parent' && sig.indexOf('"offer"') >= 0 && Number(rows[i][0]) > cutoff) {
+    if (sig.indexOf('"hangup"') >= 0) answered[String(rows[i][1])] = true;
+    if (String(rows[i][3]) === wantFrom && sig.indexOf('"offer"') >= 0 && Number(rows[i][0]) > cutoff) {
       var child = String(rows[i][2] || '');
-      if (child.split(',').some(function (c) { return wanted.indexOf(c) >= 0; }))
-        offers.push({ callId: String(rows[i][1]), ts: Number(rows[i][0]), child: child, from: 'parent', createdAt: new Date(Number(rows[i][0])).toISOString(), payload: sig });
+      var hit = viewer === 'baba' ? KIDS.indexOf(child) >= 0
+        : child.split(',').some(function (c) { return wanted.indexOf(c) >= 0; });
+      if (hit) offers.push({ callId: String(rows[i][1]), ts: Number(rows[i][0]), child: child, from: wantFrom, createdAt: new Date(Number(rows[i][0])).toISOString(), payload: sig });
     }
   }
   offers = offers.filter(function (o) { return !answered[o.callId]; });
   if (!offers.length) return { ok: true, callId: null };
   offers.sort(function (a, b) { return b.ts - a.ts; });
-  return { ok: true, callId: offers[0].callId, child: offers[0].child, from: 'parent', createdAt: offers[0].createdAt, payload: offers[0].payload };
+  return { ok: true, callId: offers[0].callId, child: offers[0].child, from: wantFrom, createdAt: offers[0].createdAt, payload: offers[0].payload };
 }
 function callSignals_(callId, from, since) {
   var rows = callsSheet_().getDataRange().getValues(), sigs = [];
@@ -172,6 +177,45 @@ function callSignals_(callId, from, since) {
     if (String(rows[i][1]) === callId && String(rows[i][3]) === from) { var raw=String(rows[i][4]||''); var st=''; try{st=JSON.parse(raw).type||''}catch(x){} sigs.push({callId:callId,child:String(rows[i][2]||''),from:from,signalType:st,payload:raw,createdAt:new Date(Number(rows[i][0])).toISOString()}); }
   }
   return { ok: true, signals: sigs.slice(since), total: sigs.length };
+}
+
+
+/* ---------- child progress sync for father dashboard ---------- */
+function progressSheet_() {
+  return kidsSheet_('Kids Progress', ['ts', 'child', 'app', 'hash', 'summaryJson']);
+}
+function progressSync_(data) {
+  var child = clean_(data.child, 60);
+  if (KIDS.indexOf(child) < 0) return { ok: false, error: 'bad child' };
+  var summary = data.summary || {};
+  var json = JSON.stringify(summary).slice(0, 30000);
+  var hash = clean_(data.hash, 80);
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var sh = progressSheet_(), rows = sh.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {
+      if (String(rows[i][1]) === child) {
+        if (String(rows[i][3]) === hash) {
+          sh.getRange(i + 1, 1).setValue(Date.now()); // last seen, no duplicate history
+          return { ok: true, unchanged: true };
+        }
+        break;
+      }
+    }
+    sh.appendRow([Date.now(), child, clean_(data.app, 30), hash, json]);
+    if (sh.getLastRow() > 600) sh.deleteRows(2, sh.getLastRow() - 600);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function getProgress_() {
+  var rows = progressSheet_().getDataRange().getValues(), latest = {}, history = [];
+  for (var i = 1; i < rows.length; i++) {
+    var child = String(rows[i][1] || ''), summary = null;
+    try { summary = JSON.parse(String(rows[i][4] || '{}')); } catch (x) {}
+    var item = { ts: Number(rows[i][0]), child: child, app: String(rows[i][2] || ''), summary: summary };
+    latest[child] = item; history.push(item);
+  }
+  return { ok: true, latest: latest, history: history.slice(-60).reverse() };
 }
 
 /* ---------- lead capture (unchanged behavior) ---------- */
@@ -214,15 +258,14 @@ function out_(p, obj) {
   return json_(obj);
 }
 
-/** Run once: set the parent PIN (replace placeholder), create sheets/folder. */
+/** Run once: create sheets/folder. No PIN by Khalid's order. */
 function setupKidsMessages() {
-  var PIN = '__PARENT_PIN__';
-  PropertiesService.getScriptProperties().setProperty('PARENT_PIN', PIN);
-  kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId']);
+  kidsSheet_('Kids Messages', ['id', 'ts', 'child', 'text', 'audioId', 'mime', 'clientId', 'sender']);
   callsSheet_();
   pushSheet_();
+  progressSheet_();
   voiceFolder_();
-  Logger.log('Kids messages ready. PIN set: ' + (PIN !== '__PARENT_PIN__'));
+  Logger.log('Kids messages ready. Father identity: baba. No PIN.');
 }
 function setup() {
   logToSheet_({ name: 'Setup test', email: '', phone: '', source: 'setup',
@@ -253,7 +296,7 @@ function pushSubscribe_(data) {
   var endpoint = clean_(sub.endpoint, 1000);
   if (!/^https:\/\//.test(endpoint)) return { ok: false, error: 'bad endpoint' };
   var kids = clean_(data.kids, 60).split(',').filter(function (c) {
-    return KIDS.indexOf(c) >= 0;
+    return KIDS.indexOf(c) >= 0 || c === 'baba';
   }).join(',');
   if (!kids) return { ok: false, error: 'bad kids' };
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -289,7 +332,7 @@ function pushStatus_() {
   } catch (x) {}
   return { ok: true, subscriptions: subs, recentPushes: log };
 }
-function sendPushToKids_(childCsv, repeats) {
+function sendPushToKids_(childCsv, repeats, callerChild) {
   var wanted = String(childCsv || '').split(',').filter(Boolean);
   var sh = pushSheet_(), rows = sh.getDataRange().getValues(), sent = 0, dead = [], codes = [];
   var targets = [];
@@ -303,7 +346,7 @@ function sendPushToKids_(childCsv, repeats) {
   for (var rep = 0; rep < (repeats || 1); rep++) {
     if (rep) Utilities.sleep(2500);
     for (var t = 0; t < targets.length; t++) {
-      var code = sendWebPush_(targets[t].endpoint, targets[t].sub);
+      var code = sendWebPush_(targets[t].endpoint, targets[t].sub, childCsv, callerChild);
       codes.push(code);
       if (code >= 200 && code < 300) { if (rep === 0) sent++; }
       else if ((code === 404 || code === 410) && dead.indexOf(targets[t].row) < 0)
@@ -319,13 +362,15 @@ function sendPushToKids_(childCsv, repeats) {
   for (var d = 0; d < dead.length; d++) sh.deleteRow(dead[d]);
   return { sent: sent, codes: codes };
 }
-function sendWebPush_(endpoint, sub) {
+function sendWebPush_(endpoint, sub, target, callerChild) {
   var priv = PropertiesService.getScriptProperties().getProperty('VAPID_PRIVATE_KEY');
   if (!priv || !/^https:\/\//.test(endpoint)) return 0;
   var aud = endpoint.match(/^https:\/\/[^\/]+/)[0];
   var jwt = vapidJwt_(aud, priv);
-  var payload = JSON.stringify({ title: '📞 بابا بيتصل بيك!',
-    body: 'دوس هنا ورد على بابا دلوقتي' });
+  var names = { hamza: 'حمزة', malek: 'مالك', adam: 'آدم', nour: 'نور الدين', hajar: 'هاجر' };
+  var payload = JSON.stringify(target === 'baba'
+    ? { title: '📞 ' + (names[callerChild] || 'ابنك') + ' بيتصل بيك يا بابا!', body: 'دوس هنا ورد دلوقتي' }
+    : { title: '📞 بابا بيتصل بيك!', body: 'دوس هنا ورد على بابا دلوقتي' });
   var body = sub ? encryptPushPayload_(sub, payload) : null;
   var opts = {
     method: 'post', muteHttpExceptions: true,

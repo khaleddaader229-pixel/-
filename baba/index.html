@@ -1,0 +1,465 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بابا</title><meta name="theme-color" content="#d81b60"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بابا">
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#fff0f6,#eef6ff);margin:0;padding:130px 16px 40px;color:#33222e;text-align:center}h1{font-size:52px;margin:10px}p{font-size:21px;line-height:1.8;font-weight:700}.card{background:#fff;border-radius:24px;padding:20px;max-width:560px;margin:18px auto;box-shadow:0 10px 30px rgba(0,0,0,.12)}</style></head>
+<body><h1>👨 بابا</h1><div class="card"><p>ده تطبيق بابا بس.<br>منه تبعت وتتصل بأولادك وتتابع مذاكرتهم، وهم يبعتولك ويتصلوا بيك من برامجهم.</p><p>فعّل 🔔 هنا مرة واحدة عشان مكالماتهم ترن عندك والبرنامج مقفول.</p><p style="font-size:16px">آيفون: سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية، وافتح من أيقونة «بابا».</p></div>
+<script>window.KM_CONFIG={"vapidPublicKey": "BLwSIVHOufVyY01wZ01XNBiEy9GkgQkkSH3O_V4J-rLE7YScr8L1XX4HTvo_CLqMPhsjjZRdvvDQQFR-4KNDYsQ", "endpoint": "https://script.google.com/macros/s/AKfycbx-vtCmpsGe2ki6UrxdoDAjHkej4gK6V0hDuZNT9U4et9sRBUHPOA4J4iGuokSuXcdd/exec", "app": "baba", "role": "baba", "kids": [{"id": "nour", "name": "نور الدين"}, {"id": "adam", "name": "آدم"}, {"id": "hamza", "name": "حمزة"}, {"id": "malek", "name": "مالك"}, {"id": "hajar", "name": "هاجر"}]};</script>
+<!-- KIDS-MESSAGES-WIDGET v2 baba-separated -->
+<style>
+body{padding-top:104px!important;padding-bottom:96px!important}
+#kmBtn{position:fixed;top:10px;left:10px;right:10px;width:calc(100% - 20px);z-index:99990;background:#d81b60;color:#fff;border:4px solid #fff;border-radius:20px;padding:16px 18px;font-size:27px;line-height:1.2;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-family:inherit;text-align:center}
+#kmBadge{background:#fff;color:#d81b60;border-radius:999px;padding:0 8px;margin-right:6px;display:none}
+#kmPanel{position:fixed;inset:0;z-index:99991;background:rgba(20,10,40,.55);display:none;align-items:flex-end;justify-content:center}
+#kmCard{background:#fff8fb;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;direction:rtl;font-family:inherit;color:#33222e;box-sizing:border-box}
+#kmCard h2{margin:0 0 10px;font-size:26px}
+.kmMsg{background:#fff;border:2px solid #ffd3e2;border-radius:16px;padding:12px;margin:10px 0}
+.kmMsg time{color:#977;font-size:13px}
+.kmMsg p{margin:6px 0;font-size:19px;white-space:pre-wrap;word-break:break-word}
+.kmPlay{background:#7c4dff;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:18px;font-weight:700;cursor:pointer}
+.kmRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kmBtn2{flex:1;border:0;border-radius:14px;padding:13px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+#kmClose{background:#eee}#kmParentBtn{background:#ffe3ee}
+#kmCompose{display:block;border-top:2px dashed #ffb3cd;margin-top:14px;padding-top:14px}
+#kmCompose textarea{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;min-height:80px}
+#kmCompose input,#kmCompose select{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;margin:6px 0;background:#fff}
+#kmRec{background:#e53935;color:#fff}#kmSend{background:#2e9e5b;color:#fff}#kmCall{background:#1565c0;color:#fff}
+#kmStatus{margin-top:10px;font-size:16px;font-weight:700;min-height:22px}
+#kmRing{position:fixed;inset:0;z-index:99992;background:rgba(10,30,60,.8);display:none;align-items:center;justify-content:center;direction:rtl}
+#kmRingCard{background:#fff;border-radius:24px;padding:28px;text-align:center;width:min(400px,90%);font-family:inherit}
+#kmRingCard .big{font-size:64px;animation:kmShake .5s infinite alternate}
+@keyframes kmShake{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+#kmAnswer{background:#2e9e5b;color:#fff}#kmReject{background:#e53935;color:#fff}
+#kmInCall{display:none;text-align:center;padding:10px}
+.kmChips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kmChip{border:3px solid #ffb3cd;background:#fff;border-radius:999px;padding:10px 16px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit}.kmChip.sel{background:#d81b60;color:#fff;border-color:#d81b60}
+.kmDashCard{background:#fff;border:2px solid #cfe3ff;border-radius:18px;padding:14px;margin:12px 0}.kmDashCard h3{margin:0 0 8px;font-size:24px}.kmStats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kmStat{background:#f3f7ff;border-radius:12px;padding:9px;font-weight:800}.kmBar{height:12px;background:#e8eef7;border-radius:99px;overflow:hidden}.kmBar i{display:block;height:100%;background:#2e9e5b}.kmSmall{font-size:15px;color:#665;line-height:1.7}
+#kmHang{background:#e53935;color:#fff}
+</style>
+<button id="kmBtn" type="button">💌 رسائل بابا 📞 اتصال<span id="kmBadge"></span></button>
+<div id="kmPanel"><div id="kmCard">
+<h2 id="kmTitle">💌 رسائل بابا</h2><div id="kmDashboard"></div><div id="kmIdentity"></div>
+<div id="kmList">بنحمّل الرسائل…</div>
+<div class="kmRow"><button class="kmBtn2" id="kmTestRing" type="button" style="background:#ef6c00;color:#fff">🔊 جرّب صوت الرنة</button></div>
+<div class="kmRow"><button class="kmBtn2" id="kmPushBtn" type="button" style="background:#1565c0;color:#fff">🔔 فعّل رنة الاتصال والبرنامج مقفول</button></div><div id="kmPushStatus" style="margin-top:8px;font-size:16px;font-weight:700"></div>
+<div class="kmRow"><button class="kmBtn2" id="kmClose" type="button">اقفل</button></div>
+<div id="kmCompose">
+<h2>✉️ ابعت رسالة</h2>
+<div id="kmToLabel" style="font-weight:900;font-size:19px"></div><div class="kmChips" id="kmToChips"></div><select id="kmTo" style="display:none"></select>
+<textarea id="kmText" placeholder="اكتب الرسالة هنا…"></textarea>
+<div class="kmRow"><button class="kmBtn2" id="kmRec" type="button">🎙️ سجّل صوت</button><button class="kmBtn2" id="kmSend" type="button">ابعت ✅</button></div>
+<div class="kmRow"><button class="kmBtn2" id="kmCall" type="button">📞 اتصل بيهم دلوقتي</button></div>
+<div id="kmPreview"></div><div id="kmStatus"></div>
+</div>
+<div id="kmInCall"><div style="font-size:54px">📞</div><div id="kmCallState" style="font-size:20px;font-weight:800;margin:8px"></div>
+<button class="kmBtn2" id="kmHang" type="button">اقفل المكالمة</button></div>
+</div></div>
+<div id="kmRing"><div id="kmRingCard"><div class="big">📞</div>
+<h2 id="kmRingTitle">بابا بيتصل بيك!</h2>
+<div class="kmRow"><button class="kmBtn2" id="kmAnswer" type="button">رد ✅</button><button class="kmBtn2" id="kmReject" type="button">مش دلوقتي</button></div>
+</div></div>
+<audio id="kmRemote" autoplay playsinline></audio>
+<script>
+(function(){
+"use strict";
+var CFG=window.KM_CONFIG||{};
+var EP=CFG.endpoint||"";
+var KIDS=CFG.kids||[]; // [{id:'adam',name:'آدم'}]
+var APP=CFG.app||"kids";var ROLE=CFG.role||"child";var IS_BABA=ROLE==="baba";var ALL_KIDS=[{id:"nour",name:"نور الدين"},{id:"adam",name:"آدم"},{id:"hamza",name:"حمزة"},{id:"malek",name:"مالك"},{id:"hajar",name:"هاجر"}];var selectedKids=IS_BABA?[]:KIDS.map(function(k){return k.id});var selfId=CFG.selfId||(KIDS[0]&&KIDS[0].id)||"";try{if(!IS_BABA&&KIDS.length>1)selfId=localStorage.getItem("kmSelf-"+APP)||localStorage.getItem("hero-learning-active-profile")||selfId}catch(e){}
+var msgs=[],audioCache={},recBlob=null,recMime="",recorder=null,recChunks=[],recTimer=null,recStart=0;
+var pc=null,localStream=null,callId=null,callRole=null,incomingChild="",pollTimer=null,sigIdx=0,incoming=null,ringTimer=null,ringInterval=null,ringCtx=null,seenCalls={};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function jsonp(params){
+  return new Promise(function(res,rej){
+    var cb="kmcb"+Math.random().toString(36).slice(2);
+    var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(params[k])}).join("&");
+    var s=document.createElement("script");var done=false;
+    window[cb]=function(d){done=true;cleanup();res(d)};
+    function cleanup(){delete window[cb];if(s.parentNode)s.parentNode.removeChild(s)}
+    s.onerror=function(){if(!done){cleanup();rej(new Error("net"))}};
+    s.src=EP+"?"+q+"&callback="+cb+"&_="+Date.now();
+    document.body.appendChild(s);
+    setTimeout(function(){if(!done){cleanup();rej(new Error("timeout"))}},20000);
+  });
+}
+function post(data){
+  return fetch(EP,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+}
+function readIds(){try{return JSON.parse(localStorage.getItem("kmRead-"+APP)||"[]")}catch(e){return[]}}
+function saveRead(ids){try{localStorage.setItem("kmRead-"+APP,JSON.stringify(ids.slice(-200)))}catch(e){}}
+function fmtDate(ts){try{return new Date(ts).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function kidName(id){if(id==="baba")return "بابا";for(var i=0;i<ALL_KIDS.length;i++)if(ALL_KIDS[i].id===id)return ALL_KIDS[i].name;return id||""} function selectedCsv(){return selectedKids.join(",")} function callChild(){return IS_BABA?(selectedKids.length===1?selectedKids[0]:""):selfId}
+function render(){
+  var read=readIds(),unread=0,html="";
+  if(!msgs.length)html="<p style='font-size:19px'>"+(IS_BABA?"لسه مفيش رسائل 💌":"لسه مفيش رسائل من بابا 💌")+"</p>";
+  msgs.slice().reverse().forEach(function(m){
+    if(read.indexOf(m.id)<0)unread++;
+    html+="<div class='kmMsg'><time>"+esc(fmtDate(m.ts))+" — من "+esc(kidName(m.sender||"baba"))+((m.sender||"baba")==="baba"&&m.child?" إلى "+esc(m.child.split(",").map(kidName).join(" و")):" إلى بابا")+"</time>";
+    if(m.text)html+="<p>"+esc(m.text)+"</p>";
+    if(m.audioId)html+="<button class='kmPlay' data-audio='"+esc(m.audioId)+"'>▶️ اسمع الصوت</button>";
+    html+="</div>";
+  });
+  $("kmList").innerHTML=html;
+  var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
+  Array.prototype.forEach.call(document.querySelectorAll(".kmPlay"),function(btn){
+    btn.onclick=function(){playAudio(btn.getAttribute("data-audio"),btn)};
+  });
+}
+function playAudio(id,btn){
+  if(audioCache[id]){new Audio(audioCache[id]).play();return}
+  btn.textContent="بنحمّل الصوت…";
+  jsonp({action:"audio",id:id}).then(function(d){
+    if(!d||!d.ok||!d.base64)throw new Error("no");
+    var bin=atob(d.base64),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([arr],{type:d.mime||"audio/mp4"}));
+    audioCache[id]=url;btn.textContent="▶️ اسمع الصوت";new Audio(url).play();
+  }).catch(function(){btn.textContent="الصوت ما اتحمّلش، جرّب تاني"});
+}
+function load(){
+  if(!EP)return Promise.resolve();
+  return jsonp({action:"list",child:IS_BABA?"all":KIDS.map(function(k){return k.id}).join(","),viewer:IS_BABA?"baba":"child"}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.messages)){msgs=d.messages;render()}
+  }).catch(function(){});
+}
+$("kmBtn").onclick=function(){$("kmPanel").style.display="flex";load().then(function(){
+  var ids=readIds();msgs.forEach(function(m){if(ids.indexOf(m.id)<0)ids.push(m.id)});saveRead(ids);render();
+})};
+$("kmClose").onclick=function(){$("kmPanel").style.display="none"};
+var toSel=$("kmTo");
+function renderSelectors(){
+  $("kmTitle").textContent=IS_BABA?"👨 بابا — رسائل ومكالمات ومتابعة الأولاد":"💌 رسائل بابا 📞 اتصال ببابا";
+  $("kmBtn").firstChild.textContent=IS_BABA?"👨 بابا — الأولاد 💌📞":"💌 رسائل بابا 📞 اتصال ببابا";
+  document.querySelector("#kmCompose h2").textContent=IS_BABA?"✉️ ابعت لأولادك":"✉️ ابعت لبابا";
+  $("kmCall").textContent=IS_BABA?"📞 اتصل بالولد المختار":"📞 اتصل ببابا دلوقتي";
+  $("kmToLabel").textContent=IS_BABA?"اختار ولد أو أكتر للرسالة (وواحد بس للمكالمة):":"الرسالة والمكالمة رايحين لبابا بس ✅";
+  var box=$("kmToChips");box.innerHTML="";
+  if(IS_BABA){
+    KIDS.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="kmChip"+(selectedKids.indexOf(k.id)>=0?" sel":"");b.textContent=k.name;b.onclick=function(){var i=selectedKids.indexOf(k.id);if(i>=0)selectedKids.splice(i,1);else selectedKids.push(k.id);renderSelectors()};box.appendChild(b)});
+    var all=document.createElement("button");all.type="button";all.className="kmChip";all.textContent="الكل";all.onclick=function(){selectedKids=KIDS.map(function(k){return k.id});renderSelectors()};box.appendChild(all);
+  }
+  var idBox=$("kmIdentity");idBox.innerHTML="";
+  if(!IS_BABA&&KIDS.length>1){
+    idBox.innerHTML="<div style='font-weight:900;font-size:19px;margin-top:8px'>أنا مين؟</div>";
+    var row=document.createElement("div");row.className="kmChips";
+    KIDS.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="kmChip"+(selfId===k.id?" sel":"");b.textContent="أنا "+k.name;b.onclick=function(){selfId=k.id;try{localStorage.setItem("kmSelf-"+APP,k.id)}catch(e){}renderSelectors()};row.appendChild(b)});
+    idBox.appendChild(row);
+  }
+}
+renderSelectors();
+function status(t){$("kmStatus").textContent=t}
+$("kmRec").onclick=function(){
+  if(recorder&&recorder.state==="recording"){recorder.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){status("التسجيل مش متاح في المتصفح ده");return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recMime=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"");
+    recorder=new MediaRecorder(stream,recMime?{mimeType:recMime}:undefined);
+    recChunks=[];recStart=Date.now();
+    recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+    recorder.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop()});clearInterval(recTimer);
+      recBlob=new Blob(recChunks,{type:recMime||"audio/mp4"});
+      $("kmRec").textContent="🎙️ سجّل صوت تاني";
+      $("kmPreview").innerHTML="<audio controls style='width:100%;margin-top:8px' src='"+URL.createObjectURL(recBlob)+"'></audio>";
+      status("اتسجلت ✅ اسمعها وبعدين ابعت");
+    };
+    recorder.start();$("kmRec").textContent="⏹️ وقّف التسجيل (0)";
+    recTimer=setInterval(function(){
+      var s=Math.floor((Date.now()-recStart)/1000);
+      $("kmRec").textContent="⏹️ وقّف التسجيل ("+s+")";
+      if(s>=120&&recorder.state==="recording")recorder.stop();
+    },500);
+  }).catch(function(){status("لازم تسمح باستخدام المايك")});
+};
+function blobB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
+$("kmSend").onclick=function(){
+  if(IS_BABA&&!selectedKids.length){status("اختار ولد واحد على الأقل الأول");return}
+  var text=$("kmText").value.trim();
+    if(!text&&!recBlob){status("اكتب رسالة أو سجّل صوت الأول");return}
+  status("بنبعت…");
+  var cid="c"+Date.now()+Math.random().toString(36).slice(2,10);
+  var send=function(b64){
+    post({action:"send",from:IS_BABA?"baba":selfId,child:IS_BABA?selectedCsv():selfId,text:text,audioBase64:b64||"",mime:recMime||"audio/mp4",clientId:cid}).then(function(){
+      var tries=0;
+      (function check(){
+        load().then(function(){
+          if(msgs.some(function(m){return m.clientId===cid})){
+                        $("kmText").value="";recBlob=null;$("kmPreview").innerHTML="";
+            status(IS_BABA?"وصلت ✅ هتظهر عندهم لما يفتحوا برنامجهم":"وصلت لبابا ✅");
+          }else if(++tries<8)setTimeout(check,2000);
+          else status("ما تأكدش الوصول — جرّب تاني");
+        });
+      })();
+    }).catch(function(){status("الإرسال فشل، اتأكد من النت")});
+  };
+  if(recBlob)blobB64(recBlob).then(send);else send("");
+};
+/* ---------- مكالمة صوتية WebRTC ---------- */
+function newPC(){
+  var p=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
+  p.ontrack=function(e){$("kmRemote").srcObject=e.streams[0];$("kmCallState").textContent="بتتكلموا دلوقتي 🎙️"};
+  p.onicecandidate=function(e){if(e.candidate)sendSignal({type:"ice",candidate:e.candidate.toJSON()})};
+  p.onconnectionstatechange=function(){
+    if(p.connectionState==="connected")$("kmCallState").textContent="بتتكلموا دلوقتي 🎙️";
+    if(["disconnected","failed","closed"].indexOf(p.connectionState)>=0&&callId)endCall(false);
+  };
+  return p;
+}
+function sendSignal(sig){
+  var payload=JSON.stringify(sig);
+  return post({action:"callSignal",callId:callId,from:callRole,child:callChild()||incomingChild||selfId,signalType:sig.type,payload:payload,signal:payload});
+}
+function pollSignals(){
+  if(!callId)return;
+  jsonp({action:"callSignals",callId:callId,from:callRole==="parent"?"kid":"parent",since:sigIdx}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.signals)){
+      var fresh=d.signals.slice(sigIdx);sigIdx=d.signals.length;
+      fresh.forEach(function(s){
+        if(s&&typeof s==="object"&&s.from&&s.from===callRole)return;
+        var raw=(s&&typeof s==="object")?(s.payload||s.signal||s):s;
+        var sig;try{sig=(typeof raw==="string")?JSON.parse(raw):raw}catch(e){return}
+        if(sig.type==="offer")handleOffer(sig);
+        else if(sig.type==="answer"&&pc)pc.setRemoteDescription(sig).catch(function(){});
+        else if(sig.type==="ice"&&pc)pc.addIceCandidate(sig.candidate).catch(function(){});
+        else if(sig.type==="hangup")endCall(false);
+      });
+    }
+  }).catch(function(){}).then(function(){if(callId)pollTimer=setTimeout(pollSignals,2000)});
+}
+function startMedia(){
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    localStream=stream;pc=newPC();
+    stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+  });
+}
+function showCall(state){$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
+$("kmCall").onclick=function(){
+      if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
+  if(IS_BABA&&selectedKids.length!==1){status("للمكالمة اختار ولد واحد بس");return}
+  callId="call"+Date.now()+Math.random().toString(36).slice(2,14);callRole=IS_BABA?"parent":"kid";sigIdx=0;incomingChild=callChild();
+  showCall(IS_BABA?"بنتصل بـ"+kidName(callChild())+"…":"بنتصل ببابا…");
+  startMedia().then(function(){return pc.createOffer()}).then(function(offer){
+    return pc.setLocalDescription(offer).then(function(){return sendSignal({type:"offer",sdp:offer.sdp})});
+  }).then(function(){pollSignals()}).catch(function(){status("لازم تسمح باستخدام المايك");endCall(false)});
+};
+function handleOffer(sig){
+  pc.setRemoteDescription(sig).then(function(){return pc.createAnswer()}).then(function(ans){
+    return pc.setLocalDescription(ans).then(function(){return sendSignal({type:"answer",sdp:ans.sdp})});
+  }).catch(function(){});
+}
+function endCall(notify){
+  if(notify&&callId)sendSignal({type:"hangup"});
+  callId=null;callRole=null;clearTimeout(pollTimer);
+  if(pc){try{pc.close()}catch(e){}pc=null}
+  if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
+  stopRing();incoming=null;$("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
+}
+$("kmHang").onclick=function(){endCall(true)};
+/* Ring audio iPhone fix: HTMLAudio ringtone file (loop), unlocked on
+   first touch. WebAudio oscillators scheduled while the context was
+   still suspended were silent on iOS; they remain only as fallback,
+   scheduled after resume() resolves. Silent switch still mutes web
+   audio in Safari - the test button lets the family check. */
+var kmRingAudio=null,kmRingUnlocked=false;
+function kmRingEl(){
+  if(!kmRingAudio){
+    kmRingAudio=new Audio("data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYzLjE2LjEwMAAAAAAAAAAAAAAA//tAxAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAA/AAAnSAAIDAwQFBQYHBwgICQoKCwwMDQ0ODw8QERESExMUFBUWFhcYGBkZGhsbHB0dHh4fICAhIiIjJCQlJSYnJygpKSoqKywsLS4uLy8wMTEyMzM0NTU2Njc4ODk6Ojs7PD09Pj8/P8AAAAATGF2YzYzLjI0AAAAAAAAAAAAAAAAJAWgAAAAAAAAJ0hhrDQyAAAAAAD/+zDEAAAHTEMIFawACQEG4UM88ADOnlcNu25bDwaHMqbNkwNUcGiBgS5qW5v4Zw3ZrzaERrqd4gKaKbE3fh+NxuMRikpKSkAAMPDw8PABD6py/r/MAQBkwxSDNmHULv5iHg4GrYasYAgZB2IooGTAEKeyXIpnCgtg2i51UGFOqcPu87/9v+7+z/T0us/t01KzavUc5A5IABAYAiL/+zLEBgPJCDsUHfwAAPOF4cG/8UD3CEAYMAxAYDAhwFQUAfDBrEP4xHoEoME7AZjAEwEowDUAROKwnIwFFCB6SnqV7ugWDZkwBBZTf////+Q///1bQSBGFC5j5AZ2hGqNZzuwYL8Fzmb2q5ZjUwRGcvUxnAciQ2FASYHBhgIBlwqQBKv6v7N///+r2f/31bAACRlAOf+tr4HQMcDh//syxAcACKgxES37igDmBeHBz+1AEDg4tNHAznEIxmRMz78mBNy0Oc6kTjSIvMjCwwoIDAoTCwEQbq/M4uuntu3tSq62tP7o3/f/+j/3/WToGFAfAQpMGDUgPhieLmBQB5RjULioYZMFqHI+pozsZqhmSi4CRA4jFgCeo//93//0/0//z6H//+KYgECGEA2YnExkcoGYEOarhhgzQf/7MsQLg8k85QwOfmpBKAYhAc/1QMaZ221AmOMBT5gooGoYDsAnmANgAQBhQObANgwbKJyr/X////+q1v///9Lbb/rP/15jKf3/2QAAZDZALjAQlMhBUHSM5EVjCzwYs2aowRMxVBMTlQdDQkVTIgWjDQSjBUNQIDQjBGZ88V78t4xPb2/ZizsauLePPeKN1PxC///rBwwQWnA2Jlf/+zDEBYPH3DEMDP+IQRCjIcG/1UBgACMMBHBOzA7BDwyTl+SMRmDLDaMXMyIoySUzF4jMWAYHC8MBEi7r/q/R7f93V/X7fswF///FhSyxhgiZCOGcohpjycP6GCkBpJmBLEmYt4E2gcBYgGWCWBgkDA2xAwiBABgiDbYqf/////////////+tv+r//zX//9p+EoeQjxgAyZkKhm3/+zLEB4PHsC8MDf+KANaF4kG/7UAe4JGEVgVpp+gt6ZMmBEnyBobFFpmAcGHBgYDEYiBxCB6v/6/9SP/2uXZ5L9P5v//+u+nQLA4kEhQZACgZrimBaBXxjnql4YbgEGHO15oikZWXmLiICJAwLSsnv//3f///0f/3Vf//4zlAMYQEmMihlp0Z01mz7xggAYCZMytJmJIBHJ49kZ4i//syxBGDxswvEA3/agDUBeIBv3FAgkKL0gYeCA1Bac/////X//R//b///qdFQFGRIAB5kQeaeBB6aBjTz9qDDN2EAc60BjSIRMgCAwYHgqEyACIv3f//////9n/9iv//6ztFAMCxoNEA6YYtGn7JgeAYQZKqtmGI6BIh5+Ga4wGdnZj4yYwCA4TQUnuz//X////Z//O///xyUijBAP/7MsQfg8bsLxAN/2oA1QXiQb/tQMxMOMjMDKl003IMDCCuzHfVJEw4wIFOTojJj8ZCkSQwWDgVK6c///////0//33//9saJAURiRgQiZMKmoiB0wyY0oNB+xHOG66B4PFYmEeAKYHwDRo4I5lUiHW7///////pr/R7v//6ztBwHA5MCkAuYspGt55ghwXIZSirqGJ2BFR892bMvGf/+zDELQPG6C8QDfsKQN4F4gG/7UCnZj42YwEAoPQAT3//7v///6f9Pn3//+NdQWMKBTGRIyk6MucTTe4wMIM5MdnYKTDgAmM4/EMgUSAYJgwMJg4RQqnHf//////yf/9n//7YUOAohEjBhMygbNRHjpjUxowzD9CZ4N00IoxVADQgRcwOgFDJodmOkQ9r///////7f/7V///rD0L/+zLEOQPG1C8QDf9qANeF4gG/YUhAGA0SBkRMeTDacEwSgK+Ms1UtjFWggw/uxNuWjQTsx8dMWCgMHoOWv//////8l//Pf//x1UrgMGmJhRjpcY8wma6RgQwXGYrGramFDBEZr9cYUkhYWFgwWHhYNS6ouf2f/////u//Qv//2woYBQqJGECplRCamUHSJ5jOiRH4ZHYbmYZRinAT//syxEaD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");
+    kmRingAudio.loop=true;kmRingAudio.preload="auto";kmRingAudio.volume=1;
+    kmRingAudio.setAttribute("playsinline","");
+  }
+  return kmRingAudio;
+}
+function kmUnlockRing(){
+  try{
+    var a=kmRingEl();
+    if(!kmRingUnlocked){
+      a.volume=0.01;
+      var p=a.play();
+      if(p&&p.then)p.then(function(){a.pause();a.currentTime=0;a.volume=1;kmRingUnlocked=true}).catch(function(){a.volume=1});
+    }
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){if(!ringCtx)ringCtx=new AC();if(ringCtx.state==="suspended")ringCtx.resume()}
+  }catch(e){}
+}
+["pointerdown","touchend","click"].forEach(function(ev){
+  document.addEventListener(ev,kmUnlockRing,{passive:true});
+});
+function ringTone(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!ringCtx)ringCtx=new AC();
+    var schedule=function(){
+      [1046,784,1046,784].forEach(function(freq,i){
+        var o=ringCtx.createOscillator(),g=ringCtx.createGain(),t=ringCtx.currentTime+0.02+i*0.4;
+        o.type="square";o.frequency.value=freq;
+        g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.34);
+        o.connect(g);g.connect(ringCtx.destination);o.start(t);o.stop(t+0.36);
+      });
+    };
+    if(ringCtx.state==="suspended")ringCtx.resume().then(schedule).catch(function(){});
+    else schedule();
+  }catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch(e){}
+}
+function startRing(){
+  stopRing();
+  var played=false;
+  try{
+    var a=kmRingEl();a.volume=1;a.currentTime=0;
+    var p=a.play();
+    if(p&&p.then)p.then(function(){played=true}).catch(function(){ringTone()});
+    else played=true;
+  }catch(e){ringTone()}
+  ringInterval=setInterval(function(){
+    try{navigator.vibrate&&navigator.vibrate([500,250,500,250,500])}catch(e){}
+    if(!kmRingAudio||kmRingAudio.paused)ringTone();
+  },2500);
+}
+function stopRing(){
+  if(ringInterval)clearInterval(ringInterval);ringInterval=null;
+  try{if(kmRingAudio){kmRingAudio.pause();kmRingAudio.currentTime=0}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}
+}
+var kmTestRingEl=$("kmTestRing");
+if(kmTestRingEl)kmTestRingEl.onclick=function(){
+  kmUnlockRing();
+  try{
+    var a=kmRingEl();a.volume=1;a.currentTime=0;a.play();
+    kmPushStatus("دي رنة التجربة 🔊 لو ما سمعتهاش، شيل الصامت وعلّي الصوت.");
+    setTimeout(function(){if(!incoming)stopRing()},4000);
+  }catch(e){ringTone()}
+};
+function pollIncoming(){
+  if(callId||incoming)return;
+  jsonp({action:"callIncoming",child:KIDS.map(function(k){return k.id}).join(","),viewer:IS_BABA?"baba":"child"}).then(function(d){
+    if(d&&d.ok&&d.callId&&!seenCalls[d.callId]){
+      var age=d.createdAt?(Date.now()-new Date(d.createdAt).getTime()):0;
+      if(age>60000){seenCalls[d.callId]=1;return}
+      incoming=d;incomingChild=d.child||"";$("kmRingTitle").textContent=IS_BABA?("📞 "+kidName(d.child)+" بيتصل بيك يا بابا!"):"📞 بابا بيتصل بيك!";$("kmRing").style.display="flex";startRing();
+      ringTimer=setTimeout(function(){if(incoming)seenCalls[incoming.callId]=1;incoming=null;stopRing();$("kmRing").style.display="none"},45000);
+    }
+  }).catch(function(){});
+}
+$("kmAnswer").onclick=function(){
+  if(!incoming)return;
+  clearTimeout(ringTimer);stopRing();callId=incoming.callId;callRole=IS_BABA?"parent":"kid";sigIdx=0;incoming=null;
+  $("kmRing").style.display="none";showCall("بنوصّل المكالمة…");
+  startMedia().then(function(){pollSignals()}).catch(function(){$("kmCallState").textContent="لازم تسمح باستخدام المايك";endCall(true)});
+};
+$("kmReject").onclick=function(){
+  if(incoming){seenCalls[incoming.callId]=1;callId=incoming.callId;callRole=IS_BABA?"parent":"kid";sendSignal({type:"hangup"});callId=null;callRole=null;incoming=null}
+  clearTimeout(ringTimer);stopRing();$("kmRing").style.display="none";
+};
+load();
+setInterval(load,60000);
+
+/* ===== Push ringing while program is closed ===== */
+function kmB64Key(s){var pad='='.repeat((4-s.length%4)%4);var b=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function kmStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function kmIsIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function kmPushStatus(t){var el=$("kmPushStatus");if(el)el.textContent=t}
+function kmPushBtn(){
+  var b=$("kmPushBtn");if(!b)return;
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+    b.textContent=kmIsIOS()&&!kmStandalone()?"🔔 ثبّت البرنامج على الشاشة الرئيسية الأول عشان الرنة":"🔔 الرنة والبرنامج مقفول مش متاحة على الجهاز ده";
+    kmPushStatus(kmIsIOS()?"آيفون: افتح من سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية، وبعدين افتح البرنامج من الأيقونة ودوس الزر ده.":"");return;
+  }
+  if(Notification.permission==="granted"){b.textContent="🔔 رنة الاتصال مفعّلة ✅";kmPushStatus("هيرن حتى لو البرنامج مقفول، طول ما الإشعارات مسموحة والموبايل مش صامت.")}
+  else if(Notification.permission==="denied"){b.textContent="🔔 الإشعارات مقفولة من إعدادات الموبايل";kmPushStatus("افتح إعدادات الموبايل واسمح بإشعارات البرنامج، وبعدين ارجع دوس هنا.")}
+  else{b.textContent="🔔 فعّل رنة الاتصال والبرنامج مقفول";kmPushStatus(kmIsIOS()&&!kmStandalone()?"آيفون لازم تثبيت البرنامج على الشاشة الرئيسية الأول.":"دوس مرة واحدة واسمح بالإشعارات.")}
+}
+function kmEnsurePush(fromTap){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
+  var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
+  return navigator.serviceWorker.register("sw.js?v=20261230-baba1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  .then(function(reg){
+    window.__kmReg=reg;
+    if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
+    return reg;
+  }).then(function(reg){
+    kmPushBtn();
+    if(Notification.permission!=="granted")return false;
+    return reg.pushManager.getSubscription().then(function(sub){
+      return sub||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:kmB64Key(CFG.vapidPublicKey)});
+    }).then(function(sub){
+      return post({action:"pushSubscribe",app:APP,kids:kids,subscription:sub.toJSON()}).then(function(){
+        try{localStorage.setItem("kmPush-"+APP,"1")}catch(e){}
+        kmPushBtn();
+        if(fromTap){
+          kmPushStatus("اتفعّلت ✅ بنبعت رنة تجربة دلوقتي، اقفل البرنامج واستنى الإشعار…");
+          setTimeout(function(){post({action:"pushPing",child:kids})},1500);
+        }
+        return true;
+      });
+    });
+  }).catch(function(){kmPushStatus("ما قدرناش نفعّل الرنة، جرّب تاني وانت متصل بالنت.");return false});
+}
+var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
+kmPushBtn();
+if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20261230-baba1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+
+
+/* ===== Father progress dashboard + child progress sync ===== */
+function kmHash(str){var h=0;for(var i=0;i<str.length;i++){h=((h<<5)-h+str.charCodeAt(i))|0}return "h"+(h>>>0)}
+function kmActivity(){try{return JSON.parse(localStorage.getItem("kmActivity-"+APP)||"[]")}catch(e){return[]}}
+if(!IS_BABA){
+  document.addEventListener("click",function(e){
+    var el=e.target.closest?e.target.closest("button,a"):null;if(!el)return;
+    var t=(el.textContent||"").replace(/\s+/g," ").trim().slice(0,90);
+    if(!t||/رسائل بابا|اتصل ببابا|فعّل رنة|جرّب صوت الرنة/.test(t))return;
+    var a=kmActivity();a.push({ts:Date.now(),child:selfId,text:t});try{localStorage.setItem("kmActivity-"+APP,JSON.stringify(a.slice(-80)))}catch(x){}
+    clearTimeout(window.__kmSyncT);window.__kmSyncT=setTimeout(kmSyncProgress,2500);
+  },true);
+}
+function kmSyncProgress(){
+  if(IS_BABA||typeof window.KM_PROGRESS_SNAPSHOTS!=="function")return;
+  try{
+    window.KM_PROGRESS_SNAPSHOTS().forEach(function(snap){
+      var summary=snap.summary||{};
+      summary.recentActivity=kmActivity().filter(function(a){return a.child===snap.child}).slice(-20);
+      summary.lastActivity=summary.recentActivity.length?summary.recentActivity[summary.recentActivity.length-1].ts:Date.now();
+      var json=JSON.stringify(summary);
+      post({action:"progressSync",child:snap.child,app:APP,hash:kmHash(json),summary:summary});
+    });
+  }catch(e){}
+}
+function kmDash(){
+  if(!IS_BABA)return;
+  var box=$("kmDashboard");
+  box.innerHTML="<h2>📊 متابعة دراسة الأولاد</h2><p class='kmSmall'>التقدم بيتحدث تلقائيًا لما كل ولد يفتح برنامجه ويذاكر. لو لسه ما فتحش النسخة الجديدة هيظهر «لسه ما وصلش تقدم».</p><div class='kmRow'><button class='kmBtn2' id='kmDashRefresh' type='button' style='background:#1565c0;color:#fff'>حدّث المتابعة</button></div><div id='kmDashBody'>بنحمّل…</div>";
+  $("kmDashRefresh").onclick=kmDashLoad;kmDashLoad();
+}
+function kmDashLoad(){
+  jsonp({action:"progress",viewer:"baba"}).then(function(d){
+    var body=$("kmDashBody");if(!body)return;
+    if(!d||!d.ok){body.textContent="ما قدرناش نجيب المتابعة دلوقتي";return}
+    var html="";
+    ALL_KIDS.forEach(function(k){
+      var item=d.latest&&d.latest[k.id];
+      if(!item||!item.summary){html+="<div class='kmDashCard'><h3>"+esc(k.name)+"</h3><p>لسه ما وصلش تقدم — يفتح برنامجه مرة واحدة بعد التحديث وهيظهر هنا.</p></div>";return}
+      var s=item.summary;
+      html+="<div class='kmDashCard'><h3>"+esc(k.name)+"</h3><div class='kmSmall'>آخر نشاط/مزامنة: "+esc(fmtDate(s.lastActivity||item.ts))+"</div><div class='kmStats'>";
+      html+="<div class='kmStat'>📚 دروس/أنشطة: "+esc(s.doneLessons!=null?s.doneLessons:(s.activitiesDone||0))+(s.totalLessons?" من "+esc(s.totalLessons):"")+"</div>";
+      html+="<div class='kmStat'>⭐ نجوم: "+esc(s.stars||0)+" • نقاط: "+esc(s.points||s.xp||0)+"</div>";
+      html+="<div class='kmStat'>❓ أسئلة: "+esc(s.answered||0)+" • صح: "+esc(s.correct||0)+"</div>";
+      html+="<div class='kmStat'>🎯 الدقة: "+esc(s.accuracy!=null?s.accuracy+"%":"—")+" • سلسلة أيام: "+esc(s.streak||0)+"</div></div>";
+      if(s.subjects&&s.subjects.length){html+="<h4>المواد/الأقسام</h4>"+s.subjects.map(function(x){return "<div class='kmSmall'><b>"+esc(x.name)+"</b>: "+esc(x.done)+"/"+esc(x.total)+" ("+esc(x.pct)+"%)</div><div class='kmBar'><i style='width:"+Math.max(0,Math.min(100,x.pct||0))+"%'></i></div>"}).join("")}
+      if(s.sections&&s.sections.length)html+="<h4>الأقسام والأنشطة والقرآن</h4><div class='kmSmall'>"+s.sections.map(esc).join(' • ')+"</div>";
+      if(s.weak&&s.weak.length)html+="<h4>🎯 نقاط محتاجة مراجعة</h4><div class='kmSmall'>"+s.weak.slice(0,12).map(function(x){return "• "+esc(x)}).join("<br>")+"</div>";
+      if(s.recentLessons&&s.recentLessons.length)html+="<h4>آخر دروس خلصها</h4><div class='kmSmall'>"+s.recentLessons.slice(-10).map(function(x){return "✅ "+esc(x)}).join("<br>")+"</div>";
+      if(s.recentActivity&&s.recentActivity.length)html+="<h4>آخر نشاط</h4><div class='kmSmall'>"+s.recentActivity.slice(-10).reverse().map(function(a){return esc(fmtDate(a.ts))+" — "+esc(a.text)}).join("<br>")+"</div>";
+      html+="</div>";
+    });
+    if(d.history&&d.history.length)html+="<h3>سجل المزامنة</h3><div class='kmSmall'>"+d.history.slice(0,20).map(function(h){return esc(fmtDate(h.ts))+" — "+esc(kidName(h.child))+" حدّث تقدمه"}).join("<br>")+"</div>";
+    body.innerHTML=html;
+  }).catch(function(){var b=$("kmDashBody");if(b)b.textContent="ما قدرناش نجيب المتابعة دلوقتي"});
+}
+if(IS_BABA){kmDash();$("kmPanel").style.display="flex"}
+else{setTimeout(kmSyncProgress,1500);setInterval(kmSyncProgress,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)kmSyncProgress()})}
+
+pollIncoming();setInterval(pollIncoming,3000);
+})();
+</script>
+<!-- /KIDS-MESSAGES-WIDGET -->
+
+</body></html>

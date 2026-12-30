@@ -1,0 +1,1 @@
+{"name": "بابا", "short_name": "بابا", "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./", "id": "./", "display": "standalone", "background_color": "#fff0f6", "theme_color": "#d81b60", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
