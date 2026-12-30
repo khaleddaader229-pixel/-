@@ -532,7 +532,7 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 .kmRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .kmBtn2{flex:1;border:0;border-radius:14px;padding:13px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
 #kmClose{background:#eee}#kmParentBtn{background:#ffe3ee}
-#kmCompose{display:none;border-top:2px dashed #ffb3cd;margin-top:14px;padding-top:14px}
+#kmCompose{display:block;border-top:2px dashed #ffb3cd;margin-top:14px;padding-top:14px}
 #kmCompose textarea{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;min-height:80px}
 #kmCompose input,#kmCompose select{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;margin:6px 0;background:#fff}
 #kmRec{background:#e53935;color:#fff}#kmSend{background:#2e9e5b;color:#fff}#kmCall{background:#1565c0;color:#fff}
@@ -549,10 +549,9 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 <div id="kmPanel"><div id="kmCard">
 <h2>💌 رسائل بابا</h2>
 <div id="kmList">بنحمّل الرسائل…</div>
-<div class="kmRow"><button class="kmBtn2" id="kmClose" type="button">اقفل</button><button class="kmBtn2" id="kmParentBtn" type="button">🔒 أنا بابا</button></div>
+<div class="kmRow"><button class="kmBtn2" id="kmClose" type="button">اقفل</button></div>
 <div id="kmCompose">
 <h2>✉️ ابعت رسالة</h2>
-<input id="kmPin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرقم السري بتاع بابا">
 <select id="kmTo"></select>
 <textarea id="kmText" placeholder="اكتب الرسالة هنا…"></textarea>
 <div class="kmRow"><button class="kmBtn2" id="kmRec" type="button">🎙️ سجّل صوت</button><button class="kmBtn2" id="kmSend" type="button">ابعت ✅</button></div>
@@ -635,10 +634,6 @@ $("kmBtn").onclick=function(){$("kmPanel").style.display="flex";load().then(func
   var ids=readIds();msgs.forEach(function(m){if(ids.indexOf(m.id)<0)ids.push(m.id)});saveRead(ids);render();
 })};
 $("kmClose").onclick=function(){$("kmPanel").style.display="none"};
-$("kmParentBtn").onclick=function(){
-  var c=$("kmCompose");c.style.display=c.style.display==="block"?"none":"block";
-  try{$("kmPin").value=localStorage.getItem("kmPin")||""}catch(e){}
-};
 var toSel=$("kmTo");
 KIDS.forEach(function(k){var o=document.createElement("option");o.value=k.id;o.textContent="لـ"+k.name;toSel.appendChild(o)});
 if(KIDS.length>1){var o2=document.createElement("option");o2.value=KIDS.map(function(k){return k.id}).join(",");o2.textContent="للكل";toSel.appendChild(o2)}
@@ -668,22 +663,20 @@ $("kmRec").onclick=function(){
 };
 function blobB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
 $("kmSend").onclick=function(){
-  var pin=$("kmPin").value.trim(),text=$("kmText").value.trim();
-  if(!pin){status("اكتب الرقم السري الأول");return}
-  if(!text&&!recBlob){status("اكتب رسالة أو سجّل صوت الأول");return}
+  var text=$("kmText").value.trim();
+    if(!text&&!recBlob){status("اكتب رسالة أو سجّل صوت الأول");return}
   status("بنبعت…");
   var cid="c"+Date.now()+Math.random().toString(36).slice(2,10);
   var send=function(b64){
-    post({action:"send",pin:pin,child:toSel.value,text:text,audioBase64:b64||"",mime:recMime||"audio/mp4",clientId:cid}).then(function(){
+    post({action:"send",child:toSel.value,text:text,audioBase64:b64||"",mime:recMime||"audio/mp4",clientId:cid}).then(function(){
       var tries=0;
       (function check(){
         load().then(function(){
           if(msgs.some(function(m){return m.clientId===cid})){
-            try{localStorage.setItem("kmPin",pin)}catch(e){}
-            $("kmText").value="";recBlob=null;$("kmPreview").innerHTML="";
+                        $("kmText").value="";recBlob=null;$("kmPreview").innerHTML="";
             status("وصلت ✅ هتظهر عندهم لما يفتحوا البرنامج");
           }else if(++tries<8)setTimeout(check,2000);
-          else status("ما تأكدش الوصول — اتأكد من الرقم السري وجرّب تاني");
+          else status("ما تأكدش الوصول — جرّب تاني");
         });
       })();
     }).catch(function(){status("الإرسال فشل، اتأكد من النت")});
@@ -703,8 +696,7 @@ function newPC(){
 }
 function sendSignal(sig){
   var data={action:"callSignal",callId:callId,from:callRole,child:toSel.value,signal:JSON.stringify(sig)};
-  if(callRole==="parent")data.pin=$("kmPin").value.trim();
-  return post(data);
+    return post(data);
 }
 function pollSignals(){
   if(!callId)return;
@@ -729,9 +721,7 @@ function startMedia(){
 }
 function showCall(state){$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
 $("kmCall").onclick=function(){
-  var pin=$("kmPin").value.trim();
-  if(!pin){status("اكتب الرقم السري الأول");return}
-  if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
+      if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
   callId="call"+Date.now()+Math.random().toString(36).slice(2,14);callRole="parent";sigIdx=0;
   showCall("بنتصل… لازم البرنامج يكون مفتوح عندهم");
   startMedia().then(function(){return pc.createOffer()}).then(function(offer){

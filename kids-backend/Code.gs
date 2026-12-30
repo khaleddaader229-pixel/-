@@ -66,8 +66,7 @@ function kidsSheet_(name, headers) {
   return sh;
 }
 function sendMessage_(data) {
-  if (!checkPin_(data.pin)) return { ok: false, error: 'bad pin' };
-  var child = clean_(data.child, 60);
+    var child = clean_(data.child, 60);
   var targets = child.split(',').filter(function (c) { return KIDS.indexOf(c) >= 0; });
   if (!targets.length) return { ok: false, error: 'bad child' };
   var text = clean_(data.text, 2000);
@@ -128,8 +127,7 @@ function callsSheet_() {
 }
 function callSignal_(data) {
   var from = data.from === 'parent' ? 'parent' : 'kid';
-  if (from === 'parent' && !checkPin_(data.pin)) return { ok: false, error: 'bad pin' };
-  var callId = clean_(data.callId, 80);
+    var callId = clean_(data.callId, 80);
   if (!/^call[0-9a-z]+$/i.test(callId)) return { ok: false };
   var signal = String(data.signal || '').slice(0, 20000);
   if (!signal) return { ok: false };
