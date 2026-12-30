@@ -19,6 +19,7 @@ function doGet(e) {
     if (p.action === 'audio') return out_(p, getAudio_(p.id || ''));
     if (p.action === 'callIncoming') return out_(p, callIncoming_(p.child || ''));
     if (p.action === 'callSignals') return out_(p, callSignals_(p.callId || '', p.from || '', Number(p.since || 0)));
+    if (p.action === 'pushStatus') return out_(p, pushStatus_());
   } catch (err) { return out_(p, { ok: false, error: String(err) }); }
   return out_(p, { ok: true, service: 'Lead Capture + Kids Messages', status: 'running', timestamp: new Date().toISOString() });
 }
@@ -143,7 +144,7 @@ function callSignal_(data) {
     if (del > 0) sh.deleteRows(2, del);
   } finally { lock.releaseLock(); }
   if (from === 'parent' && signal.indexOf('"offer"') >= 0) {
-    try { sendPushToKids_(clean_(data.child, 60)); } catch (x) {}
+    try { sendPushToKids_(clean_(data.child, 60), 3); } catch (x) {}
   }
   return { ok: true };
 }
@@ -268,33 +269,77 @@ function pushSubscribe_(data) {
   return { ok: true };
 }
 function pushPing_(data) {
-  return { ok: true, sent: sendPushToKids_(clean_(data.child, 60)) };
+  var r = sendPushToKids_(clean_(data.child, 60), 1);
+  return { ok: true, sent: r.sent, codes: r.codes };
 }
-function sendPushToKids_(childCsv) {
+/* Diagnostics without leaking endpoints: counts + push-service host. */
+function pushStatus_() {
+  var rows = pushSheet_().getDataRange().getValues(), subs = [];
+  for (var i = 1; i < rows.length; i++) {
+    var ep = String(rows[i][1] || '');
+    var host = (ep.match(/^https:\/\/([^\/]+)/) || [])[1] || '';
+    subs.push({ kids: String(rows[i][2] || ''), app: String(rows[i][3] || ''),
+      host: host, ts: Number(rows[i][0]) });
+  }
+  var log = [];
+  try {
+    var lr = kidsSheet_('Kids Push Log', ['ts', 'child', 'host', 'code']).getDataRange().getValues();
+    for (var j = Math.max(1, lr.length - 10); j < lr.length; j++)
+      log.push({ ts: Number(lr[j][0]), child: String(lr[j][1]), host: String(lr[j][2]), code: Number(lr[j][3]) });
+  } catch (x) {}
+  return { ok: true, subscriptions: subs, recentPushes: log };
+}
+function sendPushToKids_(childCsv, repeats) {
   var wanted = String(childCsv || '').split(',').filter(Boolean);
-  var sh = pushSheet_(), rows = sh.getDataRange().getValues(), sent = 0, dead = [];
+  var sh = pushSheet_(), rows = sh.getDataRange().getValues(), sent = 0, dead = [], codes = [];
+  var targets = [];
   for (var i = 1; i < rows.length; i++) {
     var kids = String(rows[i][2] || '').split(',');
     if (!kids.some(function (c) { return wanted.indexOf(c) >= 0; })) continue;
-    var code = sendWebPush_(String(rows[i][1] || ''));
-    if (code >= 200 && code < 300) sent++;
-    else if (code === 404 || code === 410) dead.push(i + 1);
+    var sub = null;
+    try { sub = JSON.parse(String(rows[i][4] || '')); } catch (x) {}
+    targets.push({ row: i + 1, endpoint: String(rows[i][1] || ''), sub: sub });
   }
-  for (var d = dead.length - 1; d >= 0; d--) sh.deleteRow(dead[d]);
-  return sent;
+  for (var rep = 0; rep < (repeats || 1); rep++) {
+    if (rep) Utilities.sleep(2500);
+    for (var t = 0; t < targets.length; t++) {
+      var code = sendWebPush_(targets[t].endpoint, targets[t].sub);
+      codes.push(code);
+      if (code >= 200 && code < 300) { if (rep === 0) sent++; }
+      else if ((code === 404 || code === 410) && dead.indexOf(targets[t].row) < 0)
+        dead.push(targets[t].row);
+      try {
+        kidsSheet_('Kids Push Log', ['ts', 'child', 'host', 'code']).appendRow(
+          [Date.now(), childCsv,
+           (targets[t].endpoint.match(/^https:\/\/([^\/]+)/) || [])[1] || '', code]);
+      } catch (x) {}
+    }
+  }
+  dead.sort(function (a, b) { return b - a; });
+  for (var d = 0; d < dead.length; d++) sh.deleteRow(dead[d]);
+  return { sent: sent, codes: codes };
 }
-function sendWebPush_(endpoint) {
+function sendWebPush_(endpoint, sub) {
   var priv = PropertiesService.getScriptProperties().getProperty('VAPID_PRIVATE_KEY');
   if (!priv || !/^https:\/\//.test(endpoint)) return 0;
   var aud = endpoint.match(/^https:\/\/[^\/]+/)[0];
   var jwt = vapidJwt_(aud, priv);
-  var res = UrlFetchApp.fetch(endpoint, {
+  var payload = JSON.stringify({ title: '📞 بابا بيتصل بيك!',
+    body: 'دوس هنا ورد على بابا دلوقتي' });
+  var body = sub ? encryptPushPayload_(sub, payload) : null;
+  var opts = {
     method: 'post', muteHttpExceptions: true,
     headers: {
       'Authorization': 'vapid t=' + jwt + ', k=' + VAPID_PUBLIC_KEY,
       'TTL': '60', 'Urgency': 'high'
     }
-  });
+  };
+  if (body) {
+    opts.contentType = 'application/octet-stream';
+    opts.headers['Content-Encoding'] = 'aes128gcm';
+    opts.payload = body.map(function (b) { return b > 127 ? b - 256 : b; });
+  }
+  var res = UrlFetchApp.fetch(endpoint, opts);
   return res.getResponseCode();
 }
 function b64url_(bytes) {
@@ -311,55 +356,215 @@ function vapidJwt_(aud, privB64) {
     input, Utilities.Charset.UTF_8).map(function (b) { return b & 255; });
   return input + '.' + b64url_(ecdsaSign_(digest, privB64));
 }
-/* ECDSA P-256 signing with BigInt (Apps Script has no ES256 signer). */
+/* ECDSA P-256 signing with BigInt (Apps Script has no ES256 signer).
+   No BigInt literals anywhere: Apps Script rejected them at parse. */
 function ecdsaSign_(digestBytes, privB64) {
-  var P = (1n << 256n) - (1n << 224n) + (1n << 192n) + (1n << 96n) - 1n;
-  var A = P - 3n;
-  var N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
-  var G = [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
-           BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')];
-  function mod(x, m) { x %= m; return x < 0n ? x + m : x; }
-  function inv(x, m) {
-    var a = mod(x, m), b = m, u = 1n, v = 0n;
-    while (a > 1n) { var q = b / a, t = a; a = b % a; b = t; t = u; u = v - q * u; v = t; }
-    return mod(u, m);
-  }
-  function add(p, q) {
-    if (!p) return q; if (!q) return p;
-    var lam;
-    if (p[0] === q[0]) {
-      if (mod(p[1] + q[1], P) === 0n) return null;
-      lam = mod((3n * p[0] * p[0] + A) * inv(2n * p[1], P), P);
-    } else lam = mod((q[1] - p[1]) * inv(q[0] - p[0], P), P);
-    var x = mod(lam * lam - p[0] - q[0], P);
-    return [x, mod(lam * (p[0] - x) - p[1], P)];
-  }
-  function mul(k, p) {
-    var r = null, cur = p;
-    while (k > 0n) { if (k & 1n) r = add(r, cur); cur = add(cur, cur); k >>= 1n; }
-    return r;
-  }
-  function bytesToBig(bytes) {
-    var v = 0n; for (var i = 0; i < bytes.length; i++) v = (v << 8n) + BigInt(bytes[i] & 255);
-    return v;
-  }
-  function bigTo32(v) {
-    var out = []; for (var i = 0; i < 32; i++) { out.unshift(Number(v & 255n)); v >>= 8n; }
-    return out;
-  }
+  var ec = ecParams_();
   var privBytes = Utilities.base64DecodeWebSafe(privB64);
-  var d = bytesToBig(privBytes), z = bytesToBig(digestBytes);
+  var d = bytesToBig_(privBytes), z = bytesToBig_(digestBytes);
   for (var attempt = 0; attempt < 20; attempt++) {
     var seed = Utilities.getUuid() + Date.now() + Math.random() + attempt;
     var kBytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
       seed, Utilities.Charset.UTF_8);
-    var k = mod(bytesToBig(kBytes), N - 1n) + 1n;
-    var pt = mul(k, G), r = mod(pt[0], N);
-    if (r === 0n) continue;
-    var s = mod(inv(k, N) * (z + r * d), N);
-    if (s === 0n) continue;
-    if (s > N / 2n) s = N - s;
-    return bigTo32(r).concat(bigTo32(s));
+    var k = ecMod_(bytesToBig_(kBytes), ec.N - BigInt(1)) + BigInt(1);
+    var pt = ecMul_(k, ec.G, ec.P), r = ecMod_(pt[0], ec.N);
+    if (r === BigInt(0)) continue;
+    var s = ecMod_(ecInv_(k, ec.N) * (z + r * d), ec.N);
+    if (s === BigInt(0)) continue;
+    if (s > ec.N / BigInt(2)) s = ec.N - s;
+    return bigTo32_(r).concat(bigTo32_(s));
   }
   throw new Error('sign failed');
+}
+
+/* aes128gcm payload encryption (RFC 8291) in pure JS: Apps Script has
+   no ECDH/AES-GCM. Apple silently drops payload-less pushes on iOS, so a
+   real encrypted payload is required for the closed-program ring. */
+function ecParams_() {
+  return {
+    P: (BigInt(1) << BigInt(256)) - (BigInt(1) << BigInt(224)) + (BigInt(1) << BigInt(192)) + (BigInt(1) << BigInt(96)) - BigInt(1),
+    N: BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'),
+    G: [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
+        BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')]
+  };
+}
+function ecMod_(x, m) { x %= m; return x < BigInt(0) ? x + m : x; }
+function ecInv_(x, m) {
+  var a = ecMod_(x, m), b = m, u = BigInt(1), v = BigInt(0);
+  while (a > BigInt(1)) { var q = b / a, t = a; a = b % a; b = t; t = u; u = v - q * u; v = t; }
+  return ecMod_(u, m);
+}
+function ecAdd_(p, q, P) {
+  if (!p) return q; if (!q) return p;
+  var lam, A = P - BigInt(3);
+  if (p[0] === q[0]) {
+    if (ecMod_(p[1] + q[1], P) === BigInt(0)) return null;
+    lam = ecMod_((BigInt(3) * p[0] * p[0] + A) * ecInv_(BigInt(2) * p[1], P), P);
+  } else lam = ecMod_((q[1] - p[1]) * ecInv_(q[0] - p[0], P), P);
+  var x = ecMod_(lam * lam - p[0] - q[0], P);
+  return [x, ecMod_(lam * (p[0] - x) - p[1], P)];
+}
+function ecMul_(k, p, P) {
+  var r = null, cur = p;
+  while (k > BigInt(0)) { if (k & BigInt(1)) r = ecAdd_(r, cur, P); cur = ecAdd_(cur, cur, P); k >>= BigInt(1); }
+  return r;
+}
+function bytesToBig_(bytes) {
+  var v = BigInt(0);
+  for (var i = 0; i < bytes.length; i++) v = (v << BigInt(8)) + BigInt(bytes[i] & 255);
+  return v;
+}
+function bigTo32_(v) {
+  var out = [];
+  for (var i = 0; i < 32; i++) { out.unshift(Number(v & BigInt(255))); v >>= BigInt(8); }
+  return out;
+}
+function randBytes_(n) {
+  var out = [];
+  while (out.length < n) {
+    var seed = Utilities.getUuid() + Date.now() + Math.random() + out.length;
+    var h = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, seed, Utilities.Charset.UTF_8);
+    for (var i = 0; i < h.length && out.length < n; i++) out.push(h[i] & 255);
+  }
+  return out;
+}
+function hmac256_(key, data) {
+  return Utilities.computeHmacSha256Signature(data, key).map(function (b) { return b & 255; });
+}
+function hkdfExpand_(prk, info, len) {
+  var out = [], t = [], counter = 1;
+  while (out.length < len) {
+    t = hmac256_(prk, t.concat(info).concat([counter++]));
+    out = out.concat(t);
+  }
+  return out.slice(0, len);
+}
+function strBytes_(s) {
+  return Utilities.newBlob(s).getBytes().map(function (b) { return b & 255; });
+}
+/* AES-128 block encryption, S-box generated from GF(2^8) inverse. */
+var AES_SBOX_ = null;
+function aesSbox_() {
+  if (AES_SBOX_) return AES_SBOX_;
+  var p = 1, q = 1, sbox = new Array(256);
+  function mul(a, b) { var r = 0; while (b) { if (b & 1) r ^= a; a = (a << 1) ^ ((a & 128) ? 27 : 0); a &= 255; b >>= 1; } return r; }
+  do {
+    p = p ^ ((p << 1) & 255) ^ ((p & 128) ? 27 : 0); p &= 255;
+    q ^= (q << 1) & 255; q ^= (q << 2) & 255; q ^= (q << 4) & 255; q &= 255;
+    q ^= (q & 128) ? 9 : 0; q &= 255;
+    var x = q, s = q;
+    for (var i = 0; i < 4; i++) { x = ((x << 1) | (x >> 7)) & 255; s ^= x; }
+    sbox[p] = (s ^ 99) & 255;
+  } while (p !== 1);
+  sbox[0] = 99;
+  AES_SBOX_ = sbox;
+  return sbox;
+}
+function aes128Encrypt_(key, block) {
+  var sbox = aesSbox_(), w = key.slice(), rcon = 1;
+  function mul(a, b) { var r = 0; while (b) { if (b & 1) r ^= a; a = (a << 1) ^ ((a & 128) ? 27 : 0); a &= 255; b >>= 1; } return r; }
+  for (var i = 4; i < 44; i++) {
+    var t = w.slice((i - 1) * 4, i * 4);
+    if (i % 4 === 0) {
+      t = [sbox[t[1]] ^ rcon, sbox[t[2]], sbox[t[3]], sbox[t[0]]];
+      rcon = mul(rcon, 2);
+    }
+    for (var j = 0; j < 4; j++) w.push(w[(i - 4) * 4 + j] ^ t[j]);
+  }
+  var s = block.map(function (b, idx) { return b ^ w[idx]; });
+  for (var round = 1; round <= 10; round++) {
+    s = s.map(function (b) { return sbox[b]; });
+    var t2 = new Array(16);
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++)
+      t2[c * 4 + r] = s[((c + r) % 4) * 4 + r];
+    s = t2;
+    if (round < 10) {
+      for (var c2 = 0; c2 < 4; c2++) {
+        var a = s.slice(c2 * 4, c2 * 4 + 4);
+        s[c2 * 4]     = mul(a[0], 2) ^ mul(a[1], 3) ^ a[2] ^ a[3];
+        s[c2 * 4 + 1] = a[0] ^ mul(a[1], 2) ^ mul(a[2], 3) ^ a[3];
+        s[c2 * 4 + 2] = a[0] ^ a[1] ^ mul(a[2], 2) ^ mul(a[3], 3);
+        s[c2 * 4 + 3] = mul(a[0], 3) ^ a[1] ^ a[2] ^ mul(a[3], 2);
+      }
+    }
+    for (var k = 0; k < 16; k++) s[k] ^= w[round * 16 + k];
+  }
+  return s;
+}
+function ghash_(h, data) {
+  function toBig(bytes) {
+    var v = BigInt(0);
+    for (var i = 0; i < 16; i++) {
+      var b = bytes[i] || 0;
+      for (var bit = 0; bit < 8; bit++)
+        if (b & (128 >> bit)) v |= BigInt(1) << BigInt(127 - (i * 8 + bit));
+    }
+    return v;
+  }
+  function fromBig(v) {
+    var out = new Array(16).fill(0);
+    for (var i = 0; i < 128; i++)
+      if ((v >> BigInt(127 - i)) & BigInt(1)) out[Math.floor(i / 8)] |= 128 >> (i % 8);
+    return out;
+  }
+  var H = toBig(h), y = BigInt(0);
+  var R = BigInt('0xe1000000000000000000000000000000');
+  for (var off = 0; off < data.length; off += 16) {
+    y ^= toBig(data.slice(off, off + 16));
+    var z = BigInt(0), v = H;
+    for (var i = 0; i < 128; i++) {
+      if ((y >> BigInt(127 - i)) & BigInt(1)) z ^= v;
+      v = (v & BigInt(1)) ? (v >> BigInt(1)) ^ R : v >> BigInt(1);
+    }
+    y = z;
+  }
+  return fromBig(y);
+}
+function aesGcmEncrypt_(key, nonce, plain) {
+  var h = aes128Encrypt_(key, new Array(16).fill(0));
+  var j0 = nonce.concat([0, 0, 0, 1]);
+  var cipher = [], counter = j0.slice();
+  for (var off = 0; off < plain.length; off += 16) {
+    var n = bytesToBig_(counter.slice(12)) + BigInt(1);
+    counter = counter.slice(0, 12).concat(bigTo32_(n).slice(28));
+    var ks = aes128Encrypt_(key, counter);
+    for (var i = 0; i < 16 && off + i < plain.length; i++)
+      cipher.push(plain[off + i] ^ ks[i]);
+  }
+  var lenBlock = new Array(16).fill(0);
+  var bitLen = cipher.length * 8;
+  for (var j = 0; j < 4; j++) lenBlock[15 - j] = (bitLen >> (8 * j)) & 255;
+  var padded = cipher.slice();
+  while (padded.length % 16) padded.push(0);
+  var s = ghash_(h, padded.concat(lenBlock));
+  var ej0 = aes128Encrypt_(key, j0);
+  var tag = s.map(function (b, idx) { return b ^ ej0[idx]; });
+  return cipher.concat(tag);
+}
+/* Returns full aes128gcm body bytes for a subscription, or null. */
+function encryptPushPayload_(sub, payloadStr) {
+  try {
+    var keys = (sub && sub.keys) || {};
+    var uaPublic = Utilities.base64DecodeWebSafe(String(keys.p256dh || ''))
+      .map(function (b) { return b & 255; });
+    var auth = Utilities.base64DecodeWebSafe(String(keys.auth || ''))
+      .map(function (b) { return b & 255; });
+    if (uaPublic.length !== 65 || uaPublic[0] !== 4 || auth.length < 16) return null;
+    var ec = ecParams_();
+    var uaPoint = [bytesToBig_(uaPublic.slice(1, 33)), bytesToBig_(uaPublic.slice(33, 65))];
+    var priv = ecMod_(bytesToBig_(randBytes_(32)), ec.N - BigInt(1)) + BigInt(1);
+    var asPoint = ecMul_(priv, ec.G, ec.P);
+    var asPublic = [4].concat(bigTo32_(asPoint[0])).concat(bigTo32_(asPoint[1]));
+    var shared = bigTo32_(ecMul_(priv, uaPoint, ec.P)[0]);
+    var prkKey = hmac256_(auth, shared);
+    var ikm = hkdfExpand_(prkKey,
+      strBytes_('WebPush: info').concat([0]).concat(uaPublic).concat(asPublic), 32);
+    var salt = randBytes_(16);
+    var prk = hmac256_(salt, ikm);
+    var cek = hkdfExpand_(prk, strBytes_('Content-Encoding: aes128gcm').concat([0]), 16);
+    var nonce = hkdfExpand_(prk, strBytes_('Content-Encoding: nonce').concat([0]), 12);
+    var plain = strBytes_(payloadStr).concat([2]);
+    var cipher = aesGcmEncrypt_(cek, nonce, plain);
+    return salt.concat([0, 0, 16, 0]).concat([65]).concat(asPublic).concat(cipher);
+  } catch (x) { return null; }
 }

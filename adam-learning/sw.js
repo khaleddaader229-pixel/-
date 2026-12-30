@@ -1,4 +1,4 @@
-/* Kids call push service worker v20261230-push1
+/* Kids call push service worker v20261230-push2
    No page cache: learning pages always come from network so fixes arrive.
    Push has no payload; a push means "dad is calling" and tapping opens
    the program, whose existing pollIncoming shows the answer screen. */
@@ -10,8 +10,10 @@ var KM_APP=KM_Q.get('app')||'kids';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(Promise.all([caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}),self.clients.claim()]))});
 self.addEventListener('push',function(e){
-  e.waitUntil(self.registration.showNotification('📞 بابا بيتصل بيك!',{
-    body:'دوس هنا ورد على بابا دلوقتي',
+  var title='📞 بابا بيتصل بيك!',body='دوس هنا ورد على بابا دلوقتي';
+  try{var d=e.data&&e.data.json();if(d){title=d.title||title;body=d.body||body}}catch(x){}
+  e.waitUntil(self.registration.showNotification(title,{
+    body:body,
     icon:'adam-photo.jpg',badge:'adam-photo.jpg',tag:'km-call',renotify:true,
     requireInteraction:true,vibrate:[500,250,500,250,800],
     data:{url:'./?call=1'}
