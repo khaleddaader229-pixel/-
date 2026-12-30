@@ -917,6 +917,7 @@ function pollSignals(){
     if(d&&d.ok&&Array.isArray(d.signals)){
       var fresh=d.signals.slice(sigIdx);sigIdx=d.signals.length;
       fresh.forEach(function(s){
+        if(s&&typeof s==="object"&&s.from&&s.from===callRole)return;
         var raw=(s&&typeof s==="object")?(s.payload||s.signal||s):s;
         var sig;try{sig=(typeof raw==="string")?JSON.parse(raw):raw}catch(e){return}
         if(sig.type==="offer"&&callRole==="kid")handleOffer(sig);
