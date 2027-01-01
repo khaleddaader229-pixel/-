@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-examsgames1: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-kidmsgs1: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-examsgames1";
+var APP_VERSION="20270101-kidmsgs1";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -49,7 +49,7 @@ function showMarker(){
     if(document.getElementById("appVersionMarker"))return;
     var m=document.createElement("div");
     m.id="appVersionMarker";
-    m.textContent="نسخة 1 يناير 2027 · أسئلة امتحانات وألعاب ✓";
+    m.textContent="نسخة 1 يناير 2027 · رسائل الأولاد ✓";
     m.setAttribute("aria-label","نسخة 1 يناير 2027، زر رجوع");
     m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
     document.body.appendChild(m);
@@ -916,7 +916,92 @@ function readIds(){try{return JSON.parse(localStorage.getItem("kmRead-"+APP)||"[
 function saveRead(ids){try{localStorage.setItem("kmRead-"+APP,JSON.stringify(ids.slice(-200)))}catch(e){}}
 function fmtDate(ts){try{return new Date(ts).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
 function kidName(id){if(id==="baba")return "بابا";for(var i=0;i<ALL_KIDS.length;i++)if(ALL_KIDS[i].id===id)return ALL_KIDS[i].name;return id||""} function selectedCsv(){return selectedKids.join(",")} function callChild(){return IS_BABA?(selectedKids.length===1?selectedKids[0]:""):selfId}
+
+/* --- Baba inbox fix 2027-01-01: backend list child=all returns [],
+   and legacy messages carry no sender. Baba merges per-child lists;
+   child sends mirror metadata via callSignal callmsg<child> so the
+   sender is provable. Baba persists mirrors locally (signal store
+   prunes after ~1h) so inbox labels survive. --- */
+function kmMsgKey(m){return m.clientId||m.id}
+function kmIsKidMsg(m){return !!(m.sender&&m.sender!=="baba")}
+function kmMergeMsgs(listMsgs,mirrors){
+  var byKey={},out=[];
+  (mirrors||[]).forEach(function(m){if(m&&m.clientId)byKey[m.clientId]=m});
+  (listMsgs||[]).forEach(function(m){
+    var k=kmMsgKey(m);if(!k||out.some(function(x){return kmMsgKey(x)===k}))return;
+    var mir=m.clientId?byKey[m.clientId]:null;
+    if(mir){m=Object.assign({},m);m.sender=mir.sender;if(!m.text&&mir.text)m.text=mir.text;if(!m.audioId&&mir.audioId)m.audioId=mir.audioId;if(mir.voice)m.voice=true}
+    out.push(m);
+  });
+  (mirrors||[]).forEach(function(m){
+    if(!m||!m.clientId||out.some(function(x){return x.clientId===m.clientId}))return;
+    out.push({id:"mirror-"+m.clientId,clientId:m.clientId,sender:m.sender,child:m.sender,text:m.text||"",audioId:m.audioId||"",voice:!!m.voice,ts:m.ts||Date.now()});
+  });
+  out.sort(function(a,b){return (a.ts||0)-(b.ts||0)});
+  return out;
+}
+function kmStoredInbox(){try{return JSON.parse(localStorage.getItem("kmKidInbox")||"[]")}catch(e){return[]}}
+function kmSaveInbox(mirrors){
+  var seen={},keep=[];
+  (mirrors||[]).slice().reverse().forEach(function(m){if(m&&m.clientId&&!seen[m.clientId]){seen[m.clientId]=1;keep.push(m)}});
+  try{localStorage.setItem("kmKidInbox",JSON.stringify(keep.reverse().slice(-100)))}catch(e){}
+}
+function kmOwnSent(){try{return JSON.parse(localStorage.getItem("kmSentMirror-"+APP)||"[]")}catch(e){return[]}}
+function kmMirrorMsg(cid,text,voice,audioId){
+  if(IS_BABA||!cid)return;
+  var payload={type:"kidmsg",sender:selfId,text:String(text||"").slice(0,2000),ts:Date.now(),clientId:cid,voice:!!voice,audioId:audioId||""};
+  var mine=kmOwnSent().filter(function(m){return m.clientId!==cid});
+  var prev=kmOwnSent().filter(function(m){return m.clientId===cid})[0];
+  if(prev){payload.ts=prev.ts;if(!payload.text)payload.text=prev.text;if(!payload.audioId)payload.audioId=prev.audioId;payload.voice=payload.voice||prev.voice}
+  mine.push(payload);
+  try{localStorage.setItem("kmSentMirror-"+APP,JSON.stringify(mine.slice(-50)))}catch(e){}
+  var body=JSON.stringify(payload);
+  if(body.length<19000)post({action:"callSignal",callId:"callmsg"+selfId,from:"kid",child:selfId,signalType:"kidmsg",payload:body,signal:body});
+}
+function kmRemirror(){
+  if(IS_BABA)return;
+  var key="kmRemirror-"+APP,last=0;
+  try{last=Number(localStorage.getItem(key)||0)}catch(e){}
+  if(Date.now()-last<600000)return;
+  try{localStorage.setItem(key,String(Date.now()))}catch(e){}
+  kmOwnSent().slice(-20).forEach(function(m){
+    var body=JSON.stringify(m);
+    if(body.length<19000)post({action:"callSignal",callId:"callmsg"+m.sender,from:"kid",child:m.sender,signalType:"kidmsg",payload:body,signal:body});
+  });
+}
 function render(){
+  var read=readIds(),unread=0,html="";
+  function msgHtml(m){
+    var sender=m.sender||"baba";
+    var h="<div class='kmMsg'><time>"+esc(fmtDate(m.ts))+" — من "+esc(kidName(sender))+(sender==="baba"&&m.child?" إلى "+esc(String(m.child).split(",").map(kidName).join(" و")):" إلى بابا")+"</time>";
+    if(m.text)h+="<p>"+esc(m.text)+"</p>";
+    if(m.audioId)h+="<button class='kmPlay' data-audio='"+esc(m.audioId)+"'>▶️ اسمع الصوت</button>";
+    else if(m.voice)h+="<p>🎙️ رسالة صوتية من "+esc(kidName(sender))+"</p>";
+    return h+"</div>";
+  }
+  if(IS_BABA){
+    var inbox=msgs.filter(kmIsKidMsg),sent=msgs.filter(function(m){return !kmIsKidMsg(m)});
+    var inboxUnread=inbox.filter(function(m){return read.indexOf(m.id)<0}).length;
+    unread=inboxUnread;
+    html+="<h2>📥 رسائل الأولاد ليك"+(inboxUnread?" <span style='background:#d81b60;color:#fff;border-radius:999px;padding:2px 12px;font-size:17px'>"+inboxUnread+" جديد</span>":"")+"</h2>";
+    html+=inbox.length?inbox.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه مفيش رسائل من الأولاد 💌</p>";
+    html+="<h2>📤 رسائل بعتها</h2>";
+    html+=sent.length?sent.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه ما بعتش رسائل</p>";
+    html+="<p class='kmSmall'>ملحوظة: الرسائل القديمة اللي اتبعتت قبل التحديث ده مفيهاش اسم مرسل، فممكن رد قديم من ولد يظهر هنا؛ الردود الجديدة بتظهر في «رسائل الأولاد ليك» باسم صاحبها.</p>";
+  }else{
+    if(!msgs.length)html="<p style='font-size:19px'>لسه مفيش رسائل من بابا 💌</p>";
+    msgs.slice().reverse().forEach(function(m){
+      if(read.indexOf(m.id)<0&&!kmIsKidMsg(m))unread++;
+      html+=msgHtml(m);
+    });
+  }
+  $("kmList").innerHTML=html;
+  var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
+  Array.prototype.forEach.call(document.querySelectorAll(".kmPlay"),function(btn){
+    btn.onclick=function(){playAudio(btn.getAttribute("data-audio"),btn)};
+  });
+}
+function renderOldUnused(){
   var read=readIds(),unread=0,html="";
   if(!msgs.length)html="<p style='font-size:19px'>"+(IS_BABA?"لسه مفيش رسائل 💌":"لسه مفيش رسائل من بابا 💌")+"</p>";
   msgs.slice().reverse().forEach(function(m){
@@ -945,8 +1030,30 @@ function playAudio(id,btn){
 }
 function load(){
   if(!EP)return Promise.resolve();
-  return jsonp({action:"list",child:IS_BABA?"all":KIDS.map(function(k){return k.id}).join(","),viewer:IS_BABA?"baba":"child"}).then(function(d){
-    if(d&&d.ok&&Array.isArray(d.messages)){msgs=d.messages;render()}
+  if(IS_BABA){
+    var lists=ALL_KIDS.map(function(k){
+      return jsonp({action:"list",child:k.id,viewer:"baba"}).then(function(d){
+        return (d&&d.ok&&Array.isArray(d.messages))?d.messages.map(function(m){if(!m.child)m.child=k.id;return m}):[];
+      }).catch(function(){return[]});
+    });
+    var mirrors=ALL_KIDS.map(function(k){
+      return jsonp({action:"callSignals",callId:"callmsg"+k.id,from:"kid",since:0}).then(function(d){
+        return ((d&&d.signals)||[]).map(function(s){try{var p=JSON.parse(s.payload||s.signal||"{}");return p.type==="kidmsg"?p:null}catch(e){return null}}).filter(Boolean);
+      }).catch(function(){return[]});
+    });
+    return Promise.all(lists.concat(mirrors)).then(function(parts){
+      var listMsgs=[].concat.apply([],parts.slice(0,ALL_KIDS.length));
+      var mir=[].concat.apply([],parts.slice(ALL_KIDS.length)).concat(kmStoredInbox());
+      kmSaveInbox(mir);
+      msgs=kmMergeMsgs(listMsgs,mir);render();
+    }).catch(function(){});
+  }
+  return jsonp({action:"list",child:KIDS.map(function(k){return k.id}).join(","),viewer:"child"}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.messages)){
+      var own={};kmOwnSent().forEach(function(m){own[m.clientId]=m});
+      msgs=d.messages.map(function(m){if(m.clientId&&own[m.clientId]){m=Object.assign({},m);m.sender=own[m.clientId].sender}return m});
+      render();kmRemirror();
+    }
   }).catch(function(){});
 }
 $("kmBtn").onclick=function(){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";load().then(function(){
@@ -1010,10 +1117,12 @@ $("kmSend").onclick=function(){
   var cid="c"+Date.now()+Math.random().toString(36).slice(2,10);
   var send=function(b64){
     post({action:"send",from:IS_BABA?"baba":selfId,child:IS_BABA?selectedCsv():selfId,text:text,audioBase64:b64||"",mime:recMime||"audio/mp4",clientId:cid}).then(function(){
+      kmMirrorMsg(cid,text,!!b64,"");
       var tries=0;
       (function check(){
         load().then(function(){
-          if(msgs.some(function(m){return m.clientId===cid})){
+          var confirmed=msgs.filter(function(m){return m.clientId===cid})[0];
+          if(confirmed){kmMirrorMsg(cid,text,!!confirmed.audioId,confirmed.audioId||"");
                         $("kmText").value="";recBlob=null;$("kmPreview").innerHTML="";
             status(IS_BABA?"وصلت ✅ هتظهر عندهم لما يفتحوا برنامجهم":"وصلت لبابا ✅");
           }else if(++tries<8)setTimeout(check,2000);
@@ -1393,7 +1502,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-examsgames1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1419,7 +1528,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-examsgames1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
