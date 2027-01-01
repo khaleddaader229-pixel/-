@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-callfix3: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-callfix4: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-callfix3";
+var APP_VERSION="20270101-callfix4";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -1386,7 +1386,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-callfix3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-callfix4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1412,7 +1412,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
@@ -1564,7 +1564,7 @@ function childId(){
   return (CFG.kids&&CFG.kids[0]&&CFG.kids[0].id)||APP;
 }
 function stars(){try{return Number(localStorage.getItem("kmGameStars-"+childId())||0)}catch(e){return 0}}
-function addStar(){try{localStorage.setItem("kmGameStars-"+childId(),String(stars()+1))}catch(e){}showScore();earnCoins(1,"game")}
+function addStar(){try{localStorage.setItem("kmGameStars-"+childId(),String(stars()+1))}catch(e){}showScore();if(APP==="hajar")earnCoins(1,"game")}
 function showScore(){$("gmScore").textContent="⭐ نجوم الألعاب: "+stars()+" • 🪙 عملات: "+coinBalance()}
 
 /* Coins: earned from studying (existing lesson coins in S.coins) plus
@@ -1602,6 +1602,8 @@ function earnCoins(n,why){
   requestAnimationFrame(function(){f.style.transform="translateY(-60px)";f.style.opacity="0"});
   setTimeout(function(){f.remove()},1300);
 }
+var GAME_COST=(APP==="hajar"?1:5);
+function starterCoins(){var d=coinData();if(!d.starter){d.starter=1;d.earned=(d.earned||0)+(APP==="hajar"?20:20);coinSave(d)}}
 function dailyBonus(){
   var d=coinData(),today=new Date().toISOString().slice(0,10);
   if(d.dailyBonus!==today){d.dailyBonus=today;coinSave(d);setTimeout(function(){earnCoins(5,"daily")},800)}
@@ -1609,7 +1611,7 @@ function dailyBonus(){
 var BADGES_SHOP=[{icon:"🦸",name:"وسام البطل",cost:30},{icon:"🚀",name:"وسام الصاروخ",cost:50},{icon:"👑",name:"التاج الذهبي",cost:100},{icon:"🏆",name:"كأس الأبطال",cost:150}];
 function shopHtml(){
   var d=coinData(),owned=d.badges||[];
-  return "<h3 style='text-align:center'>🪙 عملاتك: "+coinBalance()+" — اشتري أوسمة بعملات المذاكرة</h3>"+
+  return "<h3 style='text-align:center'>🪙 عملاتك: "+coinBalance()+" — ذاكر تكسب coins، وكل لعبة بـ"+GAME_COST+" 🪙</h3>"+
    "<div class='gmGrid'>"+BADGES_SHOP.map(function(b,i){
      var has=owned.indexOf(i)>=0;
      return "<button class='gmCard' type='button' data-badge='"+i+"'><span class='big'>"+b.icon+"</span>"+b.name+"<br>"+(has?"✅ عندك":b.cost+" 🪙")+"</button>";
@@ -1620,7 +1622,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function pick(a,n){return shuffle(a).slice(0,n)}
 var score=0,round=0;
 function stage(html){$("gmMenu").style.display="none";var s=$("gmStage");s.style.display="block";s.innerHTML=html}
-function celebrate(msg){earnCoins(5,"game");return "<div style='font-size:56px'>🎉⭐🎉</div><div id='gmPrompt'>"+msg+"</div>"}
+function celebrate(msg){return "<div style='font-size:56px'>🎉⭐🎉</div><div id='gmPrompt'>"+msg+"</div>"}
 function quizGame(title,items,opts){
   opts=opts||{};score=0;round=0;
   var total=Math.min(opts.rounds||8,items.length);
@@ -1827,13 +1829,22 @@ var list=GAMES[APP]||GAMES.hero;
 if(APP==="nour")$("gmTitle").textContent="🎮 Games — الألعاب";
 function menu(){
   $("gmStage").style.display="none";var m=$("gmMenu");m.style.display="grid";showScore();
-  m.innerHTML=list.map(function(g,i){return "<button class='gmCard' type='button' data-i='"+i+"'><span class='big'>"+g.icon+"</span>"+g.name+"</button>"}).join("")+shopHtml();
+  m.innerHTML=list.map(function(g,i){return "<button class='gmCard' type='button' data-i='"+i+"'><span class='big'>"+g.icon+"</span>"+g.name+"<br><small>"+GAME_COST+" 🪙 للعبة</small></button>"}).join("")+shopHtml();
   Array.prototype.forEach.call(m.querySelectorAll("[data-badge]"),function(b){b.onclick=function(){var i=Number(b.getAttribute("data-badge")),bd=BADGES_SHOP[i],d=coinData();d.badges=d.badges||[];if(d.badges.indexOf(i)>=0){speak("الوسام ده عندك خلاص")}else if(coinBalance()>=bd.cost){d.spent=(d.spent||0)+bd.cost;d.badges.push(i);coinSave(d);speak("مبروك! اشتريت "+bd.name);menu()}else{speak("محتاج عملات أكتر، ذاكر والعب وهتجمعها")}}});
   Array.prototype.forEach.call(m.querySelectorAll(".gmCard"),function(b){
-    b.onclick=function(){list[Number(b.getAttribute("data-i"))].fn()};
+    b.onclick=function(){
+      if(coinBalance()<GAME_COST){
+        stage("<div style='font-size:56px'>🪙📚</div><div id='gmPrompt'>عملاتك خلصت!<br>ذاكر عشان تكسب coins وتلعب 🎮<div class='sub'>كل إجابة صح في الدروس = عملة، والدرس الكامل = عملات أكتر</div></div><button class='gmOpt' id='gmStudyBtn' type='button'>📚 يلا نذاكر</button>");
+        speak("ذاكر عشان تكسب عملات وتلعب");
+        $("gmStudyBtn").onclick=function(){$("gmPanel").style.display="none";window.scrollTo(0,0)};
+        return;
+      }
+      var d=coinData();d.spent=(d.spent||0)+GAME_COST;coinSave(d);showCoins();
+      list[Number(b.getAttribute("data-i"))].fn();
+    };
   });
 }
-showCoins();dailyBonus();
+starterCoins();showCoins();dailyBonus();
 $("gmBtn").onclick=function(){$("gmPanel").style.display="block";menu();window.scrollTo(0,0)};
 $("gmBackBtn").onclick=menu;
 $("gmCloseBtn").onclick=function(){$("gmPanel").style.display="none";try{speechSynthesis.cancel()}catch(e){}};
