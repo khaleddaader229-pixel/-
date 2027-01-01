@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-backbtn1: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-examsgames1: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-backbtn1";
+var APP_VERSION="20270101-examsgames1";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -49,7 +49,7 @@ function showMarker(){
     if(document.getElementById("appVersionMarker"))return;
     var m=document.createElement("div");
     m.id="appVersionMarker";
-    m.textContent="نسخة 1 يناير 2027 · زر رجوع ✓";
+    m.textContent="نسخة 1 يناير 2027 · أسئلة امتحانات وألعاب ✓";
     m.setAttribute("aria-label","نسخة 1 يناير 2027، زر رجوع");
     m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
     document.body.appendChild(m);
@@ -1364,7 +1364,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-backbtn1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-examsgames1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1390,7 +1390,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-backbtn1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-examsgames1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
@@ -1523,6 +1523,44 @@ pollIncoming();setInterval(pollIncoming,3000);
 #gmScore{font-size:21px;font-weight:900;text-align:center}
 .gmBack{background:#eee;border:0;border-radius:14px;padding:13px 22px;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;margin:6px}
 .gmBalloon{font-size:64px;background:none;border:0;cursor:pointer;padding:8px}
+.gmBigEmoji{font-size:118px;line-height:1.25;display:block;animation:gmBob 2.2s ease-in-out infinite}
+@keyframes gmBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes gmPop{40%{transform:scale(1.25) rotate(-4deg)}}
+@keyframes gmDance{0%,100%{transform:translateY(0) rotate(-6deg)}25%{transform:translateY(-24px) rotate(6deg) scale(1.08)}50%{transform:translateY(0) rotate(-4deg)}75%{transform:translateY(-16px) rotate(4deg)}}
+.gmPop{animation:gmPop .55s}
+.gmDance{animation:gmDance 1.6s ease-in-out 3}
+.gmOpt.gmHuge{font-size:64px;min-width:104px;min-height:104px;border-radius:24px}
+.gmPuzzle{display:grid;grid-template-columns:repeat(2,118px);gap:6px;justify-content:center;margin:14px auto}
+.gmSlot{position:relative;width:118px;height:118px;overflow:hidden;background:#f3e5f5;border:3px dashed #ce93d8;border-radius:16px}
+.gmSlot.filled{background:#fff;border:3px solid #2e9e5b}
+.gmSlot span,.gmPiece span{position:absolute;width:236px;text-align:center;font-size:205px;line-height:236px;pointer-events:none}
+.gmPieces{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.gmPiece{position:relative;width:84px;height:84px;overflow:hidden;background:#fff8e1;border:3px solid #ffb300;border-radius:16px;cursor:pointer;padding:0}
+.gmPiece span{width:168px;font-size:146px;line-height:168px}
+.gmPiece.used{opacity:.25;pointer-events:none}
+.gmKeys{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.gmKey{flex:1;max-width:72px;height:170px;border:3px solid #fff;border-radius:0 0 16px 16px;font-size:30px;font-weight:900;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.gmKey.hit{transform:translateY(6px);filter:brightness(1.35)}
+.gmSwatch{width:66px;height:66px;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;padding:0}
+.gmSwatch.sel{outline:5px solid #4a2b5c;transform:scale(1.14)}
+.gmDoll{position:relative;width:240px;margin:6px auto;min-height:330px}
+.gmDoll .hat{position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(-10deg);font-size:64px;z-index:3}
+.gmDoll .face{font-size:104px;line-height:1.15;display:block}
+.gmDoll .dress{width:170px;height:130px;margin:-16px auto 0;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);border-radius:20px;display:flex;align-items:flex-end;justify-content:center;font-size:44px;padding-bottom:8px;transition:background .3s}
+.gmDoll .shoes{font-size:52px;letter-spacing:14px;margin-top:2px}
+.gmCanvas{width:min(86vw,340px);height:min(86vw,340px);background:#fffdf4;border:4px dashed #ff8ac2;border-radius:26px;touch-action:none;cursor:pointer}
+.gmSpot{font-size:84px;min-width:128px;min-height:128px;background:#e8f6ff;border:3px solid #90caf9;border-radius:26px;cursor:pointer;font-family:inherit}
+.gmSpot.empty{opacity:.45}
+.gmShadow{filter:brightness(0);opacity:.72}
+.gmPot{width:84px;height:84px;border-radius:50%;border:6px solid #fff;box-shadow:0 5px 14px rgba(0,0,0,.3);cursor:pointer;font-size:34px;padding:0}
+.gmPot.sel{outline:6px solid #4a2b5c;transform:scale(1.14)}
+.gmBowl{width:170px;height:170px;border-radius:50%;margin:14px auto;border:8px solid #fff;box-shadow:0 8px 22px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:64px;transition:background .4s;background:#eee}
+.gmChip{background:#e8f5e9;border:3px solid #2e9e5b;border-radius:999px;padding:13px 22px;font-size:22px;font-weight:900;cursor:pointer;font-family:inherit;margin:5px;min-height:60px}
+.gmChip.sel{background:#2e9e5b;color:#fff}
+.gmAyah{display:block;width:100%;background:#fffdf4;border:3px solid #f2d492;border-radius:22px;padding:18px 12px;margin:12px 0;cursor:pointer;font-family:inherit;text-align:center}
+.gmAyah .txt{font-size:31px;line-height:1.9;font-weight:700;color:#23402f;display:block}
+.gmAyah.active{border-color:#2ec27e;background:#eafff3;box-shadow:0 0 0 6px rgba(46,194,126,.2)}
+.gmAyah.done{border-color:#2ec27e}
 </style>
 <button id="gmBtn" type="button">🎮 ألعاب</button><div id="gmCoinChip" style="position:fixed;bottom:16px;inset-inline-start:16px;z-index:99989;background:#fff8e1;color:#ef6c00;border:3px solid #ffb300;border-radius:999px;padding:10px 18px;font-size:23px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.3)">🪙 0</div>
 <div id="gmPanel">
@@ -1715,6 +1753,355 @@ function wordBuildGame(words){
   }
   next();
 }
+/* ===== ألعاب هاجر الإضافية (٣ سنوات): لمس كبير، صوت، احتفال، مفيش خسارة ===== */
+var gmToken=0,gmQAudio=null,gmAC=null;
+function gmSay(t){try{if(window.speak){window.speak(t,"ar");return}}catch(e){}speak(t)}
+function gmStopAudio(){try{if(gmQAudio)gmQAudio.pause()}catch(e){}try{if(window.stopSpeak)window.stopSpeak()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function gmLater(tok,fn,ms){setTimeout(function(){if(tok===gmToken&&$("gmPanel").style.display!=="none")fn()},ms)}
+function gmTone(f,d,type,when){try{gmAC=gmAC||new (window.AudioContext||window.webkitAudioContext)();if(gmAC.state==="suspended")gmAC.resume();var t=gmAC.currentTime+(when||0),o=gmAC.createOscillator(),g=gmAC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.35));o.connect(g);g.connect(gmAC.destination);o.start(t);o.stop(t+(d||.35)+.05)}catch(e){}}
+function gmJingle(){[523,659,784,1046].forEach(function(f,i){gmTone(f,.38,"triangle",i*.13)})}
+function gmPraise(){return pick(["برافو يا هاجر","شاطرة يا هاجر","أحسنت يا هاجر","رائع يا هاجر"],1)[0]}
+function gmWin(tok,msg,next,ms){addStar();gmJingle();gmSay(msg);if(next)gmLater(tok,next,ms||1700)}
+function gmEnd(msg){stage(celebrate(msg));gmJingle();gmSay(msg.replace(/[🎉⭐🌈🎈]/g,""))}
+function gmBind(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),function(b){b.onclick=function(){fn(b)}})}
+
+/* ١) أكّلي الحيوان */
+function feedGame(){
+  var tok=++gmToken,round=0;
+  var ALL=[{a:"🐰",n:"الأرنب",f:"🥕",fn:"جزرة"},{a:"🐵",n:"القرد",f:"🍌",fn:"موزة"},{a:"🐱",n:"القطة",f:"🐠",fn:"سمكة"},{a:"🐶",n:"الكلب",f:"🦴",fn:"عضمة"},{a:"🐮",n:"البقرة",f:"🌿",fn:"عشب"},{a:"🐭",n:"الفأر",f:"🧀",fn:"جبنة"}];
+  var qs=pick(ALL,5);
+  function next(){
+    if(round>=qs.length)return gmEnd("أكّلتي الحيوانات كلها يا هاجر 🎉");
+    var q=qs[round],done=false;
+    var opts=shuffle([q.f].concat(pick(ALL.filter(function(x){return x.f!==q.f}),2).map(function(x){return x.f})));
+    stage("<div id='gmPrompt'>أكّلي "+q.n+" 🍽️<div class='sub'>المسِي الأكل الصح</div></div><span class='gmBigEmoji' id='gmFeedA'>"+q.a+"</span>"+
+      "<div class='gmOpts'>"+opts.map(function(f){return "<button class='gmOpt gmHuge' type='button' data-f='"+f+"'>"+f+"</button>"}).join("")+"</div>"+
+      "<div>"+(round+1)+" من "+qs.length+" ⭐</div>");
+    gmSay("أكلي "+q.n+". المسِي "+q.fn);
+    gmBind(".gmOpt[data-f]",function(btn){
+      if(done||btn.disabled)return;
+      if(btn.getAttribute("data-f")===q.f){done=true;btn.className+=" right";
+        var a=$("gmFeedA");a.textContent="😋"+q.f;a.className+=" gmPop";round++;
+        gmWin(tok,gmPraise()+". يم يم، "+q.n+" شبع",next,1800);
+      }else{btn.className+=" wrong";btn.disabled=true;gmTone(220,.25,"sine");gmSay("دي مش أكل "+q.n+". جربي تاني يا هاجر")}
+    });
+  }
+  next();
+}
+
+/* ٢) ركّبي الصورة (بازلز ٤ قطع باللمس) */
+function puzzleGame(){
+  var tok=++gmToken;
+  var PICS=[{e:"🦋",n:"فراشة"},{e:"🐠",n:"سمكة"},{e:"🌸",n:"وردة"},{e:"🚗",n:"عربية"},{e:"🍎",n:"تفاحة"}];
+  var pic=pick(PICS,1)[0],placed=0;
+  function quad(e,i,size){var col=i%2,row=Math.floor(i/2);
+    return "<span style='left:"+(-col*size)+"px;top:"+(-row*size)+"px'>"+e+"</span>"}
+  function draw(){
+    var order=shuffle([0,1,2,3]);
+    stage("<div id='gmPrompt'>ركّبي صورة ال"+pic.n+" 🧩<div class='sub'>المسِي كل قطعة وهتروح مكانها</div></div>"+
+      "<div class='gmPuzzle'>"+[0,1,2,3].map(function(i){return "<div class='gmSlot' id='gmSlot"+i+"'><span style='opacity:.16;filter:grayscale(1);left:"+(-(i%2)*118)+"px;top:"+(-Math.floor(i/2)*118)+"px'>"+pic.e+"</span></div>"}).join("")+"</div>"+
+      "<div class='gmPieces'>"+order.map(function(i){return "<button class='gmPiece' type='button' data-p='"+i+"' aria-label='قطعة'>"+quad(pic.e,i,84)+"</button>"}).join("")+"</div>"+
+      "<div id='gmPuzzleMsg' style='font-size:24px;font-weight:900'></div>"+
+      "<button class='gmOpt' id='gmPuzzleAgain' type='button'>🖼️ صورة جديدة</button>");
+    gmSay("ركبي صورة ال"+pic.n+". المسِي القطع");
+    $("gmPuzzleAgain").onclick=function(){puzzleGame()};
+    gmBind(".gmPiece",function(btn){
+      if(btn.className.indexOf("used")>=0)return;
+      var i=Number(btn.getAttribute("data-p")),slot=$("gmSlot"+i);
+      slot.className="gmSlot filled gmPop";slot.innerHTML=quad(pic.e,i,118);
+      btn.className+=" used";placed++;gmTone(440+placed*110,.3,"triangle");
+      if(placed>=4){$("gmPuzzleMsg").textContent="🎉 كملتي صورة ال"+pic.n+" يا هاجر ⭐";gmWin(tok,gmPraise()+". كملتي صورة ال"+pic.n,null)}
+      else gmSay("برافو، قطعة كمان");
+    });
+  }
+  draw();
+}
+
+/* ٣) اعزفي موسيقى: بيانو وطبلة وجرس وجيتار + أغنية صغيرة */
+function musicGame(){
+  var tok=++gmToken,mode="piano",taps=0,starred=false,songStar=false;
+  var NOTES=[261,294,329,349,392,440,494,523],COLS=["#e63946","#f76707","#f2b705","#2ec27e","#15aabf","#1c7ed6","#845ef7","#ff8ac2"];
+  function countTap(){taps++;if(taps>=10&&!starred){starred=true;addStar();gmJingle();gmSay(gmPraise()+". عزفتي موسيقى حلوة")}}
+  function draw(){
+    var body="";
+    if(mode==="piano")body="<div class='gmKeys'>"+NOTES.map(function(f,i){return "<button class='gmKey' type='button' data-f='"+f+"' style='background:"+COLS[i]+"'>🎵</button>"}).join("")+"</div>"+
+      "<button class='gmOpt' id='gmSong' type='button'>⭐ اعزفيلي نجمة صغيرة</button>";
+    else if(mode==="drum")body="<div class='gmOpts'>"+[["🥁",90],["🪘",140],["👏",240]].map(function(d){return "<button class='gmOpt gmHuge' type='button' data-f='"+d[1]+"' data-t='square'>"+d[0]+"</button>"}).join("")+"</div>";
+    else if(mode==="bell")body="<div class='gmOpts'>"+[784,880,1046,1318].map(function(f){return "<button class='gmOpt gmHuge' type='button' data-f='"+f+"' data-d='1.1'>🔔</button>"}).join("")+"</div>";
+    else body="<div class='gmOpts'>"+[196,247,294,392].map(function(f){return "<button class='gmOpt gmHuge' type='button' data-f='"+f+"' data-t='triangle'>🎸</button>"}).join("")+"</div>";
+    stage("<div id='gmPrompt'>اعزفي موسيقى يا هاجر 🎶<div class='sub'>المسِي واسمعي الصوت</div></div>"+
+      "<div class='gmOpts'>"+[["piano","🎹 بيانو"],["drum","🥁 طبلة"],["bell","🔔 جرس"],["guitar","🎸 جيتار"]].map(function(m){
+        return "<button class='gmChip"+(mode===m[0]?" sel":"")+"' type='button' data-m='"+m[0]+"'>"+m[1]+"</button>"}).join("")+"</div>"+body+
+      "<div style='font-size:21px;font-weight:800'>🎵 عزفتي "+taps+" مرة</div>");
+    gmBind("[data-m]",function(b){mode=b.getAttribute("data-m");draw();gmSay(b.textContent.replace(/[🎹🥁🔔🎸]/g,"").trim())});
+    gmBind("[data-f]",function(b){
+      gmTone(Number(b.getAttribute("data-f")),Number(b.getAttribute("data-d")||.45),b.getAttribute("data-t")||"sine");
+      b.className+=" hit gmPop";setTimeout(function(){b.className=b.className.replace(" hit gmPop","")},350);countTap();
+      var c=document.querySelector("#gmStage div:last-child");if(c)c.textContent="🎵 عزفتي "+taps+" مرة";
+    });
+    var sb=$("gmSong");
+    if(sb)sb.onclick=function(){
+      var seq=[0,0,4,4,5,5,4,3,3,2,2,1,1,0],keys=document.querySelectorAll(".gmKey");
+      gmSay("اسمعي نجمة صغيرة");
+      seq.forEach(function(n,i){gmLater(tok,function(){
+        gmTone(NOTES[n],.5,"triangle");var k=keys[n];if(k){k.className+=" hit";setTimeout(function(){k.className=k.className.replace(" hit","")},380)}
+        if(i===seq.length-1&&!songStar){songStar=true;addStar();gmJingle();gmSay(gmPraise())}
+      },700+i*480)});
+    };
+  }
+  draw();gmSay("اعزفي موسيقى يا هاجر. المسِي البيانو");
+}
+
+/* ٤) لبّسي الدمية */
+function dressGame(){
+  var tok=++gmToken,dress={c:"#ff8ac2",n:"وردي"},hat=null,shoes=null,starred=false;
+  var COLS=[["#ff8ac2","وردي"],["#e63946","أحمر"],["#1c7ed6","أزرق"],["#ffd43b","أصفر"],["#2ec27e","أخضر"],["#845ef7","بنفسجي"]];
+  var HATS=[["🎀","فيونكة"],["👒","قبعة"],["🧢","كاب"],["👑","تاج"]];
+  var SHOES=[["👟","كوتشي"],["🩰","حذاء باليه"],["👠","حذاء جميل"],["🩴","شبشب"]];
+  function draw(){
+    stage("<div id='gmPrompt'>لبّسي الدمية يا هاجر 👗<div class='sub'>اختاري فستان وقبعة وحذاء</div></div>"+
+      "<div class='gmDoll' id='gmDoll'><span class='hat'>"+(hat?hat[0]:"")+"</span><span class='face'>👧</span>"+
+      "<div class='dress' style='background:"+dress.c+"'>🌸</div><div class='shoes'>"+(shoes?shoes[0]+shoes[0]:"👣")+"</div></div>"+
+      "<div style='font-size:23px;font-weight:900'>👗 لون الفستان</div><div class='gmOpts'>"+COLS.map(function(c,i){
+        return "<button class='gmSwatch"+(dress.c===c[0]?" sel":"")+"' type='button' data-c='"+i+"' style='background:"+c[0]+"' aria-label='"+c[1]+"'></button>"}).join("")+"</div>"+
+      "<div style='font-size:23px;font-weight:900'>🎀 على راسها</div><div class='gmOpts'>"+HATS.map(function(h,i){
+        return "<button class='gmOpt gmHuge' type='button' data-h='"+i+"'>"+h[0]+"</button>"}).join("")+"</div>"+
+      "<div style='font-size:23px;font-weight:900'>👟 في رجليها</div><div class='gmOpts'>"+SHOES.map(function(s,i){
+        return "<button class='gmOpt gmHuge' type='button' data-s='"+i+"'>"+s[0]+"</button>"}).join("")+"</div>"+
+      "<button class='gmOpt' id='gmShow' type='button'>💃 عرض الأزياء</button>");
+    function check(){if(hat&&shoes&&!starred){starred=true;addStar();gmJingle();
+      var d=$("gmDoll");if(d)d.className+=" gmDance";gmSay(gmPraise()+". الدمية بقت جميلة أوي")}}
+    gmBind("[data-c]",function(b){var c=COLS[Number(b.getAttribute("data-c"))];dress={c:c[0],n:c[1]};gmTone(660,.25,"triangle");draw();gmSay("فستان "+c[1]);check()});
+    gmBind("[data-h]",function(b){hat=HATS[Number(b.getAttribute("data-h"))];gmTone(770,.25,"triangle");draw();gmSay(hat[1]+" جميلة");check()});
+    gmBind("[data-s]",function(b){shoes=SHOES[Number(b.getAttribute("data-s"))];gmTone(880,.25,"triangle");draw();gmSay(shoes[1]);check()});
+    $("gmShow").onclick=function(){var d=$("gmDoll");d.className=d.className.replace(" gmDance","");void d.offsetWidth;d.className+=" gmDance";
+      [523,659,784,1046,784,1046].forEach(function(f,i){gmTone(f,.35,"triangle",i*.22)});gmSay("يلا عرض الأزياء يا هاجر")};
+  }
+  draw();gmSay("لبسي الدمية يا هاجر. اختاري لون الفستان");
+}
+
+/* ٥) ارسمي بإصبعك فوق الشكل */
+function traceGame(){
+  var tok=++gmToken,guide={t:"⭐",n:"نجمة"},dist=0,starred=false,hue=0,last=null;
+  var GUIDES=[{t:"⭐",n:"نجمة"},{t:"❤️",n:"قلب"},{t:"⭕",n:"دايرة"},{t:"أ",n:"حرف ألف"},{t:"ب",n:"حرف باء"},{t:"١",n:"رقم واحد"}];
+  function paintGuide(ctx){ctx.clearRect(0,0,640,640);ctx.globalAlpha=.22;ctx.font="430px Tahoma,Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(guide.t,320,335);ctx.globalAlpha=1}
+  function draw(){
+    stage("<div id='gmPrompt'>ارسمي بإصبعك يا هاجر ✏️<div class='sub'>امشي بإصبعك فوق ال"+guide.n+"</div></div>"+
+      "<div class='gmOpts'>"+GUIDES.map(function(g,i){return "<button class='gmChip"+(guide.t===g.t?" sel":"")+"' type='button' data-g='"+i+"'>"+g.t+" "+g.n+"</button>"}).join("")+"</div>"+
+      "<canvas class='gmCanvas' id='gmCanvas' width='640' height='640'></canvas>"+
+      "<div><button class='gmOpt' id='gmClear' type='button'>🧽 امسحي وارسمي تاني</button></div>");
+    var cv=$("gmCanvas"),ctx=cv.getContext("2d");paintGuide(ctx);
+    function pos(ev){var r=cv.getBoundingClientRect();return{x:(ev.clientX-r.left)*640/r.width,y:(ev.clientY-r.top)*640/r.height}}
+    cv.addEventListener("pointerdown",function(ev){ev.preventDefault();last=pos(ev);try{cv.setPointerCapture(ev.pointerId)}catch(e){}});
+    cv.addEventListener("pointermove",function(ev){
+      if(!last)return;ev.preventDefault();var p=pos(ev);
+      hue=(hue+4)%360;ctx.strokeStyle="hsl("+hue+",90%,55%)";ctx.lineWidth=30;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+      dist+=Math.hypot(p.x-last.x,p.y-last.y);last=p;
+      if(dist>1000&&!starred){starred=true;addStar();gmJingle();gmSay(gmPraise()+". رسمتي ال"+guide.n)}
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){last=null})});
+    $("gmClear").onclick=function(){dist=0;paintGuide(ctx);gmSay("ارسمي تاني يا هاجر")};
+    gmBind("[data-g]",function(b){var g=GUIDES[Number(b.getAttribute("data-g"))];if(g.t!==guide.t){guide=g;dist=0;starred=false}draw();gmSay("ارسمي ال"+guide.n+" يا هاجر")});
+  }
+  draw();gmSay("ارسمي بإصبعك فوق النجمة يا هاجر");
+}
+
+/* ٦) بخ! فين؟ (استغماية) */
+function peekGame(){
+  var tok=++gmToken,round=0;
+  var TARGETS=[{e:"🐰",n:"الأرنب"},{e:"🐱",n:"القطة"},{e:"🐶",n:"الكلب"},{e:"🦋",n:"الفراشة"},{e:"🐥",n:"الكتكوت"}];
+  var SPOTS=["🚪","🌳","📦","🛋️"],qs=pick(TARGETS,5);
+  function next(){
+    if(round>=qs.length)return gmEnd("لقيتيهم كلهم يا هاجر 🎉");
+    var q=qs[round],hide=Math.floor(Math.random()*4),done=false;
+    stage("<div id='gmPrompt'>بخ! فين "+q.n+"؟ 🙈<div class='sub'>المسِي الأماكن ودوري عليه</div></div>"+
+      "<div class='gmOpts'>"+SPOTS.map(function(s,i){return "<button class='gmSpot' type='button' data-i='"+i+"'>"+s+"</button>"}).join("")+"</div>"+
+      "<div>"+(round+1)+" من "+qs.length+" ⭐</div>");
+    gmSay("بخ. فين "+q.n+"؟ دوري عليه يا هاجر");
+    gmBind(".gmSpot",function(btn){
+      if(done||btn.disabled)return;
+      if(Number(btn.getAttribute("data-i"))===hide){done=true;btn.textContent=q.e;btn.className+=" gmPop";round++;
+        gmWin(tok,"بخ! لقيتي "+q.n+". "+gmPraise(),next,1900);
+      }else{btn.textContent="💨";btn.className+=" empty";btn.disabled=true;gmTone(300,.25,"sine");gmSay("فاضية. دوري في مكان تاني")}
+    });
+  }
+  next();
+}
+
+/* ٧) فرز كبير وصغير في السلال */
+function sizeSortGame(){
+  var tok=++gmToken,round=0,total=6;
+  var POOL=["🐘","🍎","⚽","🐶","🌸","🚗","🐰","🎈"];
+  function next(){
+    if(round>=total)return gmEnd("فرزتي الكبير والصغير كلهم 🎉");
+    var e=pick(POOL,1)[0],big=Math.random()<.5,done=false;
+    stage("<div id='gmPrompt'>ده كبير ولا صغير؟ 🧺<div class='sub'>حطيه في السلة الصح</div></div>"+
+      "<span style='font-size:"+(big?160:58)+"px;line-height:1.35;display:block;min-height:190px'>"+e+"</span>"+
+      "<div class='gmOpts'><button class='gmOpt' type='button' data-v='big' style='font-size:40px;min-width:150px;min-height:110px'>🧺<br>كبير</button>"+
+      "<button class='gmOpt' type='button' data-v='small' style='font-size:26px;min-width:150px;min-height:110px'>🧺<br>صغير</button></div>"+
+      "<div>"+(round+1)+" من "+total+" ⭐</div>");
+    gmSay("ده كبير ولا صغير يا هاجر؟");
+    gmBind("[data-v]",function(btn){
+      if(done)return;
+      if((btn.getAttribute("data-v")==="big")===big){done=true;btn.className+=" right";round++;
+        gmWin(tok,gmPraise()+". ده "+(big?"كبير":"صغير"),next,1600);
+      }else{btn.className+=" wrong";gmTone(220,.25,"sine");gmSay("بصي تاني يا هاجر. ده كبير ولا صغير؟");
+        setTimeout(function(){btn.className=btn.className.replace(" wrong","")},700)}
+    });
+  }
+  next();
+}
+
+/* ٨) فين جسمي؟ */
+function bodyGame(){
+  var tok=++gmToken,round=0;
+  var PARTS=[{e:"👀",n:"العين"},{e:"👃",n:"الأنف"},{e:"👄",n:"الفم"},{e:"👂",n:"الأذن"},{e:"✋",n:"الإيد"},{e:"🦶",n:"الرجل"}];
+  var qs=pick(PARTS,5);
+  function next(){
+    if(round>=qs.length)return gmEnd("عرفتي جسمك كله يا هاجر 🎉");
+    var q=qs[round],done=false,opts=shuffle(PARTS.slice());
+    stage("<div id='gmPrompt'>فين "+q.n+"؟ 👀<div class='sub'>المسِي "+q.n+" وبعدين المسِيها على جسمك</div></div>"+
+      "<div class='gmOpts'>"+opts.map(function(p){return "<button class='gmOpt gmHuge' type='button' data-n='"+p.n+"'>"+p.e+"</button>"}).join("")+"</div>"+
+      "<div>"+(round+1)+" من "+qs.length+" ⭐</div>");
+    gmSay("فين "+q.n+" يا هاجر؟ المسِي "+q.n);
+    gmBind(".gmOpt[data-n]",function(btn){
+      if(done||btn.disabled)return;
+      var n=btn.getAttribute("data-n");
+      if(n===q.n){done=true;btn.className+=" right gmPop";round++;
+        gmWin(tok,gmPraise()+". دي "+q.n+". المسِي "+q.n+" على جسمك",next,2100);
+      }else{btn.className+=" wrong";btn.disabled=true;gmSay("دي "+n+". دوري على "+q.n)}
+    });
+  }
+  next();
+}
+
+/* ٩) اسمعي وكرّري قرآن (نفس تلاوة البرنامج: العفاسي آية آية) */
+function quranGame(){
+  var tok=++gmToken;
+  var SURAHS_G=[
+    {n:112,t:"الإخلاص",ayahs:["قُلْ هُوَ اللَّهُ أَحَدٌ","اللَّهُ الصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"]},
+    {n:108,t:"الكوثر",ayahs:["إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","فَصَلِّ لِرَبِّكَ وَانْحَرْ","إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"]},
+    {n:103,t:"العصر",ayahs:["وَالْعَصْرِ","إِنَّ الْإِنسَانَ لَفِي خُسْرٍ","إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"]},
+    {n:114,t:"الناس",ayahs:["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","إِلَٰهِ النَّاسِ","مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"]}];
+  var surah=SURAHS_G[0],doneAyahs={},current=-1;
+  function urls(s,a){var ss=String(s).padStart(3,"0"),aa=String(a).padStart(3,"0");
+    return["https://everyayah.com/data/Alafasy_128kbps/"+ss+aa+".mp3",
+           "https://verse.mp3quran.net/arabic/mishary_alafasy/128/"+ss+aa+".mp3"]}
+  function draw(msg){
+    stage("<div id='gmPrompt'>📖 اسمعي وكرّري يا هاجر<div class='sub'>المسِي الآية، اسمعيها، وبعدين كرريها بصوتك</div></div>"+
+      "<div>"+SURAHS_G.map(function(s,i){return "<button class='gmChip"+(s===surah?" sel":"")+"' type='button' data-s='"+i+"'>🌙 سورة "+s.t+"</button>"}).join("")+"</div>"+
+      surah.ayahs.map(function(a,i){return "<button class='gmAyah"+(doneAyahs[surah.n+"-"+i]?" done":"")+(current===i?" active":"")+"' type='button' data-a='"+i+"'>"+
+        "<span class='txt'>"+a+"</span><span style='font-size:20px;font-weight:900'>"+(doneAyahs[surah.n+"-"+i]?"⭐ كررتيها":"🔊 المسِي واسمعي")+"</span></button>"}).join("")+
+      "<div id='gmQMsg' style='font-size:25px;font-weight:900;min-height:40px'>"+(msg||"")+"</div>"+
+      (current>=0&&!doneAyahs[surah.n+"-"+current]?"<button class='gmOpt' id='gmQDone' type='button' style='font-size:30px'>🎤 كررت الآية ✅</button>":""));
+    gmBind("[data-s]",function(b){gmStopAudio();surah=SURAHS_G[Number(b.getAttribute("data-s"))];current=-1;draw();gmSay("سورة "+surah.t+". المسِي الآية واسمعي وكرري")});
+    gmBind("[data-a]",function(b){play(Number(b.getAttribute("data-a")))});
+    var db=$("gmQDone");
+    if(db)db.onclick=function(){
+      doneAyahs[surah.n+"-"+current]=1;var finished=surah.ayahs.every(function(_,i){return doneAyahs[surah.n+"-"+i]});
+      addStar();gmJingle();current=-1;
+      draw(finished?"🎉 برافو يا هاجر! كررتي سورة "+surah.t+" كلها ⭐":"⭐ برافو! المسِي الآية اللي بعدها");
+      gmSay(finished?"برافو يا هاجر. كررتي سورة "+surah.t+" كلها":gmPraise()+". المسِي الآية اللي بعدها");
+    };
+  }
+  function play(i){
+    current=i;draw("🌙 اسمعي الآية يا هاجر…");
+    try{if(window.stopSpeak)window.stopSpeak()}catch(e){}
+    if(!gmQAudio){gmQAudio=new Audio();gmQAudio.playsInline=true;gmQAudio.preload="auto"}
+    var list=urls(surah.n,i+1),k=0;
+    function tryUrl(){
+      if(tok!==gmToken)return;
+      if(k>=list.length){draw("⚠️ الصوت محتاج إنترنت، جرّبي تاني");return}
+      gmQAudio.onended=function(){if(tok!==gmToken)return;draw("🎤 كرّري الآية بصوتك يا هاجر");gmSay("كرري الآية بصوتك يا هاجر")};
+      gmQAudio.onerror=function(){k++;tryUrl()};
+      gmQAudio.src=list[k];
+      var p=gmQAudio.play();if(p)p.catch(function(){k++;tryUrl()});
+    }
+    tryUrl();
+  }
+  draw();gmSay("اسمعي وكرري قرآن يا هاجر. المسِي الآية");
+}
+
+/* ١٠) عدّي وأكّلي */
+function countFeedGame(){
+  var tok=++gmToken,round=0;
+  var ROUNDS=[{a:"🐰",n:"الأرنب",f:"🥕",fn:"جزرة"},{a:"🐵",n:"القرد",f:"🍌",fn:"موزة"},{a:"🐱",n:"القطة",f:"🐠",fn:"سمكة"},{a:"🐶",n:"الكلب",f:"🦴",fn:"عضمة"}];
+  var NUMS=["واحد","اثنان","ثلاثة","أربعة","خمسة"],AR=["١","٢","٣","٤","٥"];
+  function next(){
+    if(round>=ROUNDS.length)return gmEnd("عديتي وأكّلتيهم كلهم يا هاجر 🎉");
+    var q=ROUNDS[round],n=2+Math.floor(Math.random()*4),eaten=0,done=false;
+    stage("<div id='gmPrompt'>عدّي وأكّلي "+q.n+" 🍽️<div class='sub'>"+q.n+" عايز "+AR[n-1]+" • المسِي كل "+q.fn+" وعدّي</div></div>"+
+      "<span class='gmBigEmoji' id='gmCFAnimal'>"+q.a+"</span>"+
+      "<div class='gmOpts'>"+Array.apply(null,{length:n}).map(function(){return "<button class='gmOpt gmHuge' type='button' data-food='1'>"+q.f+"</button>"}).join("")+"</div>"+
+      "<div id='gmCFCount' style='font-size:30px;font-weight:900'>٠</div>");
+    gmSay(q.n+" عايز "+NUMS[n-1]+". المسِي كل "+q.fn+" وعدي معايا");
+    gmBind("[data-food]",function(btn){
+      if(done||btn.disabled)return;
+      btn.disabled=true;btn.textContent="😋";btn.className+=" right gmPop";eaten++;
+      gmTone(440+eaten*90,.3,"triangle");
+      var c=$("gmCFCount");if(c)c.textContent=AR[eaten-1]+" • "+NUMS[eaten-1];
+      if(eaten>=n){done=true;round++;var a=$("gmCFAnimal");if(a)a.textContent="😋"+q.a;
+        gmWin(tok,NUMS[n-1]+"! "+gmPraise()+". "+q.n+" أكل "+NUMS[n-1]+" وشبع",next,2100);
+      }else gmSay(NUMS[eaten-1]);
+    });
+  }
+  next();
+}
+
+/* ١١) طابقي الظل */
+function shadowGame(){
+  var tok=++gmToken,round=0,total=5;
+  var POOL=[{e:"🦋",n:"الفراشة"},{e:"🐠",n:"السمكة"},{e:"🚗",n:"العربية"},{e:"🌸",n:"الوردة"},{e:"🐶",n:"الكلب"},{e:"🍎",n:"التفاحة"},{e:"⭐",n:"النجمة"},{e:"🐰",n:"الأرنب"}];
+  function next(){
+    if(round>=total)return gmEnd("طابقتي الظلال كلها يا هاجر 🎉");
+    var q=pick(POOL,1)[0],done=false;
+    var opts=shuffle([q].concat(pick(POOL.filter(function(x){return x.e!==q.e}),2)));
+    stage("<div id='gmPrompt'>فين ظل "+q.n+"؟ 🖤<div class='sub'>المسِي الظل اللي زي الصورة</div></div>"+
+      "<span class='gmBigEmoji'>"+q.e+"</span>"+
+      "<div class='gmOpts'>"+opts.map(function(o){return "<button class='gmOpt gmHuge' type='button' data-e='"+o.e+"'><span class='gmShadow'>"+o.e+"</span></button>"}).join("")+"</div>"+
+      "<div>"+(round+1)+" من "+total+" ⭐</div>");
+    gmSay("فين ظل "+q.n+" يا هاجر؟");
+    gmBind(".gmOpt[data-e]",function(btn){
+      if(done||btn.disabled)return;
+      if(btn.getAttribute("data-e")===q.e){done=true;btn.className+=" right";btn.innerHTML=q.e;round++;
+        gmWin(tok,gmPraise()+". ده ظل "+q.n,next,1700);
+      }else{btn.className+=" wrong";btn.disabled=true;gmTone(220,.25,"sine");gmSay("دوري تاني يا هاجر. فين ظل "+q.n)}
+    });
+  }
+  next();
+}
+
+/* ١٢) اخلطي الألوان */
+function colorMixGame(){
+  var tok=++gmToken,first=null,found={};
+  var POTS=[{id:"red",c:"#e63946",n:"أحمر"},{id:"yellow",c:"#ffd43b",n:"أصفر"},{id:"blue",c:"#1c7ed6",n:"أزرق"},
+            {id:"white",c:"#ffffff",n:"أبيض"},{id:"black",c:"#343a40",n:"أسود"},{id:"green",c:"#2ec27e",n:"أخضر"}];
+  var MIX={"red+yellow":["#f76707","برتقالي"],"blue+red":["#845ef7","بنفسجي"],"blue+yellow":["#2ec27e","أخضر"],
+           "red+white":["#ff8ac2","وردي"],"blue+white":["#74c0fc","سماوي"],"black+white":["#868e96","رمادي"],
+           "green+yellow":["#a9e34b","أخضر فاتح"],"blue+green":["#15aabf","فيروزي"],"red+green":["#a0522d","بني"]};
+  function avg(a,b){function p(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+    var x=p(a),y=p(b);return "#"+x.map(function(v,i){var m=Math.round((v+y[i])/2).toString(16);return m.length<2?"0"+m:m}).join("")}
+  function draw(bowl,resultName){
+    stage("<div id='gmPrompt'>اخلطي الألوان يا هاجر 🎨<div class='sub'>المسِي لونين وشوفي هيعملوا لون إيه</div></div>"+
+      "<div class='gmBowl' id='gmBowl' style='background:"+(bowl||"#eeeeee")+"'>"+(bowl?"✨":"🥣")+"</div>"+
+      "<div id='gmMixMsg' style='font-size:28px;font-weight:900;min-height:42px'>"+(resultName||(first?"اخترتي "+first.n+"، المسِي لون تاني":"المسِي أول لون"))+"</div>"+
+      "<div class='gmOpts'>"+POTS.map(function(p,i){return "<button class='gmPot"+(first&&first.id===p.id?" sel":"")+"' type='button' data-p='"+i+"' style='background:"+p.c+"' aria-label='"+p.n+"'>🎨</button>"}).join("")+"</div>"+
+      "<div style='font-size:21px;font-weight:800'>🌈 اكتشفتي "+Object.keys(found).length+" خلطة</div>");
+    gmBind("[data-p]",function(btn){
+      var p=POTS[Number(btn.getAttribute("data-p"))];gmTone(520+Number(btn.getAttribute("data-p"))*70,.3,"triangle");
+      if(!first){first=p;draw();gmSay(p.n+". المسِي لون تاني");return}
+      if(first.id===p.id){first=null;draw(p.c,"ده "+p.n+" زي ما هو 🌈");gmSay("ده "+p.n+" زي ما هو. جربي لونين مختلفين");return}
+      var key=[first.id,p.id].sort().join("+"),mix=MIX[key]||[avg(first.c,p.c),"لون جديد"];
+      var isNew=!found[key];found[key]=1;var a=first;first=null;
+      draw(mix[0],a.n+" + "+p.n+" = "+mix[1]+" 🌈");
+      if(isNew){addStar();gmJingle()}
+      gmSay(a.n+" و"+p.n+" يعملوا "+mix[1]+(isNew?". "+gmPraise():""));
+    });
+  }
+  draw();gmSay("اخلطي الألوان يا هاجر. المسِي لونين");
+}
+
 var GAMES={
 hajar:[
  {icon:"🔴",name:"ألوان وأشكال",fn:function(){quizGame("c",[
@@ -1733,7 +2120,19 @@ hajar:[
    {q:"مين صوته زئير؟ 🦁",a:"🦁",say:"مين صوته زئير"}],{noFail:true,rounds:6})}},
  {icon:"🔢",name:"عدّي 1 لحد 5",fn:countingGame},
  {icon:"🎈",name:"بالونات الحروف",fn:function(){balloonGame(["أ","ب","ت","ث","م","ن","هـ","ر"])}},
- {icon:"🧠",name:"صور زي بعض",fn:function(){memoryGame(["🍎","🐶","⭐","🎈"])}}
+ {icon:"🧠",name:"صور زي بعض",fn:function(){memoryGame(["🍎","🐶","⭐","🎈"])}},
+ {icon:"🥕",name:"أكّلي الحيوان",fn:feedGame},
+ {icon:"🧩",name:"ركّبي الصورة",fn:puzzleGame},
+ {icon:"🎹",name:"اعزفي موسيقى",fn:musicGame},
+ {icon:"👗",name:"لبّسي الدمية",fn:dressGame},
+ {icon:"✏️",name:"ارسمي بإصبعك",fn:traceGame},
+ {icon:"🙈",name:"بخ! فين؟",fn:peekGame},
+ {icon:"🧺",name:"فرز كبير وصغير",fn:sizeSortGame},
+ {icon:"👀",name:"فين جسمي؟",fn:bodyGame},
+ {icon:"📖",name:"اسمعي وكرّري قرآن",fn:quranGame},
+ {icon:"🍎",name:"عدّي وأكّلي",fn:countFeedGame},
+ {icon:"🖤",name:"طابقي الظل",fn:shadowGame},
+ {icon:"🎨",name:"اخلطي الألوان",fn:colorMixGame}
 ],
 hero:[
  {icon:"📖",name:"اسمع واختار الكلمة",fn:function(){quizGame("r",[
@@ -1805,7 +2204,7 @@ nour:[
 };
 var list=GAMES[APP]||GAMES.hero;
 if(APP==="nour")$("gmTitle").textContent="🎮 Games — الألعاب";
-function menu(){
+function menu(){gmToken++;gmStopAudio();
   $("gmStage").style.display="none";var m=$("gmMenu");m.style.display="grid";showScore();
   m.innerHTML=list.map(function(g,i){return "<button class='gmCard' type='button' data-i='"+i+"'><span class='big'>"+g.icon+"</span>"+g.name+"<br><small>"+GAME_COST+" 🪙 للعبة</small></button>"}).join("")+shopHtml();
   Array.prototype.forEach.call(m.querySelectorAll("[data-badge]"),function(b){b.onclick=function(){var i=Number(b.getAttribute("data-badge")),bd=BADGES_SHOP[i],d=coinData();d.badges=d.badges||[];if(d.badges.indexOf(i)>=0){speak("الوسام ده عندك خلاص")}else if(coinBalance()>=bd.cost){d.spent=(d.spent||0)+bd.cost;d.badges.push(i);coinSave(d);speak("مبروك! اشتريت "+bd.name);menu()}else{speak("محتاج عملات أكتر، ذاكر والعب وهتجمعها")}}});
@@ -1825,7 +2224,7 @@ function menu(){
 starterCoins();showCoins();dailyBonus();
 $("gmBtn").onclick=function(){$("gmPanel").style.display="block";menu();window.scrollTo(0,0)};
 $("gmBackBtn").onclick=menu;
-$("gmCloseBtn").onclick=function(){$("gmPanel").style.display="none";try{speechSynthesis.cancel()}catch(e){}};
+$("gmCloseBtn").onclick=function(){gmToken++;gmStopAudio();$("gmPanel").style.display="none"};
 })();
 </script>
 <!-- /KIDS-GAMES -->

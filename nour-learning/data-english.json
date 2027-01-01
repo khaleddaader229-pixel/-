@@ -1,0 +1,1355 @@
+[
+ {
+  "id": "english",
+  "name": "English 1 — اللغة الإنجليزية",
+  "icon": "🔤",
+  "color": "#2563eb",
+  "desc": "تأسيس إنجليزي من الصفر لنور الدين — سنة أولى إدارة أعمال جامعة بدر، شرح بسيط بالمصري استعدادًا لامتحان 2 يناير 2027",
+  "lessons": [
+   {
+    "t": "1) Verb to be / have — أنا أكون / عندي",
+    "ex": "يا نور، دي أهم قاعدة نبدأ بيها. be معناها (يكون) وبتيجي am مع I بس، وis مع he/she/it أو اسم واحد، وare مع you/we/they أو جمع. have معناها (عنده/يمتلك): have مع I/you/we/they، وhas مع he/she/it. خد بالك: العمر بنقول I am 18 years old مش I have. النفي: am not / is not (isn't) / are not (aren't). السؤال بنبدّل: Are you a student?",
+    "eg": "I am a student at Badr University. = أنا طالب في جامعة بدر.\nShe is happy. = هي سعيدة.\nThey are managers. = هم مديرون.\nI have a book. = عندي كتاب.\nHe has a car. = عنده عربية.\nWe have an exam today. = عندنا امتحان النهاردة.",
+    "yt": "_wb7SD67J8k",
+    "qs": [
+     {
+      "q": "اختر الجملة الصحيحة: هي ___ طالبة في جامعة بدر.",
+      "opts": [
+       "is = تكون (للمفرد الغائب)",
+       "are = للجمع/أنت",
+       "am = أنا",
+       "be = المصدر"
+      ],
+      "a": 0,
+      "why": "مع she نستخدم is.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هم ___ سيارتين.",
+      "opts": [
+       "is = يكون",
+       "does = يفعل (مساعد)",
+       "have = عندهم/يملكون",
+       "has = للمفرد"
+      ],
+      "a": 2,
+      "why": "مع they نستخدم have.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو ___ بيت كبير.",
+      "opts": [
+       "do = يفعل",
+       "has = عنده (مفرد)",
+       "have = للجمع",
+       "are = يكونون"
+      ],
+      "a": 1,
+      "why": "مع he نستخدم has.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أنا ___ من مصر.",
+      "opts": [
+       "is = هو/هي",
+       "are = هم/أنت",
+       "has = عنده",
+       "am = أنا أكون"
+      ],
+      "a": 3,
+      "why": "مع I دائمًا am.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ أنت مدير؟",
+      "opts": [
+       "Has = هل عنده",
+       "Are = هل أنت/أنتم",
+       "Is = هل هو/هي",
+       "Am = هل أنا"
+      ],
+      "a": 1,
+      "why": "مع you نستخدم are.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الكتب ___ على الترابيزة.",
+      "opts": [
+       "is = مفرد",
+       "am = أنا",
+       "has = عنده",
+       "are = تكون (جمع)"
+      ],
+      "a": 3,
+      "why": "الفاعل جمع فنستخدم are.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "هي ليست طبيبة (صحيحة)",
+       "خطأ: are مع she",
+       "خطأ: am مع she",
+       "خطأ: ترتيب النفي"
+      ],
+      "a": 0,
+      "why": "النفي: فاعل + be + not.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "والدي ___ محل صغير.",
+      "opts": [
+       "are = يكونون",
+       "am = أنا",
+       "has = عنده",
+       "have = عندهم"
+      ],
+      "a": 2,
+      "why": "والدي = he فنستخدم has.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "2) Present Simple — المضارع البسيط",
+    "ex": "بنستخدمه للحاجات اللي بتحصل كل يوم وللحقائق. الفعل زي ما هو مع I/you/we/they، وبنزود s أو es مع he/she/it. كلمات تدل عليه: always دايمًا، usually عادةً، every day كل يوم. النفي: don't / doesn't + فعل من غير s. مثال مهم: He doesn't work (مش works) لأن doesn't خدت الـ s خلاص.",
+    "eg": "I study business every day. = أنا بذاكر إدارة أعمال كل يوم.\nShe works in a bank. = هي بتشتغل في بنك.\nThe sun rises in the east. = الشمس بتشرق من الشرق.\nHe doesn't like coffee. = هو ما بيحبش القهوة.\nDo you speak English? = إنت بتتكلم إنجليزي؟",
+    "yt": "OngjFs2wLDY",
+    "qs": [
+     {
+      "q": "هو ___ إلى العمل كل يوم.",
+      "opts": [
+       "gone = ذهب (تصريف ثالث)",
+       "goes = يذهب (مفرد +s)",
+       "go = يذهب (جمع)",
+       "going = ذاهب الآن"
+      ],
+      "a": 1,
+      "why": "مع he الفعل يأخذ s.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هم ___ كرة القدم يوم الجمعة.",
+      "opts": [
+       "plays = يلعب (مفرد)",
+       "playing = يلعب الآن",
+       "played = لعب ماضي",
+       "play = يلعبون"
+      ],
+      "a": 3,
+      "why": "مع they الفعل بلا s.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي ___ الإنجليزية جيدًا جدًا.",
+      "opts": [
+       "speaking = تتكلم الآن",
+       "spoke = تكلمت ماضي",
+       "speaks = تتكلم",
+       "speak = يتكلمون"
+      ],
+      "a": 2,
+      "why": "مع she نضيف s.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الشمس ___ من الشرق.",
+      "opts": [
+       "rises = تشرق (حقيقة)",
+       "rise = يشرقون",
+       "rising = تشرق الآن",
+       "rose = أشرقت ماضي"
+      ],
+      "a": 0,
+      "why": "الحقائق بالمضارع البسيط.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "خطأ: watchs",
+       "خطأ: بلا is",
+       "أحمد يشاهد التلفزيون كل ليلة (صحيحة)",
+       "خطأ: بلا es"
+      ],
+      "a": 2,
+      "why": "الفعل المنتهي ch يأخذ es.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "والدتي ___ الغداء الساعة 2 كل يوم.",
+      "opts": [
+       "cooks = تطبخ",
+       "cook = يطبخون",
+       "cooking = تطبخ الآن",
+       "cooked = طبخت ماضي"
+      ],
+      "a": 0,
+      "why": "روتين + she فنضيف s.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الماء ___ عند 100 درجة.",
+      "opts": [
+       "boiled = غلى ماضي",
+       "boils = يغلي (حقيقة علمية)",
+       "boil = يغلون",
+       "boiling = يغلي الآن"
+      ],
+      "a": 1,
+      "why": "الحقائق العلمية مضارع بسيط.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "نحن ___ في القاهرة.",
+      "opts": [
+       "lives = يعيش (مفرد)",
+       "living = نعيش الآن",
+       "lived = عشنا ماضي",
+       "live = نعيش"
+      ],
+      "a": 3,
+      "why": "مع we الفعل الأساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "3) Past Simple — الماضي البسيط",
+    "ex": "بنستخدمه لحاجة حصلت وخلصت في الماضي. كلماته: yesterday امبارح، last week الأسبوع اللي فات، ago من فترة. الفعل المنتظم بنزود له ed زي worked. وفيه أفعال شاذة لازم تتحفظ: go→went, see→saw, buy→bought, have→had, be→was/were. النفي والسؤال بـ did، وبعدها الفعل يرجع لأصله: Did you go? مش went.",
+    "eg": "I visited Cairo yesterday. = زرت القاهرة امبارح.\nShe bought a new book. = هي اشترت كتاب جديد.\nWe were happy last week. = كنا مبسوطين الأسبوع اللي فات.\nHe didn't come yesterday. = هو ما جاش امبارح.\nDid you study last night? = ذاكرت امبارح بالليل؟",
+    "yt": "Nfi3tz0H3Aw",
+    "qs": [
+     {
+      "q": "أمس، أنا ___ إلى السوق.",
+      "opts": [
+       "goes = يذهب",
+       "going = ذاهب",
+       "went = ذهبت (ماضي go)",
+       "go = أذهب"
+      ],
+      "a": 2,
+      "why": "أمس يعني ماضي بسيط وgo تصبح went.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي ___ خطابًا الليلة الماضية.",
+      "opts": [
+       "wrote = كتبت",
+       "write = أكتب",
+       "writes = تكتب",
+       "writing = تكتب الآن"
+      ],
+      "a": 0,
+      "why": "ماضي write هو wrote.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هم ___ كرة القدم أمس.",
+      "opts": [
+       "play = يلعبون",
+       "plays = يلعب",
+       "playing = يلعبون الآن",
+       "played = لعبوا"
+      ],
+      "a": 3,
+      "why": "فعل منتظم نضيف ed.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو ___ واجبه منذ ساعتين.",
+      "opts": [
+       "doing = يفعل الآن",
+       "did = فعل/أنجز (ماضي do)",
+       "does = يفعل الآن",
+       "do = أفعل"
+      ],
+      "a": 1,
+      "why": "ago تعني ماضي وdo تصبح did.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "خطأ: مضارع مع last",
+       "خطأ: visits",
+       "خطأ: visiting بلا were",
+       "زرنا الإسكندرية الصيف الماضي (صحيحة)"
+      ],
+      "a": 3,
+      "why": "last summer تعني ماضي بسيط.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "المدير ___ الاجتماع الساعة 9 أمس.",
+      "opts": [
+       "starting = يبدأ الآن",
+       "started = بدأ",
+       "starts = يبدأ",
+       "start = يبدأون"
+      ],
+      "a": 1,
+      "why": "أمس وفعل منتظم ed.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أنا ___ فيلمًا جيدًا الأسبوع الماضي.",
+      "opts": [
+       "sees = يرى",
+       "seeing = أرى الآن",
+       "saw = رأيت/شاهدت",
+       "see = أرى"
+      ],
+      "a": 2,
+      "why": "ماضي see هو saw.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي ___ إلى المدرسة بالأتوبيس أمس.",
+      "opts": [
+       "went = ذهبت",
+       "goes = تذهب",
+       "go = يذهبون",
+       "going = ذاهبة الآن"
+      ],
+      "a": 0,
+      "why": "ماضي go هو went.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "4) Future — المستقبل will / going to",
+    "ex": "will + فعل من غير to: بنستخدمها لقرار سريع دلوقتي أو وعد أو توقع. going to + فعل: لخطة مقررينها من قبل. كلمات المستقبل: tomorrow بكرة، next week الأسبوع الجاي. النفي: will not = won't. خد بالك ما تقولش will to go، الصح will go.",
+    "eg": "I will help you. = أنا هساعدك (قرار دلوقتي).\nWe are going to study tonight. = إحنا هنذاكر الليلة (خطة).\nShe will travel tomorrow. = هي هتسافر بكرة.\nIt won't rain today. = مش هتمطر النهاردة.\nAre you going to apply for the job? = إنت هتقدم على الشغل؟",
+    "yt": "Ew1hZvAL3w0",
+    "qs": [
+     {
+      "q": "غدًا، نحن ___ درسًا جديدًا.",
+      "opts": [
+       "learn yesterday = خطأ زمن",
+       "learns = يتعلم",
+       "learned = تعلمنا ماضي",
+       "will learn = سوف نتعلم"
+      ],
+      "a": 3,
+      "why": "غدًا نستخدم will + فعل أساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "انظر للسحب! إنها ___ تمطر.",
+      "opts": [
+       "rain = تمطر (أساسي)",
+       "is going to = سوف (دليل حاضر)",
+       "will yesterday = خطأ",
+       "rains yesterday = خطأ"
+      ],
+      "a": 1,
+      "why": "دليل حاضر يعني going to.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أعتقد أن مصر ___ المباراة.",
+      "opts": [
+       "will win = سوف تفوز (توقع)",
+       "wins yesterday = خطأ",
+       "won tomorrow = خطأ",
+       "winning yesterday = خطأ"
+      ],
+      "a": 0,
+      "why": "الرأي والتوقع نستخدم will.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "معها تذكرة. هي ___ تسافر غدًا.",
+      "opts": [
+       "travel yesterday = خطأ",
+       "traveled tomorrow = خطأ",
+       "is going to = سوف (خطة جاهزة)",
+       "travels yesterday = خطأ"
+      ],
+      "a": 2,
+      "why": "خطة مقررة تعني going to.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "سوف أساعدك (صحيحة)",
+       "خطأ: helps بعد will",
+       "خطأ: helped بعد will",
+       "خطأ: helping بعد will"
+      ],
+      "a": 0,
+      "why": "بعد will الفعل الأساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ تأتي إلى الحفلة غدًا؟",
+      "opts": [
+       "Does = هل يفعل",
+       "Are = هل أنت",
+       "Will = هل سوف",
+       "Did = هل فعلت ماضي"
+      ],
+      "a": 2,
+      "why": "سؤال المستقبل: Will you + فعل؟",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "نحن ___ نزور جدنا الجمعة القادمة. (خطة)",
+      "opts": [
+       "visits yesterday = خطأ",
+       "visited tomorrow = خطأ",
+       "visit yesterday = خطأ",
+       "are going to = سوف (خطة)"
+      ],
+      "a": 3,
+      "why": "مستقبل مخطط يعني going to.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو يعد: \"أنا ___ أتصل بك الليلة.\"",
+      "opts": [
+       "calling yesterday = خطأ",
+       "will = سوف (وعد)",
+       "calls yesterday = خطأ",
+       "called tonight = خطأ"
+      ],
+      "a": 1,
+      "why": "الوعود نستخدم will.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "5) Questions & Negatives — الأسئلة والنفي",
+    "ex": "سؤال yes/no: بنبدأ بالفعل المساعد: Do/Does للمضارع، Did للماضي، Are/Is مع be، Can مع القدرة. كلمات السؤال: What إيه، Where فين، When إمتى، Why ليه، Who مين، How إزاي/كم. الترتيب: كلمة سؤال + مساعد + فاعل + فعل. النفي: don't/doesn't/didn't + فعل أصلي. الإجابة القصيرة: Yes, I do. / No, he doesn't.",
+    "eg": "Where do you live? = إنت ساكن فين؟\nWhat does she study? = هي بتدرس إيه؟\nWhy did you come late? = ليه جيت متأخر؟\nI don't understand. = أنا مش فاهم.\nIs he a manager? Yes, he is. = هل هو مدير؟ أيوه.",
+    "yt": "AZytMU2BzUg",
+    "qs": [
+     {
+      "q": "___ هي تحب القهوة؟",
+      "opts": [
+       "Does = هل (مفرد)",
+       "Do = هل (جمع)",
+       "Is likes = خطأ",
+       "Has like = خطأ"
+      ],
+      "a": 0,
+      "why": "سؤال she يبدأ Does + فعل أساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هم ___ يلعبون التنس. (نفي)",
+      "opts": [
+       "is = يكون",
+       "has = عنده",
+       "do not = لا يفعلون",
+       "does = للمفرد"
+      ],
+      "a": 2,
+      "why": "مع they النفي do not.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو ___ يذهب إلى المدرسة أمس. (نفي ماضي)",
+      "opts": [
+       "is = يكون",
+       "did not = لم يذهب",
+       "does = مضارع مفرد",
+       "do = مضارع جمع"
+      ],
+      "a": 1,
+      "why": "نفي الماضي did not + فعل أساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ ذهبت أمس؟",
+      "opts": [
+       "What time is = كم الساعة",
+       "Who does = من يفعل",
+       "How many is = كم عدد",
+       "Where = أين"
+      ],
+      "a": 3,
+      "why": "السؤال عن مكان Where.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر السؤال الصحيح:",
+      "opts": [
+       "خطأ: is مع work",
+       "هل أحمد يعمل هنا؟ (صحيح)",
+       "خطأ: works بعد does",
+       "خطأ: do مع مفرد"
+      ],
+      "a": 1,
+      "why": "بعد does الفعل يرجع لأساسه.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي ___ تحب الشاي. (نفي)",
+      "opts": [
+       "do = للجمع",
+       "is likes = خطأ",
+       "has = عندها",
+       "does not = لا تحب"
+      ],
+      "a": 3,
+      "why": "مع she النفي does not.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ اسمك؟",
+      "opts": [
+       "What = ما",
+       "Where does = أين يفعل",
+       "When is go = خطأ",
+       "Who does = من يفعل"
+      ],
+      "a": 0,
+      "why": "السؤال عن الاسم What.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "نحن لم ___ الفيلم.",
+      "opts": [
+       "watches = يشاهد",
+       "watching = نشاهد الآن",
+       "watch = نشاهد (أساسي بعد did not)",
+       "watched = شاهدنا ماضي"
+      ],
+      "a": 2,
+      "why": "بعد did not الفعل الأساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "6) Pronouns — الضمائر",
+    "ex": "ضمير الفاعل قبل الفعل: I, you, he, she, it, we, they. ضمير المفعول بعد الفعل أو حرف الجر: me, you, him, her, it, us, them. صفة الملكية قبل الاسم: my, your, his, her, its, our, their. وضمير الملكية لوحده من غير اسم بعده: mine, yours, his, hers, ours, theirs. الفرق المهم: This is my book / This book is mine.",
+    "eg": "I know him. = أنا أعرفه.\nShe helps us. = هي بتساعدنا.\nThis is my bag. = دي شنطتي.\nThat book is hers. = الكتاب ده بتاعها.\nThey gave the money to them. = هم ادّوا الفلوس ليهم.",
+    "yt": "05n_BmEGJx4",
+    "qs": [
+     {
+      "q": "هذا أحمد. ___ صديقي.",
+      "opts": [
+       "They = هم",
+       "He = هو",
+       "She = هي",
+       "It = لغير العاقل"
+      ],
+      "a": 1,
+      "why": "أحمد مذكر فنستخدم He.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "سارة معلمة. ___ طلابها يحبونها.",
+      "opts": [
+       "She = هي (فاعل)",
+       "Hers is = خطأ هنا",
+       "Him = إياه",
+       "Her = طلابها (ملكية)"
+      ],
+      "a": 3,
+      "why": "قبل الاسم نستخدم صفة الملكية her.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أعطيت الكتاب لـ___. (أحمد)",
+      "opts": [
+       "his = كتابه",
+       "her = لها",
+       "him = له/إياه (مفعول)",
+       "he = هو (فاعل)"
+      ],
+      "a": 2,
+      "why": "بعد حرف الجر ضمير مفعول him.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هذه الشنطة ___. (تخصني)",
+      "opts": [
+       "mine = لي/ملكي",
+       "my = شنطتي (قبل اسم)",
+       "me = إياي",
+       "I = أنا"
+      ],
+      "a": 0,
+      "why": "بلا اسم بعدها نستخدم mine.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ بيتهم كبير. (هم)",
+      "opts": [
+       "Them = إياهم",
+       "Theirs is = خطأ هنا",
+       "Their = بيتهم (قبل اسم)",
+       "They = هم فاعل"
+      ],
+      "a": 2,
+      "why": "قبل الاسم their.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "القطة جائعة. أعطِ ___ طعامًا.",
+      "opts": [
+       "it = إياها (للحيوان/الشيء)",
+       "its is = خطأ",
+       "they = هم",
+       "he is = هو يكون"
+      ],
+      "a": 0,
+      "why": "ضمير الحيوان/الشيء it.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "خطأ: our مفعول",
+       "هي تساعدنا كل يوم (صحيحة)",
+       "خطأ: we مفعول",
+       "خطأ: her فاعل"
+      ],
+      "a": 1,
+      "why": "فاعل she ومفعول us.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هل هذا القلم ___؟ (يخصك)",
+      "opts": [
+       "your = قلمك قبل اسم",
+       "you = أنت",
+       "yourself is = خطأ",
+       "yours = لك/ملكك"
+      ],
+      "a": 3,
+      "why": "yours تقف وحدها بلا اسم.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "7) Prepositions — حروف الجر in / on / at",
+    "ex": "at للوقت بالساعة والمكان المحدد: at 7 o'clock, at home, at university. on للأيام والتواريخ والسطح: on Monday, on the table. in للشهور والسنين والفترات الطويلة وجوه مكان: in January, in 2027, in Cairo, in the morning. استثناء تحفظه: at night بالليل. وحروف تانية مهمة: to إلى، from من، with مع، for عشان/لـ، about عن.",
+    "eg": "The lecture is at 9 o'clock. = المحاضرة الساعة 9.\nWe have English on Saturday. = عندنا إنجليزي يوم السبت.\nThe exam is in January. = الامتحان في يناير.\nThe book is on the desk. = الكتاب على المكتب.\nHe lives in Egypt. = هو عايش في مصر.",
+    "yt": "xwlaamKgK0s",
+    "qs": [
+     {
+      "q": "الاجتماع ___ يوم الاثنين.",
+      "opts": [
+       "at = في ساعة",
+       "to = إلى",
+       "on = في يوم محدد",
+       "in = في شهر/سنة"
+      ],
+      "a": 2,
+      "why": "الأيام نستخدم on.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي وُلدت ___ 2005.",
+      "opts": [
+       "in = في سنة",
+       "on = في يوم",
+       "at = في ساعة",
+       "by day = خطأ"
+      ],
+      "a": 0,
+      "why": "السنوات والشهور in.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الدرس يبدأ ___ الساعة 9.",
+      "opts": [
+       "in = في شهر",
+       "on = في يوم",
+       "to hour = خطأ",
+       "at = في ساعة محددة"
+      ],
+      "a": 3,
+      "why": "الساعات نستخدم at.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الكتاب ___ الترابيزة.",
+      "opts": [
+       "under of = خطأ",
+       "on = على سطح",
+       "in = داخل",
+       "at = وقت"
+      ],
+      "a": 1,
+      "why": "على سطح نستخدم on.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو يعيش ___ القاهرة.",
+      "opts": [
+       "on = على",
+       "at = ساعة",
+       "to live = ليعيش",
+       "in = في مدينة"
+      ],
+      "a": 3,
+      "why": "المدن والدول in.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "نذهب إلى الجامعة ___ الأتوبيس.",
+      "opts": [
+       "at bus = خطأ",
+       "by = بواسطة وسيلة نقل",
+       "in bus of = خطأ",
+       "on foot of = خطأ"
+      ],
+      "a": 1,
+      "why": "وسائل النقل by والمشي on foot استثناء.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الامتحان ___ يناير.",
+      "opts": [
+       "at = في ساعة",
+       "to month = خطأ",
+       "in = في شهر",
+       "on = في يوم"
+      ],
+      "a": 2,
+      "why": "الشهور in.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي جيدة ___ الإنجليزية.",
+      "opts": [
+       "at = جيد في (good at)",
+       "in of = خطأ",
+       "on of = خطأ",
+       "to of = خطأ"
+      ],
+      "a": 0,
+      "why": "تعبير ثابت good at.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "8) Adjectives & Adverbs — الصفة والحال",
+    "ex": "الصفة بتوصف اسم وبتيجي قبله أو بعد be: a good student / He is good. الحال بيوصف فعل وبيقول إزاي، وغالبًا آخره ly: He works carefully. خد بالك: good صفة وwell حال. وfast وhard بييجوا صفة وحال بنفس الشكل. الصفة ما بتتجمعش: good students مش goods students.",
+    "eg": "She is a clever student. = هي طالبة شاطرة.\nHe speaks English well. = هو بيتكلم إنجليزي كويس.\nThey work hard. = هم بيشتغلوا بجد.\nThis is an easy question. = ده سؤال سهل.\nPlease drive slowly. = من فضلك سوق بالراحة.",
+    "yt": "0HPKwhngB-U",
+    "qs": [
+     {
+      "q": "هي طالبة ___. (حريصة)",
+      "opts": [
+       "carefully = بحرص (حال)",
+       "care = يهتم/عناية",
+       "cares = يهتم",
+       "careful = حريصة (صفة)"
+      ],
+      "a": 3,
+      "why": "قبل الاسم نستخدم صفة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو يقود ___. (بحرص)",
+      "opts": [
+       "cares = يهتم",
+       "carefully = بحرص (حال يصف الفعل)",
+       "careful = حريص صفة",
+       "care = عناية"
+      ],
+      "a": 1,
+      "why": "بعد الفعل نستخدم حالًا بـly.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هذا كتاب ___. (مثير للاهتمام)",
+      "opts": [
+       "interesting = مثير للاهتمام (لشيء)",
+       "interested = مهتم (لشخص)",
+       "interestingly = بشكل مثير",
+       "interests = اهتمامات"
+      ],
+      "a": 0,
+      "why": "الأشياء interesting والأشخاص interested.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أنا ___ بإدارة الأعمال. (مهتم)",
+      "opts": [
+       "interestingly = بشكل مثير",
+       "interest = اهتمام اسم",
+       "interested = مهتم (شعور شخص)",
+       "interesting = مثير"
+      ],
+      "a": 2,
+      "why": "شعور الشخص interested in.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي تتكلم الإنجليزية ___. (جيدًا)",
+      "opts": [
+       "well = جيدًا (حال)",
+       "good = جيد صفة",
+       "better of = خطأ",
+       "best of = خطأ"
+      ],
+      "a": 0,
+      "why": "حال good هو well.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو عدّاء ___. (سريع)",
+      "opts": [
+       "fasts = يصوم",
+       "faster of = خطأ",
+       "fast = سريع (صفة وحال بنفس الشكل)",
+       "fastly = خطأ"
+      ],
+      "a": 2,
+      "why": "fast صفة وحال بنفس الشكل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "خطأ: quiet صفة بعد فعل",
+       "خطأ: sleep مع مفرد",
+       "خطأ: quietness اسم",
+       "الطفل ينام بهدوء (صحيحة)"
+      ],
+      "a": 3,
+      "why": "فعل + حال quietly.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اليوم يوم ___. (مشمس)",
+      "opts": [
+       "suns = شموس",
+       "sunny = مشمس صفة",
+       "sun = شمس اسم",
+       "sunnily = خطأ"
+      ],
+      "a": 1,
+      "why": "قبل الاسم صفة sunny.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "9) Comparatives & Superlatives — المقارنة والتفضيل",
+    "ex": "بنقارن بين اتنين بـ er + than للصفة القصيرة: taller than، وmore + صفة طويلة + than: more interesting than. وبنفضل واحد على الكل بـ the + est: the tallest، أو the most + صفة طويلة. شواذ تحفظها: good→better→the best، وbad→worse→the worst. ما تقولش more taller، واحدة بس تكفي.",
+    "eg": "Ahmed is taller than Omar. = أحمد أطول من عمر.\nEnglish is easier than maths. = الإنجليزي أسهل من الرياضة.\nThis is the most important lesson. = ده أهم درس.\nShe is the best student in class. = هي أحسن طالبة في الفصل.\nToday is hotter than yesterday. = النهاردة أحر من امبارح.",
+    "yt": "UeELMQcTXoY",
+    "qs": [
+     {
+      "q": "أحمد ___ من عمر. (أطول)",
+      "opts": [
+       "taller = أطول (مقارنة)",
+       "tallest = الأطول",
+       "more tall = خطأ",
+       "tall = طويل"
+      ],
+      "a": 0,
+      "why": "صفة قصيرة + er than.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هذا ___ كتاب في المكتبة. (الأكثر إثارة)",
+      "opts": [
+       "interestingest = خطأ",
+       "interestinger = خطأ",
+       "most interesting = الأكثر إثارة",
+       "more interesting = أكثر إثارة (مقارنة)"
+      ],
+      "a": 2,
+      "why": "الصفة الطويلة: the most.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "القاهرة ___ من الإسكندرية. (أكبر)",
+      "opts": [
+       "big = كبير",
+       "bigger = أكبر",
+       "biggest = الأكبر",
+       "more big = خطأ"
+      ],
+      "a": 1,
+      "why": "big تصبح bigger بتضعيف g.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هو ___ طالب في الفصل. (الأفضل)",
+      "opts": [
+       "better = أفضل مقارنة",
+       "goodest = خطأ",
+       "most good = خطأ",
+       "best = الأفضل"
+      ],
+      "a": 3,
+      "why": "good ثم better ثم best شاذة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الإنجليزية ___ من الفرنسية بالنسبة لي. (أسهل)",
+      "opts": [
+       "easy = سهل",
+       "easier = أسهل",
+       "easiest = الأسهل",
+       "more easy = خطأ"
+      ],
+      "a": 1,
+      "why": "easy تصبح easier.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اليوم ___ من أمس. (أحر)",
+      "opts": [
+       "hottest = الأحر",
+       "more hot = خطأ",
+       "hot = حار",
+       "hotter = أحر"
+      ],
+      "a": 3,
+      "why": "hot تصبح hotter بتضعيف t.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هي ___ من أختها. (أجمل)",
+      "opts": [
+       "more beautiful = أجمل مقارنة",
+       "beautifuler = خطأ",
+       "most beautiful = الأجمل",
+       "beautifulest = خطأ"
+      ],
+      "a": 0,
+      "why": "صفة طويلة مقارنة more...than.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "هذا التمرين ___ من الكل. (الأصعب)",
+      "opts": [
+       "difficulter = خطأ",
+       "difficultest = خطأ",
+       "most difficult = الأصعب",
+       "more difficult = أصعب مقارنة"
+      ],
+      "a": 2,
+      "why": "تفضيل الصفة الطويلة the most.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "10) Modal Verbs — can / must / should",
+    "ex": "can للقدرة أو الإذن: I can swim / Can I go? عكسها can't. must للإلزام القوي: You must study. mustn't معناها ممنوع تمامًا، ودي غير don't have to اللي معناها مش لازم. should للنصيحة: You should sleep early. القاعدة الذهبية: بعد أي modal الفعل من غير to ومن غير s: He can speak مش speaks ولا to speak.",
+    "eg": "I can speak a little English. = أنا أقدر أتكلم إنجليزي شوية.\nYou must wear your ID at university. = لازم تلبس الكارنيه في الجامعة.\nYou should revise every day. = المفروض تراجع كل يوم.\nStudents mustn't cheat in the exam. = ممنوع الطلبة يغشوا في الامتحان.\nCan you help me, please? = ممكن تساعدني من فضلك؟",
+    "yt": "LZ6LssnjUTc",
+    "qs": [
+     {
+      "q": "يجب أن ___ تقف عندما تكون الإشارة حمراء. (إلزام)",
+      "opts": [
+       "would = سوف/كان سي",
+       "must = يجب",
+       "can = تستطيع",
+       "may = قد/يجوز"
+      ],
+      "a": 1,
+      "why": "must إلزام قوي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ تستطيع السباحة؟ (قدرة)",
+      "opts": [
+       "Must to = خطأ",
+       "Should to = خطأ",
+       "May to = خطأ",
+       "Can = هل تستطيع"
+      ],
+      "a": 3,
+      "why": "can للقدرة وبعدها فعل أساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "ينبغي أن ___ تذاكر بجد لتنجح. (نصيحة)",
+      "opts": [
+       "can = تستطيع",
+       "may = قد",
+       "should = ينبغي (نصيحة)",
+       "must to = خطأ"
+      ],
+      "a": 2,
+      "why": "should للنصيحة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الطلاب ___ يستخدموا الهواتف في الامتحان. (منع)",
+      "opts": [
+       "must not = ممنوع/يجب ألا",
+       "must to = خطأ",
+       "can to = خطأ",
+       "should to = خطأ"
+      ],
+      "a": 0,
+      "why": "must not منع وليست عدم ضرورة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة:",
+      "opts": [
+       "خطأ: cans",
+       "خطأ: to بعد can",
+       "هو يستطيع تكلم الإنجليزية (صحيحة)",
+       "خطأ: speaks بعد can"
+      ],
+      "a": 2,
+      "why": "بعد الفعل المساعد فعل أساسي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "___ أدخل؟ (إذن مهذب)",
+      "opts": [
+       "May = هل يجوز لي",
+       "Must to = خطأ",
+       "Should to = خطأ",
+       "Can yesterday = خطأ"
+      ],
+      "a": 0,
+      "why": "May I طلب إذن مهذب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "تبدو متعبًا. ينبغي أن ___ ترتاح. (نصيحة)",
+      "opts": [
+       "may = قد",
+       "should = ينبغي",
+       "must to = خطأ",
+       "can = تستطيع"
+      ],
+      "a": 1,
+      "why": "النصيحة should.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "عندما كان عمري خمس سنوات، كنت ___ أقرأ. (قدرة ماضية)",
+      "opts": [
+       "can = أستطيع الآن",
+       "must = يجب",
+       "should = ينبغي",
+       "could = كنت أستطيع"
+      ],
+      "a": 3,
+      "why": "could قدرة في الماضي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "11) Business Vocabulary — كلمات إدارة الأعمال",
+    "ex": "كلمات هتقابلك في تخصصك وفي الامتحان: company شركة، manager مدير، employee موظف، customer عميل/زبون، product منتج، price سعر، market سوق، profit ربح، loss خسارة، cost تكلفة، sell يبيع، buy يشتري، job وظيفة، office مكتب، meeting اجتماع. احفظ كل كلمة في جملة قصيرة، مش لوحدها، كده هتثبت أسرع.",
+    "eg": "The company sells good products. = الشركة بتبيع منتجات كويسة.\nOur manager has a meeting today. = مديرنا عنده اجتماع النهاردة.\nThe customer pays the price. = العميل بيدفع السعر.\nThe profit is high this year. = الربح عالي السنة دي.\nShe works as an employee in a bank. = هي بتشتغل موظفة في بنك.",
+    "yt": "SiewlQTTgLU",
+    "qs": [
+     {
+      "q": "الشخص الذي يشتري سلعًا أو خدمات من شركة هو:",
+      "opts": [
+       "employee = موظف",
+       "owner = مالك",
+       "customer = عميل/زبون",
+       "manager = مدير"
+      ],
+      "a": 2,
+      "why": "العميل يشتري والموظف يعمل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الفلوس التي تكسبها الشركة من البيع تسمى:",
+      "opts": [
+       "revenue = إيراد",
+       "expense = مصروف",
+       "salary = مرتب",
+       "rent = إيجار"
+      ],
+      "a": 0,
+      "why": "الإيراد ناقص المصروفات يساوي الربح.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "رئيس الشركة غالبًا يسمى:",
+      "opts": [
+       "customer = عميل",
+       "trainee = متدرب",
+       "cashier = كاشير",
+       "CEO = الرئيس التنفيذي"
+      ],
+      "a": 3,
+      "why": "الرئيس التنفيذي يقود الشركة كلها.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "القسم الذي يبيع المنتجات ويعلن عنها هو:",
+      "opts": [
+       "الإنتاج فقط",
+       "قسم التسويق Marketing",
+       "قسم المحاسبة",
+       "الموارد البشرية"
+      ],
+      "a": 1,
+      "why": "التسويق يروّج ويبيع.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "الفلوس المدفوعة للموظف كل شهر هي:",
+      "opts": [
+       "price = سعر",
+       "profit = ربح",
+       "discount = خصم",
+       "salary = مرتب شهري"
+      ],
+      "a": 3,
+      "why": "المرتب شهري والأجر غالبًا بالساعة/الأسبوع.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أن ___ يعني شراء سلع من دولة أخرى.",
+      "opts": [
+       "employ = يوظّف",
+       "import = يستورد",
+       "export = يصدّر",
+       "produce = ينتج"
+      ],
+      "a": 1,
+      "why": "الاستيراد دخول والتصدير خروج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اجتماع رسمي لاختيار موظف جديد هو ___ وظيفة.",
+      "opts": [
+       "invoice = فاتورة",
+       "meeting room = غرفة اجتماعات",
+       "interview = مقابلة",
+       "contract = عقد"
+      ],
+      "a": 2,
+      "why": "مقابلة العمل تختار المرشحين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "إذا كان الإيراد 100,000 والمصروفات 70,000 فالربح:",
+      "opts": [
+       "30,000",
+       "170,000",
+       "70,000",
+       "100,000"
+      ],
+      "a": 0,
+      "why": "100,000 − 70,000 = 30,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   },
+   {
+    "t": "12) Reading & Writing — القراءة وكتابة جملة وبراجراف",
+    "ex": "في قطعة القراءة: اقرأ الأسئلة الأول، وبعدين دور على الكلمات المفتاحية في القطعة، وما تترجمش كل كلمة. الفكرة الرئيسية غالبًا في أول جملة. في الكتابة: الجملة الصحيحة = فاعل + فعل + تكملة، وتبدأ بحرف كبير وتنتهي بنقطة. البراجراف: جملة موضوعية في الأول، وبعدها 3-4 جمل تفاصيل، وجملة ختامية. استخدم روابط سهلة: and, but, because, also, first, then, finally.",
+    "eg": "First, I get up early. Then, I go to university. = الأول بصحى بدري، وبعدين بروح الجامعة.\nI study business because I want a good job. = بدرس إدارة أعمال عشان عاوز شغل كويس.\nMy university is big and modern. = جامعتي كبيرة وحديثة.\nIn conclusion, English is very important. = في الختام، الإنجليزي مهم جدًا.\nRead the questions first. = اقرأ الأسئلة الأول.",
+    "yt": "0IFDuhdB2Hk",
+    "qs": [
+     {
+      "q": "اقرأ: \"عمر يعمل في بنك. يبدأ 8 وينتهي 3.\" متى ينتهي عمر من العمل؟",
+      "opts": [
+       "الساعة 8",
+       "في بنك",
+       "كل يوم",
+       "الساعة 3"
+      ],
+      "a": 3,
+      "why": "النص يقول ينتهي 3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اقرأ: \"سارة مديرة. عندها عشرة موظفين.\" كم موظفًا عند سارة؟",
+      "opts": [
+       "مديرة",
+       "عشرة Ten",
+       "واحد",
+       "سارة"
+      ],
+      "a": 1,
+      "why": "تفصيلة مباشرة من النص: عشرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر أفضل جملة رئيسية لفقرة عن الطعام الصحي:",
+      "opts": [
+       "الطعام الصحي يساعد أجسامنا تبقى قوية",
+       "أنا أحب البيتزا",
+       "الطعام في المحلات",
+       "أمس تناولت الغداء"
+      ],
+      "a": 0,
+      "why": "الجملة الرئيسية تعرض الفكرة العامة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر الجملة الصحيحة الترقيم:",
+      "opts": [
+       "خطأ: فاصلة",
+       "خطأ: حرف صغير",
+       "أين تعيش؟ (صحيحة)",
+       "خطأ: نقطة مع سؤال"
+      ],
+      "a": 2,
+      "why": "السؤال يبدأ كبيرًا وينتهي بـ؟",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اقرأ: \"الشركة تبيع هواتف وكمبيوترات.\" ماذا تبيع الشركة؟",
+      "opts": [
+       "هواتف وكمبيوترات",
+       "سيارات",
+       "طعام",
+       "ملابس"
+      ],
+      "a": 0,
+      "why": "الإجابة مذكورة مباشرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "أي كلمة ربط للإضافة؟",
+      "opts": [
+       "Because = لأن",
+       "Yesterday = أمس",
+       "Also = أيضًا",
+       "But = لكن"
+      ],
+      "a": 2,
+      "why": "also تضيف وbut تقابل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اختر أفضل جملة ختامية لإيميل لمعلم:",
+      "opts": [
+       "مع السلامة!!! (غير رسمي)",
+       "أراك يا رجل (غير رسمي)",
+       "حسنًا (مقتضب)",
+       "شكرًا لمساعدتك. أطيب التحيات، نور"
+      ],
+      "a": 3,
+      "why": "الإيميل الرسمي شكر مهذب وتحية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     },
+     {
+      "q": "اقرأ: \"ذاكر علي بجد، لذلك نجح في الامتحان.\" لماذا نجح علي؟",
+      "opts": [
+       "لأنه تأخر",
+       "لأنه ذاكر بجد",
+       "لأنه نام",
+       "لأن الامتحان أُلغي"
+      ],
+      "a": 1,
+      "why": "so للنتيجة والسبب المذاكرة بجد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: English 1 (GNR1101) A2 general/business English grammar & vocabulary as in lesson outline; no verifiable Badr/Egyptian-university English 1 past paper text found public"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2260 @@
+[
+ {
+  "id": "accounting",
+  "name": "مبادئ المحاسبة ١ — Principles of Accounting 1",
+  "icon": "🧮",
+  "color": "#2563eb",
+  "desc": "من الصفر: المدين والدائن والمعادلة والقيود لحد القوائم المالية والإقفال. امتحانها كان ٢٧ ديسمبر ٢٠٢٦ — دي مراجعة تثبيت وبناء أساس للترم اللي جاي.",
+  "lessons": [
+   {
+    "t": "١) يعني إيه محاسبة؟ What is Accounting?",
+    "ex": "المحاسبة Accounting هي لغة الفلوس بتاعة أي شركة: بنسجّل Recording كل عملية مالية Transaction حصلت (بيع، شراء، دفع)، وبعدين نرتّبها Classify، ونلخّصها Summarize في تقارير اسمها القوائم المالية Financial Statements، عشان صاحب الشركة والبنك والمستثمر يعرفوا: كسبنا ولا خسرنا؟ والشركة واقفة على رجليها ولا لأ؟ خد بالك: المحاسبة بتسجّل بس اللي ليه قيمة بالفلوس، يعني شهرة المحل لوحدها من غير رقم ما تتسجلش. وكمان الشركة منفصلة عن صاحبها (مبدأ الشخصية المعنوية Separate Entity): فلوسك الشخصية مش فلوس الشركة.",
+    "eg": "مثال: نور فتح كافيه. اشترى ماكينة قهوة بـ20,000 جنيه ودفع إيجار 5,000 وباع بـ8,000. المحاسب يسجّل التلات عمليات، وبعدين يلخّصهم: إيراد Revenue = 8,000 ومصروف إيجار Rent Expense = 5,000، فيبان الربح المبدئي 3,000 قبل باقي المصاريف.",
+    "yt": "24Y02h_Ep5A",
+    "qs": [
+     {
+      "q": "المحاسبة Accounting تُعرَّف بأنها:",
+      "opts": [
+       "نظام يسجّل ويبوّب ويلخّص العمليات المالية",
+       "نظام لتعيين الموظفين",
+       "طريقة للإعلان عن المنتجات",
+       "طريقة لتصنيع السلع"
+      ],
+      "a": 0,
+      "why": "المحاسبة تسجيل وتبويب وتلخيص وتفسير للمعلومات المالية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "مسك الدفاتر والمحاسبة شيء واحد تمامًا",
+       "المحاسبة تسجّل العمليات النقدية فقط",
+       "المحاسبة المالية تخدم أساسًا مستخدمين خارجيين مثل المستثمرين والبنوك",
+       "المعلومات المحاسبية يستخدمها المالك فقط"
+      ],
+      "a": 2,
+      "why": "المحاسبة المالية تقاريرها لمستخدمين خارجيين، ومسك الدفاتر هو جزء التسجيل فقط.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "فرض الوحدة الاقتصادية Business Entity يعني:",
+      "opts": [
+       "المنشأة ستغلق بعد سنة",
+       "المنشأة منفصلة عن مالكها محاسبيًا",
+       "فلوس المالك والمنشأة مخلوطة",
+       "الشركات الكبيرة فقط تمسك حسابات"
+      ],
+      "a": 1,
+      "why": "العمليات الشخصية للمالك لا تُسجَّل في دفاتر المنشأة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "من من الآتي مستخدم داخلي للمعلومات المحاسبية؟",
+      "opts": [
+       "بنك يُقرض الشركة",
+       "مستثمر محتمل",
+       "مصلحة الضرائب",
+       "مدير الشركة"
+      ],
+      "a": 3,
+      "why": "المديرون داخل المنشأة مستخدمون داخليون.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "في أساس الاستحقاق Accrual تُسجَّل الإيرادات عندما:",
+      "opts": [
+       "تُصنَّع البضاعة",
+       "تُكتسب حتى لو لم يُستلم النقد بعد",
+       "يُستلم النقد فقط",
+       "يسحب المالك فلوس"
+      ],
+      "a": 1,
+      "why": "أساس الاستحقاق يسجّل الإيراد عند اكتسابه لا عند قبض النقد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "صح أم خطأ: مبدأ الاعتراف بالإيراد يقضي بالاعتراف بالإيراد في الفترة التي يُستلم فيها النقد.",
+      "opts": [
+       "صح",
+       "صح لشركات الخدمات فقط",
+       "لا يمكن التحديد",
+       "خطأ — يُعترف بالإيراد عند اكتسابه"
+      ],
+      "a": 3,
+      "why": "في أساس الاستحقاق يُعترف بالإيراد عند اكتسابه لا عند القبض.",
+      "src": "past",
+      "srcNote": "Cairo Univ. Faculty of Commerce, English Section, Financial Accounting final 27/12/2017 (statement verbatim)"
+     },
+     {
+      "q": "اشترت منشأة معدات بـ50,000 جنيه وقيمتها السوقية 60,000، وسُجّلت بـ50,000 بسبب:",
+      "opts": [
+       "مبدأ التكلفة التاريخية Historical Cost",
+       "مبدأ المقابلة Matching",
+       "فرض الاستمرارية Going Concern",
+       "مفهوم الأهمية النسبية Materiality"
+      ],
+      "a": 0,
+      "why": "الأصول تُسجَّل بتكلفة شرائها.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "ما الترتيب الصحيح للدورة المحاسبية Accounting Cycle؟",
+      "opts": [
+       "القوائم ← الأستاذ ← اليومية ← ميزان المراجعة",
+       "الأستاذ ← القوائم ← اليومية ← ميزان المراجعة",
+       "اليومية ← الأستاذ ← ميزان المراجعة ← القوائم المالية",
+       "ميزان المراجعة ← اليومية ← الأستاذ ← القوائم"
+      ],
+      "a": 2,
+      "why": "العمليات تُقيَّد باليومية ثم تُرحَّل للأستاذ ثم ميزان المراجعة ثم القوائم.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٢) المدين والدائن Debit & Credit — القاعدة الذهبية",
+    "ex": "دي أهم قاعدة في المحاسبة كلها. كل حساب Account ليه جانبين: مدين Debit (اختصاره Dr) ودائن Credit (اختصاره Cr). الحسابات خمس أنواع: أصول Assets، خصوم Liabilities، حقوق ملكية Equity، إيرادات Revenue، مصروفات Expenses. احفظ الجملة دي: الأصول والمصروفات بتزيد بالمدين وتقل بالدائن. والخصوم وحقوق الملكية والإيرادات بتزيد بالدائن وتقل بالمدين. المدين مش معناه وحش والدائن مش معناه حلو؛ دول بس اسمين لجانبين. وكل عملية ليها طرف مدين وطرف دائن بنفس المبلغ (القيد المزدوج Double Entry).",
+    "eg": "مثال: اشترينا بضاعة نقدًا بـ10,000. البضاعة/المخزون Inventory أصل زاد يبقى مدين 10,000، والنقدية Cash أصل قلّت تبقى دائن 10,000. المدين = الدائن، القيد متوازن.",
+    "yt": "JniuinEVFtw",
+    "qs": [
+     {
+      "q": "عند تسجيل عملية مالية بدفتر اليومية بنظام القيد المزدوج:",
+      "opts": [
+       "المدين أكبر من الدائن",
+       "يجب أن تتساوى قيمة الطرف المدين مع الطرف الدائن",
+       "يجب أن يتساوى عدد حسابات المدين والدائن",
+       "يتأثر حسابان فقط من دفتر الأستاذ"
+      ],
+      "a": 1,
+      "why": "القيد المزدوج يشترط تساوي القيم لا عدد الحسابات.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "الأصول Assets رصيدها الطبيعي ______ وتزيد في الجانب ______.",
+      "opts": [
+       "دائن / دائن",
+       "مدين / دائن",
+       "دائن / مدين",
+       "مدين / مدين"
+      ],
+      "a": 3,
+      "why": "الأصول والمصروفات تزيد بالمدين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "الالتزامات Liabilities وحقوق الملكية Equity تزيد في جانب:",
+      "opts": [
+       "الأيسر للنقد فقط",
+       "لا هذا ولا ذاك",
+       "الدائن Credit",
+       "المدين Debit"
+      ],
+      "a": 2,
+      "why": "الالتزامات وحقوق الملكية والإيرادات تزيد بالدائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "استثمر المالك 100,000 جنيه نقدًا في المنشأة. القيد هو:",
+      "opts": [
+       "من ح/ النقدية 100,000 إلى ح/ رأس المال 100,000",
+       "من ح/ رأس المال إلى ح/ النقدية",
+       "من ح/ النقدية إلى ح/ الإيرادات",
+       "من ح/ المسحوبات إلى ح/ النقدية"
+      ],
+      "a": 0,
+      "why": "النقدية أصل يزيد مدينًا ورأس المال يزيد دائنًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "دفع إيجار 4,000 جنيه نقدًا يُقيَّد:",
+      "opts": [
+       "من ح/ مصروف الإيجار إلى ح/ رأس المال",
+       "من ح/ رأس المال إلى ح/ النقدية",
+       "من ح/ مصروف الإيجار 4,000 إلى ح/ النقدية 4,000",
+       "من ح/ النقدية إلى ح/ مصروف الإيجار"
+      ],
+      "a": 2,
+      "why": "المصروف يزيد مدينًا والنقدية تنقص دائنة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي حساب رصيده الطبيعي دائن؟",
+      "opts": [
+       "الدائنون Accounts Payable",
+       "النقدية Cash",
+       "المعدات Equipment",
+       "مصروف الإيجار Rent Expense"
+      ],
+      "a": 0,
+      "why": "الدائنون التزامات رصيدها دائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "شراء معدات على الحساب بـ30,000 جنيه:",
+      "opts": [
+       "من ح/ النقدية إلى ح/ المعدات",
+       "من ح/ المعدات 30,000 إلى ح/ الدائنين 30,000",
+       "من ح/ الدائنين إلى ح/ المعدات",
+       "من ح/ المعدات إلى ح/ النقدية"
+      ],
+      "a": 1,
+      "why": "الأصل يزيد مدينًا والالتزام يزيد دائنًا ولا نقد مدفوع.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "سحب المالك 2,000 جنيه لاستعماله الشخصي، ويُجعل حساب المسحوبات مدينًا لأن:",
+      "opts": [
+       "المسحوبات مصروف على المنشأة",
+       "المسحوبات التزام",
+       "النقدية تزيد",
+       "المسحوبات تنقص حقوق الملكية"
+      ],
+      "a": 3,
+      "why": "المسحوبات حساب مقابل لحقوق الملكية وليست مصروفًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٣) المعادلة المحاسبية Accounting Equation",
+    "ex": "المعادلة اللي المحاسبة كلها قائمة عليها: الأصول Assets = الخصوم Liabilities + حقوق الملكية Equity. الأصول هي اللي الشركة تملكه (نقدية Cash، مخزون Inventory، معدات Equipment، عملاء). الخصوم هي اللي عليها للناس (موردين Suppliers، قرض Loan). حقوق الملكية هي حق صاحب الشركة، وبتتكون من رأس المال Capital + الربح − المسحوبات Drawings. الفكرة ببساطة: كل حاجة الشركة تملكها جت من مصدرين بس: يا من صاحبها يا من ديون على الناس. والمعادلة لازم تفضل متوازنة بعد كل عملية.",
+    "eg": "مثال: شركة أصولها 300,000 وخصومها 120,000. يبقى حقوق الملكية = 300,000 − 120,000 = 180,000. ولو اقترضت 50,000 من البنك: النقدية (أصل) تزيد 50,000 والقرض (خصم) يزيد 50,000، والمعادلة لسه متوازنة: 350,000 = 170,000 + 180,000.",
+    "yt": "7Y9BcCdE7To",
+    "qs": [
+     {
+      "q": "يمكن صياغة معادلة الميزانية بالشكل التالي:",
+      "opts": [
+       "الأصول + حقوق الملكية = الالتزامات",
+       "حقوق الملكية = الأصول + الالتزامات",
+       "الأصول = الالتزامات + حقوق الملكية",
+       "الأصول + الالتزامات = حقوق الملكية"
+      ],
+      "a": 2,
+      "why": "الأصول مموّلة من الالتزامات وحقوق الملكية.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "إذا كانت الأصول 250,000 والالتزامات 90,000 فحقوق الملكية تساوي:",
+      "opts": [
+       "160,000 جنيه",
+       "340,000 جنيه",
+       "90,000 جنيه",
+       "250,000 جنيه"
+      ],
+      "a": 0,
+      "why": "حقوق الملكية = الأصول − الالتزامات = 160,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "إذا كانت حقوق الملكية 120,000 والالتزامات 80,000 فإجمالي الأصول:",
+      "opts": [
+       "40,000 جنيه",
+       "120,000 جنيه",
+       "80,000 جنيه",
+       "200,000 جنيه"
+      ],
+      "a": 3,
+      "why": "الأصول = 120,000 + 80,000 = 200,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "شراء معدات نقدًا بـ20,000 جنيه يؤدي إلى:",
+      "opts": [
+       "زيادة الالتزامات 20,000",
+       "بقاء إجمالي الأصول دون تغيير",
+       "زيادة الأصول 20,000",
+       "نقص حقوق الملكية 20,000"
+      ],
+      "a": 1,
+      "why": "النقدية تنقص والمعدات تزيد بنفس المبلغ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "تحقيق إيراد 15,000 جنيه على الحساب يؤدي إلى:",
+      "opts": [
+       "زيادة الالتزامات",
+       "نقص الأصول",
+       "نقص حقوق الملكية",
+       "زيادة الأصول وزيادة حقوق الملكية"
+      ],
+      "a": 3,
+      "why": "المدينون يزيدون والإيراد يزيد حقوق الملكية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "سداد 6,000 جنيه نقدًا لأحد الدائنين يؤدي إلى:",
+      "opts": [
+       "نقص حقوق الملكية فقط",
+       "نقص الأصول ونقص الالتزامات",
+       "زيادة الأصول",
+       "زيادة حقوق الملكية"
+      ],
+      "a": 1,
+      "why": "النقدية والدائنون ينقصان وحقوق الملكية ثابتة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "حقوق ملكية أول المدة 100,000 وصافي ربح 25,000 ومسحوبات 10,000 واستثمار إضافي 5,000. حقوق ملكية آخر المدة =",
+      "opts": [
+       "115,000 جنيه",
+       "140,000 جنيه",
+       "120,000 جنيه",
+       "130,000 جنيه"
+      ],
+      "a": 2,
+      "why": "100,000 + 25,000 − 10,000 + 5,000 = 120,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي عملية تزيد الأصول والالتزامات معًا؟",
+      "opts": [
+       "شراء مستلزمات على الحساب",
+       "دفع إيجار نقدًا",
+       "استثمار المالك نقدًا",
+       "التحصيل من عميل"
+      ],
+      "a": 0,
+      "why": "المستلزمات أصل والدائنون التزام وكلاهما يزيد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٤) قيود اليومية Journal Entries",
+    "ex": "دفتر اليومية Journal هو أول مكان العملية بتتسجل فيه، بالترتيب الزمني يوم بيوم. كل تسجيلة اسمها قيد Entry وبتتكتب: من حـ/ الحساب المدين، إلى حـ/ الحساب الدائن، وتحتها شرح صغير. قبل ما تكتب أي قيد اسأل ٤ أسئلة: إيه الحسابات اللي اتأثرت؟ كل حساب نوعه إيه؟ زاد ولا قل؟ يبقى مدين ولا دائن؟ لو القيد فيه أكتر من حسابين يبقى قيد مركّب Compound Entry، وبرضه مجموع المدين = مجموع الدائن. كلمات هتقابلك: على الحساب/بالآجل On Account يعني لسه ما اتدفعش، ونقدًا Cash يعني اتدفع فورًا.",
+    "eg": "مثال: ١ يناير: المالك حط 100,000 نقدًا رأس مال. القيد: من حـ/ النقدية Cash مدين 100,000 — إلى حـ/ رأس المال Capital دائن 100,000. وبعدها اشترينا بضاعة على الحساب بـ30,000: من حـ/ المشتريات Purchases مدين 30,000 — إلى حـ/ الموردين Suppliers دائن 30,000.",
+    "yt": "RX0f6Scr3ds",
+    "qs": [
+     {
+      "q": "عندما يحتوي قيد اليومية على ثلاث حسابات أو أكثر فإنه يسمى:",
+      "opts": [
+       "قيد بسيط Simple",
+       "قيد ثلاثي فقط",
+       "قيد إقفال Closing",
+       "قيد مركب Compound"
+      ],
+      "a": 3,
+      "why": "القيد المركب فيه أكثر من مدين أو دائن.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "دفتر اليومية يُعرف بأنه دفتر:",
+      "opts": [
+       "المركز المالي",
+       "القيد الأصلي Original Entry",
+       "القيد النهائي",
+       "ميزان المراجعة"
+      ],
+      "a": 1,
+      "why": "العمليات تُسجَّل أولًا في اليومية بترتيب التاريخ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "تقديم خدمات بـ8,000 جنيه على الحساب. القيد:",
+      "opts": [
+       "من ح/ المدينين 8,000 إلى ح/ إيراد الخدمات 8,000",
+       "من ح/ النقدية إلى ح/ الإيراد",
+       "من ح/ الإيراد إلى ح/ المدينين",
+       "من ح/ المدينين إلى ح/ النقدية"
+      ],
+      "a": 0,
+      "why": "الإيراد اكتُسب والأصل المستلم هو المدينون.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "استلام 8,000 جنيه نقدًا من عميل مدين للمنشأة:",
+      "opts": [
+       "من ح/ المدينين إلى ح/ النقدية",
+       "من ح/ الإيراد إلى ح/ النقدية",
+       "من ح/ النقدية 8,000 إلى ح/ المدينين 8,000",
+       "من ح/ النقدية إلى ح/ إيراد الخدمات"
+      ],
+      "a": 2,
+      "why": "الإيراد سُجّل سابقًا والآن أصل يحل محل أصل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "دفع مرتبات 12,000 جنيه بشيك:",
+      "opts": [
+       "من ح/ مصروف المرتبات 12,000 إلى ح/ البنك 12,000",
+       "من ح/ البنك إلى ح/ مصروف المرتبات",
+       "من ح/ مرتبات مستحقة إلى ح/ النقدية فقط",
+       "من ح/ رأس المال إلى ح/ البنك"
+      ],
+      "a": 0,
+      "why": "المصروف مدين والبنك دائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "شراء سيارة بـ90,000: دُفع 30,000 نقدًا والباقي على الحساب. الدائن لحساب الدائنين:",
+      "opts": [
+       "30,000 جنيه",
+       "120,000 جنيه",
+       "60,000 جنيه",
+       "90,000 جنيه"
+      ],
+      "a": 2,
+      "why": "90,000 − 30,000 = 60,000 مستحق، وهو قيد مركب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة عن قيود اليومية؟",
+      "opts": [
+       "القيود بترتيب الحسابات لا التاريخ",
+       "لا تُكتب شروح أبدًا",
+       "العمليات النقدية فقط تُقيَّد",
+       "كل قيد يجب أن يتساوى مدينه ودائنه"
+      ],
+      "a": 3,
+      "why": "تساوي المدين والدائن هو قاعدة القيد المزدوج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "استلام نقد مقدمًا من عميل عن خدمات لم تُؤدَّ بعد: يُجعل دائنًا حساب:",
+      "opts": [
+       "رأس المال",
+       "إيراد مقدم Unearned Revenue (التزام)",
+       "إيراد الخدمات",
+       "النقدية"
+      ],
+      "a": 1,
+      "why": "المنشأة مدينة بالخدمة فهو التزام حتى يُكتسب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٥) دفتر الأستاذ Ledger والترحيل Posting",
+    "ex": "بعد اليومية بنرحّل Posting كل قيد لدفتر الأستاذ General Ledger: كل حساب ليه صفحة لوحده بتجمع كل حركاته. يعني اليومية مرتبة بالتاريخ، والأستاذ مرتب بالحساب. الترحيل بسيط: المبلغ المدين في القيد يروح الجانب المدين في حسابه، والدائن يروح الجانب الدائن، ونكتب في البيان اسم الحساب التاني. في آخر الفترة بنرصّد كل حساب: الرصيد Balance = الفرق بين مجموع المدين ومجموع الدائن، وجانبه هو الجانب الأكبر. شكل الحساب المشهور اسمه T-Account عشان شبه حرف T.",
+    "eg": "مثال: حساب النقدية: دخلها مدين 100,000 (رأس مال) وخرج منها دائن 20,000 (إيجار) و30,000 (بضاعة). الرصيد = 100,000 − 50,000 = 50,000 مدين. يعني فاضل في الخزنة 50,000.",
+    "yt": "ikhMqTmGf-Y",
+    "qs": [
+     {
+      "q": "الترحيل Posting يعني:",
+      "opts": [
+       "نقل قيود اليومية إلى حسابات دفتر الأستاذ",
+       "إعداد القوائم المالية",
+       "إقفال حسابات الإيرادات",
+       "عدّ النقدية"
+      ],
+      "a": 0,
+      "why": "الترحيل ينقل المبالغ من اليومية إلى الأستاذ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "حساب T يوضح:",
+      "opts": [
+       "الأصول يمينًا دائمًا",
+       "الإيرادات يسارًا",
+       "المدين يسارًا والدائن يمينًا",
+       "الرصيد النهائي فقط"
+      ],
+      "a": 2,
+      "why": "الجانب الأيسر مدين والأيمن دائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "حساب النقدية: مدين 50,000 و20,000 ودائن 30,000. الرصيد:",
+      "opts": [
+       "10,000 دائن",
+       "40,000 مدين",
+       "100,000 مدين",
+       "40,000 دائن"
+      ],
+      "a": 1,
+      "why": "(50,000+20,000) − 30,000 = 40,000 مدين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "الدائنون: رصيد أول دائن 10,000 وشراء على الحساب 25,000 وسداد 18,000. رصيد آخر المدة:",
+      "opts": [
+       "53,000 دائن",
+       "7,000 مدين",
+       "17,000 مدين",
+       "17,000 دائن"
+      ],
+      "a": 3,
+      "why": "10,000 + 25,000 − 18,000 = 17,000 دائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "دليل الحسابات Chart of Accounts هو:",
+      "opts": [
+       "قائمة الدخل",
+       "قائمة بكل حسابات المنشأة وأرقامها",
+       "ميزان المراجعة",
+       "كشف حساب البنك"
+      ],
+      "a": 1,
+      "why": "لكل حساب في الأستاذ رقم في الدليل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "اليومية تحتوي أرصدة الحسابات",
+       "الترحيل قبل القيد باليومية",
+       "حسابات T تغني عن ميزان المراجعة",
+       "دفتر الأستاذ يحتوي كل الحسابات وأرصدتها"
+      ],
+      "a": 3,
+      "why": "الأستاذ دفتر القيد النهائي وفيه رصيد كل حساب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "حساب إيراد الخدمات دائن 40,000 ومدين 2,000 (تصحيح). رصيده:",
+      "opts": [
+       "38,000 دائن",
+       "42,000 دائن",
+       "38,000 مدين",
+       "2,000 دائن"
+      ],
+      "a": 0,
+      "why": "40,000 − 2,000 = 38,000 دائن وهو الجانب الطبيعي للإيراد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "إذا نُسي ترحيل مبلغ مدين 5,000 إلى حساب النقدية فإن:",
+      "opts": [
+       "رصيد النقدية سيكون أكبر من الحقيقة",
+       "لا يتغير شيء",
+       "مدين ميزان المراجعة أقل من دائنه بـ5,000",
+       "ميزان المراجعة سيتوازن"
+      ],
+      "a": 2,
+      "why": "نسيان ترحيل مدين يخل بتوازن الميزان بنفس المبلغ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٦) ميزان المراجعة Trial Balance",
+    "ex": "ميزان المراجعة Trial Balance هو جدول بيجمع أرصدة كل الحسابات من الأستاذ في مكان واحد: الرصيد المدين في عمود المدين والدائن في عمود الدائن، ولازم مجموع العمودين يتساوى. لو ما اتساووش يبقى فيه غلطة (حساب ناقص أو ترحيل غلط أو جمع غلط). خد بالك من فخ الامتحان: توازن الميزان مش معناه مفيش أخطاء خالص؛ لو نسينا نسجل عملية بالكامل، أو سجلناها في حساب غلط بنفس المبلغ، الميزان هيتوازن برضه والغلطة مش هتبان.",
+    "eg": "مثال: نقدية 50,000 مدين، مشتريات 30,000 مدين، إيجار 20,000 مدين (المجموع 100,000) — رأس مال 100,000 دائن. المدين = الدائن = 100,000، الميزان متوازن.",
+    "yt": "0bVEOcNRUjU",
+    "qs": [
+     {
+      "q": "يتم إعداد القوائم المالية من:",
+      "opts": [
+       "الفواتير فقط",
+       "ميزان المراجعة Trial Balance",
+       "دفتر اليومية مباشرة",
+       "دفتر النقدية فقط"
+      ],
+      "a": 1,
+      "why": "ميزان المراجعة يعرض أرصدة الأستاذ المستخدمة في القوائم.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "ميزان المراجعة يثبت أن:",
+      "opts": [
+       "لا توجد أخطاء إطلاقًا",
+       "صافي الربح صحيح",
+       "كل العمليات سُجّلت",
+       "إجمالي المدين يساوي إجمالي الدائن"
+      ],
+      "a": 3,
+      "why": "يتحقق من التساوي فقط، وقد توجد أخطاء حذف أو حساب خاطئ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي خطأ لا يكشفه ميزان المراجعة؟",
+      "opts": [
+       "حذف أحد طرفي القيد",
+       "جمع عمود المدين خطأ",
+       "تسجيل عملية في حساب خاطئ بالمبلغ الصحيح",
+       "ترحيل المدين دائنًا"
+      ],
+      "a": 2,
+      "why": "تساوي المدين والدائن يبقى رغم الحساب الخاطئ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "ميزان مراجعة: مدين 180,000 ودائن 175,000. الفرق:",
+      "opts": [
+       "5,000 — يوجد خطأ",
+       "صفر، متوازن",
+       "355,000",
+       "5,000 صافي ربح"
+      ],
+      "a": 0,
+      "why": "الفرق 5,000 يعني وجود خطأ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي حسابات تظهر في ميزان المراجعة؟",
+      "opts": [
+       "الإيرادات والمصروفات فقط",
+       "الحسابات المدينة فقط",
+       "كل حسابات الأستاذ ذات الأرصدة",
+       "حسابات الأصول فقط"
+      ],
+      "a": 2,
+      "why": "كل رصيد حساب يُدرج مدينًا كان أو دائنًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "صح أم خطأ: قيود التسوية غير ضرورية إذا تساوى عمودا المدين والدائن في ميزان المراجعة.",
+      "opts": [
+       "خطأ — التسويات لازمة للمستحقات والمقدمات",
+       "صح",
+       "صح للمنشآت الصغيرة",
+       "لا يمكن التحديد"
+      ],
+      "a": 0,
+      "why": "توازن الميزان لا يعني عدم وجود مستحقات أو مقدمات.",
+      "src": "past",
+      "srcNote": "Cairo Univ. Faculty of Commerce, English Section, Financial Accounting final 27/12/2017 (statement verbatim)"
+     },
+     {
+      "q": "مصروف إيجار مدين 9,000 رُحّل 900. مدين الميزان أقل من دائنه بمقدار:",
+      "opts": [
+       "9,900",
+       "8,100",
+       "9,000",
+       "900"
+      ],
+      "a": 1,
+      "why": "9,000 − 900 = 8,100 مدين ناقص.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "ميزان المراجعة المعدّل يُعدّ:",
+      "opts": [
+       "قبل أي قيود يومية",
+       "بعد قيود الإقفال فقط",
+       "في بداية السنة",
+       "بعد ترحيل قيود التسوية"
+      ],
+      "a": 3,
+      "why": "التسويات أولًا ثم الميزان المعدّل ثم القوائم.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٧) التسويات الجردية Adjusting Entries",
+    "ex": "قبل ما نطلع القوائم آخر الفترة بنعمل تسويات Adjustments عشان كل إيراد ومصروف يتحسب في الفترة اللي يخصها (أساس الاستحقاق Accrual Basis)، مش وقت دفع الفلوس. أشهر التسويات: مصروف مدفوع مقدمًا Prepaid Expense (دفعنا إيجار سنة، اللي يخص السنة دي بس مصروف والباقي أصل)، مصروف مستحق Accrued Expense (مرتبات لسه ما اتدفعتش بس تخص الفترة)، إيراد مستحق Accrued Revenue (اشتغلنا ولسه ما قبضناش)، إيراد مقدم Unearned Revenue (قبضنا ولسه ما اشتغلناش، ده التزام)، والإهلاك Depreciation (توزيع تكلفة الأصل على عمره).",
+    "eg": "مثال: دفعنا تأمين 12,000 عن سنة من أول أكتوبر. لحد 31 ديسمبر عدّى 3 شهور، يبقى مصروف التأمين = 12,000 × 3/12 = 3,000، والباقي 9,000 يفضل أصل (تأمين مقدم). القيد: من حـ/ مصروف التأمين 3,000 إلى حـ/ التأمين المقدم 3,000.",
+    "yt": "7sEVsOS1Ong",
+    "qs": [
+     {
+      "q": "تأمين مقدم 12,000 جنيه عن 12 شهرًا دُفع 1 أكتوبر. تسوية 31 ديسمبر (استُخدم 3 شهور):",
+      "opts": [
+       "من ح/ مصروف التأمين 12,000 إلى ح/ المقدم 12,000",
+       "لا قيد",
+       "من ح/ مصروف التأمين 3,000 إلى ح/ التأمين المقدم 3,000",
+       "من ح/ التأمين المقدم 3,000 إلى ح/ النقدية"
+      ],
+      "a": 2,
+      "why": "12,000 ÷ 12 × 3 = 3,000 استُنفد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "مرتبات 7,000 جنيه استحقها الموظفون ولم تُدفع آخر السنة:",
+      "opts": [
+       "من ح/ مصروف المرتبات 7,000 إلى ح/ مرتبات مستحقة 7,000",
+       "من ح/ مرتبات مستحقة إلى ح/ النقدية",
+       "لا قيد حتى الدفع",
+       "من ح/ النقدية إلى ح/ مصروف المرتبات"
+      ],
+      "a": 0,
+      "why": "مصروف مستحق: المصروف والالتزام يزيدان.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "إيراد مقدم 20,000؛ حتى آخر السنة اكتُسب 15,000. التسوية:",
+      "opts": [
+       "من ح/ إيراد الخدمات 15,000 إلى ح/ المقدم 15,000",
+       "من ح/ النقدية 15,000 إلى ح/ الإيراد 15,000",
+       "من ح/ المقدم 20,000 إلى ح/ الإيراد 20,000",
+       "من ح/ الإيراد المقدم 15,000 إلى ح/ إيراد الخدمات 15,000"
+      ],
+      "a": 3,
+      "why": "الالتزام ينقص والإيراد يزيد بالمبلغ المكتسب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "حساب المستلزمات 5,000 والجرد الفعلي المتبقي 1,800. مصروف المستلزمات:",
+      "opts": [
+       "6,800 جنيه",
+       "3,200 جنيه",
+       "1,800 جنيه",
+       "5,000 جنيه"
+      ],
+      "a": 1,
+      "why": "5,000 − 1,800 = 3,200 استُخدم.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "معدات تكلفتها 60,000 وقيمتها التخريدية صفر وعمرها 5 سنوات. الإهلاك السنوي بالقسط الثابت:",
+      "opts": [
+       "60,000 جنيه",
+       "5,000 جنيه",
+       "30,000 جنيه",
+       "12,000 جنيه"
+      ],
+      "a": 3,
+      "why": "60,000 ÷ 5 = 12,000 سنويًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "صح أم خطأ: تكلفة الأصل القابل للإهلاك ناقص مجمع الإهلاك تمثل القيمة الدفترية للأصل.",
+      "opts": [
+       "لا يمكن التحديد",
+       "صح",
+       "خطأ",
+       "صح عند الشراء فقط"
+      ],
+      "a": 1,
+      "why": "القيمة الدفترية = التكلفة − مجمع الإهلاك.",
+      "src": "past",
+      "srcNote": "Cairo Univ. Faculty of Commerce, English Section, Financial Accounting final 27/12/2017 (statement verbatim)"
+     },
+     {
+      "q": "الإيراد المستحق Accrued Revenue يعني:",
+      "opts": [
+       "إيراد سُجّل مرتين",
+       "مصروف مدفوع مقدمًا",
+       "إيراد اكتُسب ولم يُستلم أو يُسجَّل بعد",
+       "نقد مستلم مقدمًا"
+      ],
+      "a": 2,
+      "why": "التسوية: المدينون مدين والإيراد دائن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "كل قيد تسوية يؤثر في:",
+      "opts": [
+       "حساب قائمة دخل وحساب مركز مالي",
+       "حسابين نقديين",
+       "حقوق الملكية فقط",
+       "حسابات الإيراد فقط"
+      ],
+      "a": 0,
+      "why": "التسويات لا تشمل النقدية وتمس القائمتين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٨) قائمة الدخل Income Statement",
+    "ex": "قائمة الدخل Income Statement بتجاوب على سؤال: كسبنا ولا خسرنا خلال فترة؟ (شهر أو سنة). معادلتها: صافي الدخل Net Income = الإيرادات Revenues − المصروفات Expenses. لو الإيراد أكبر يبقى ربح Profit، ولو المصروف أكبر يبقى خسارة Loss. في الشركات التجارية بنحسب الأول مجمل الربح Gross Profit = صافي المبيعات − تكلفة البضاعة المباعة Cost of Goods Sold، وبعدين نطرح المصروفات التشغيلية Operating Expenses (إيجار، مرتبات، إهلاك) نوصل لصافي الربح. خد بالك: المسحوبات Drawings وسداد القروض مش مصروفات وما يدخلوش قائمة الدخل.",
+    "eg": "مثال: مبيعات 200,000، تكلفة البضاعة المباعة 120,000 يبقى مجمل الربح 80,000. مصروفات تشغيلية: إيجار 20,000 ومرتبات 35,000 وإهلاك 5,000 = 60,000. صافي الربح = 80,000 − 60,000 = 20,000.",
+    "yt": "RlvqIKSOAkc",
+    "qs": [
+     {
+      "q": "صافي الربح Net Income يساوي:",
+      "opts": [
+       "الأصول − الالتزامات",
+       "النقد المستلم − النقد المدفوع",
+       "رأس المال + المسحوبات",
+       "إجمالي الإيرادات − إجمالي المصروفات"
+      ],
+      "a": 3,
+      "why": "قائمة الدخل تقيس الإيرادات ناقص المصروفات عن فترة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "إيرادات 150,000 ومصروفات: إيجار 20,000 ومرتبات 45,000 ومرافق 5,000. صافي الربح:",
+      "opts": [
+       "220,000 جنيه",
+       "80,000 جنيه",
+       "150,000 جنيه",
+       "70,000 جنيه"
+      ],
+      "a": 1,
+      "why": "150,000 − 70,000 = 80,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "إذا زادت المصروفات عن الإيرادات فالنتيجة:",
+      "opts": [
+       "صافي خسارة Net Loss",
+       "صافي ربح",
+       "زيادة أصول",
+       "توزيعات أرباح"
+      ],
+      "a": 0,
+      "why": "المصروفات أكبر من الإيرادات = خسارة تنقص حقوق الملكية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي بند لا يظهر في قائمة الدخل؟",
+      "opts": [
+       "مصروف الإيجار",
+       "مصروف المرتبات",
+       "مسحوبات المالك Drawings",
+       "إيراد الخدمات"
+      ],
+      "a": 2,
+      "why": "المسحوبات حقوق ملكية وليست مصروفًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "قائمة الدخل تغطي:",
+      "opts": [
+       "فترة زمنية مثل سنة",
+       "تاريخًا واحدًا فقط",
+       "مالية المالك الشخصية",
+       "النقدية فقط"
+      ],
+      "a": 0,
+      "why": "بخلاف الميزانية (تاريخ)، الدخل عن فترة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "مجمل الربح Gross Profit للتاجر =",
+      "opts": [
+       "صافي الربح + الضريبة",
+       "الأصول − الالتزامات",
+       "المبيعات − تكلفة البضاعة المباعة",
+       "المبيعات − الإيجار"
+      ],
+      "a": 2,
+      "why": "مجمل الربح قبل المصروفات التشغيلية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "مبيعات 200,000 وتكلفة بضاعة مباعة 120,000 ومصروفات تشغيل 50,000. صافي الربح:",
+      "opts": [
+       "80,000 جنيه",
+       "50,000 جنيه",
+       "130,000 جنيه",
+       "30,000 جنيه"
+      ],
+      "a": 3,
+      "why": "200,000 − 120,000 − 50,000 = 30,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "الإيرادات تظهر سالبة",
+       "قائمة الدخل متعددة الخطوات تُظهر مجمل الربح منفصلًا",
+       "صافي الربح يزيد الالتزامات",
+       "مصروف الإهلاك ليس في قائمة الدخل"
+      ],
+      "a": 1,
+      "why": "الشكل متعدد الخطوات يفصل مجمل الربح ودخل التشغيل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     }
+    ]
+   },
+   {
+    "t": "٩) الميزانية العمومية Balance Sheet (قائمة المركز المالي)",
+    "ex": "الميزانية Balance Sheet صورة للشركة في لحظة معينة (يوم 31 ديسمبر مثلًا): عندها إيه (أصول Assets)، عليها إيه (خصوم Liabilities)، وحق صاحبها كام (حقوق ملكية Equity). الأصول بتتقسم متداولة Current Assets (تتحول لفلوس خلال سنة: نقدية، عملاء، مخزون) وغير متداولة Non-Current (معدات، مباني، أراضي). والخصوم متداولة (موردين، مصروفات مستحقة) وغير متداولة (قروض طويلة الأجل). ولازم الطرفين يتساووا دايمًا حسب المعادلة المحاسبية. صافي الربح من قائمة الدخل بيزوّد حقوق الملكية هنا، والمسحوبات بتقللها.",
+    "eg": "مثال: أصول: نقدية 40,000 + عملاء 30,000 + مخزون 50,000 + معدات 80,000 = 200,000. خصوم: موردين 45,000 + قرض 55,000 = 100,000. يبقى حقوق الملكية = 100,000، والميزانية متوازنة: 200,000 = 100,000 + 100,000.",
+    "yt": "EBLHPnmeWAU",
+    "qs": [
+     {
+      "q": "القائمة التي يُدرج بها الأصول وحقوق الملكية والالتزامات هي:",
+      "opts": [
+       "قائمة المركز المالي Balance Sheet",
+       "قائمة الدخل",
+       "قائمة التغير في حقوق الملكية فقط",
+       "قائمة التدفقات النقدية"
+      ],
+      "a": 0,
+      "why": "الميزانية تُظهر المركز المالي في تاريخ معين.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "الممتلكات التي تقتنيها المنشأة بغرض استخدامها بصفة دائمة في مزاولة النشاط لا بغرض بيعها هي:",
+      "opts": [
+       "الخصوم الثابتة",
+       "المخزون",
+       "الأصول الثابتة Fixed Assets",
+       "الأصول المتداولة"
+      ],
+      "a": 2,
+      "why": "المعدات والمباني المستخدمة في النشاط أصول غير متداولة.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     },
+     {
+      "q": "أي مما يلي أصل متداول؟",
+      "opts": [
+       "الأرض",
+       "المدينون Accounts Receivable",
+       "المعدات",
+       "المبنى"
+      ],
+      "a": 1,
+      "why": "المدينون يتحولون لنقد خلال سنة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي مما يلي التزام متداول؟",
+      "opts": [
+       "قرض 10 سنوات",
+       "رأس المال",
+       "مجمع الإهلاك",
+       "مرتبات مستحقة تُدفع الشهر القادم"
+      ],
+      "a": 3,
+      "why": "المستحق خلال سنة التزام متداول.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "رأس المال العامل = أصول متداولة 90,000 − التزامات متداولة 35,000 =",
+      "opts": [
+       "90,000 جنيه",
+       "55,000 جنيه",
+       "125,000 جنيه",
+       "35,000 جنيه"
+      ],
+      "a": 1,
+      "why": "90,000 − 35,000 = 55,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "نسبة التداول = أصول متداولة 90,000 ÷ التزامات متداولة 30,000 =",
+      "opts": [
+       "1 : 3",
+       "60,000",
+       "0.33 : 1",
+       "3 : 1"
+      ],
+      "a": 3,
+      "why": "90,000 ÷ 30,000 = 3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "مجمع الإهلاك يظهر في الميزانية:",
+      "opts": [
+       "خصمًا من تكلفة الأصل المرتبط به",
+       "التزامًا متداولًا",
+       "إضافة لرأس المال",
+       "إيرادًا"
+      ],
+      "a": 0,
+      "why": "هو حساب مقابل للأصل Contra-Asset.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "يظهر رصيد حسابي أوراق القبض وأوراق الدفع في الميزانية ضمن:",
+      "opts": [
+       "الأصول المتداولة والالتزامات طويلة الأجل",
+       "حقوق الملكية والإيراد",
+       "الأصول المتداولة والالتزامات المتداولة",
+       "الأصول طويلة الأجل والالتزامات المتداولة"
+      ],
+      "a": 2,
+      "why": "الأوراق قصيرة الأجل بنود متداولة كما في ورقة الامتحان.",
+      "src": "past",
+      "srcNote": "Al-Azhar Univ. Faculty of Commerce, Principles of Accounting 1, 1st year 2020 (translated from Arabic; 4th option added)"
+     }
+    ]
+   },
+   {
+    "t": "١٠) قيود الإقفال Closing Entries",
+    "ex": "آخر السنة بنقفل الحسابات المؤقتة Temporary Accounts (الإيرادات والمصروفات والمسحوبات) عشان السنة الجديدة تبدأ من صفر، وننقل نتيجتها لحقوق الملكية. الحسابات الدائمة Permanent Accounts (الأصول والخصوم ورأس المال) ما بتتقفلش، أرصدتها بتترحل للسنة اللي بعدها. قيود الإقفال أربعة: ١) نقفل الإيرادات في ملخص الدخل Income Summary، ٢) نقفل المصروفات في ملخص الدخل، ٣) نقفل ملخص الدخل (الربح أو الخسارة) في رأس المال، ٤) نقفل المسحوبات في رأس المال. بعدها بنعمل ميزان مراجعة بعد الإقفال فيه الحسابات الدائمة بس.",
+    "eg": "مثال: إيرادات 200,000 ومصروفات 180,000 ومسحوبات 5,000 ورأس مال أول السنة 100,000. الربح = 20,000. رأس المال آخر السنة = 100,000 + 20,000 − 5,000 = 115,000. والسنة الجديدة الإيرادات والمصروفات تبدأ من صفر.",
+    "yt": "CqEQx9R29fU",
+    "qs": [
+     {
+      "q": "قيود الإقفال تنقل أرصدة الحسابات ______ إلى حقوق الملكية.",
+      "opts": [
+       "كل الحسابات",
+       "المؤقتة (الإيرادات والمصروفات والمسحوبات)",
+       "الدائمة (الأصول والالتزامات)",
+       "النقدية فقط"
+      ],
+      "a": 1,
+      "why": "الحسابات المؤقتة تبدأ الفترة الجديدة بصفر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "لإقفال إيراد خدمات رصيده الدائن 80,000:",
+      "opts": [
+       "من ح/ ملخص الدخل إلى ح/ إيراد الخدمات",
+       "من ح/ النقدية إلى ح/ الإيراد",
+       "من ح/ الإيراد إلى ح/ رأس المال دائمًا",
+       "من ح/ إيراد الخدمات 80,000 إلى ح/ ملخص الدخل 80,000"
+      ],
+      "a": 3,
+      "why": "الإيراد يُجعل مدينًا لتصفيره ودائنًا ملخص الدخل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "المصروفات إجماليها 55,000 مدين. قيد الإقفال:",
+      "opts": [
+       "من ح/ رأس المال إلى ح/ النقدية",
+       "لا قيد",
+       "من ح/ ملخص الدخل 55,000 إلى ح/ المصروفات 55,000",
+       "من ح/ المصروفات إلى ح/ ملخص الدخل"
+      ],
+      "a": 2,
+      "why": "المصروفات تُجعل دائنة لتصفيرها.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "ملخص الدخل دائن 80,000 ومدين 55,000. هذا يعني:",
+      "opts": [
+       "صافي ربح 25,000 يُقفل في رأس المال",
+       "صافي خسارة 25,000",
+       "مسحوبات 25,000",
+       "نقدية 25,000"
+      ],
+      "a": 0,
+      "why": "80,000 − 55,000 = 25,000 صافي ربح.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "المسحوبات 10,000 تُقفل بـ:",
+      "opts": [
+       "من ح/ ملخص الدخل إلى ح/ المسحوبات",
+       "من ح/ النقدية إلى ح/ المسحوبات",
+       "من ح/ رأس المال 10,000 إلى ح/ المسحوبات 10,000",
+       "من ح/ المسحوبات إلى ح/ رأس المال"
+      ],
+      "a": 2,
+      "why": "المسحوبات تنقص رأس المال مباشرة لا عبر ملخص الدخل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "ميزان المراجعة بعد الإقفال يحتوي:",
+      "opts": [
+       "الحسابات الدائمة فقط (أصول والتزامات وحقوق ملكية)",
+       "حسابات الإيراد فقط",
+       "كل الحسابات المؤقتة",
+       "النقدية فقط"
+      ],
+      "a": 0,
+      "why": "الحسابات المؤقتة صفر بعد الإقفال.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "أي حساب لا يُقفل آخر السنة؟",
+      "opts": [
+       "المسحوبات",
+       "المعدات Equipment",
+       "مصروف الإيجار",
+       "إيراد الخدمات"
+      ],
+      "a": 1,
+      "why": "المعدات حساب دائم في الميزانية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Accounting 1 textbook topics (OpenStax Principles of Accounting Vol.1 ch.1-5 outline)"
+     },
+     {
+      "q": "صح أم خطأ: تسجيل إهلاك الأصول الثابتة يؤثر في الميزانية وقائمة الدخل.",
+      "opts": [
+       "خطأ",
+       "يؤثر في النقدية فقط",
+       "لا يمكن التحديد",
+       "صح"
+      ],
+      "a": 3,
+      "why": "مصروف الإهلاك في الدخل ومجمع الإهلاك في الميزانية.",
+      "src": "past",
+      "srcNote": "Cairo Univ. Faculty of Commerce, English Section, Financial Accounting final 27/12/2017 (statement verbatim)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "management",
+  "name": "مبادئ الإدارة — Principles of Management",
+  "icon": "🧭",
+  "color": "#059669",
+  "desc": "مراجعة سريعة قبل امتحان النهاردة ٢٩ ديسمبر الساعة ٢ الظهر: وظائف الإدارة الأربع والقرار والتحفيز والاتصال، بأمثلة بسيطة وأسئلة امتحان.",
+  "lessons": [
+   {
+    "t": "١) يعني إيه إدارة؟ What is Management?",
+    "ex": "الإدارة Management هي إننا نوصل لهدف Goal معين باستخدام الموارد Resources المتاحة (ناس، فلوس، وقت، معدات) بأحسن طريقة، ومن خلال شغل الناس التانية مش لوحدنا. المدير Manager بيخطط وينظم ويوجه ويراقب. فيه فرق مهم بييجي في الامتحان: الكفاءة Efficiency يعني نعمل الشغل بأقل تكلفة ووقت (نعمل الحاجة صح)، والفاعلية Effectiveness يعني نوصل للهدف أصلًا (نعمل الحاجة الصح). الشاطر يعمل الاتنين: يوصل للهدف وبأقل موارد. والإدارة علم وفن: علم ليه مبادئ، وفن في تطبيقها على الناس.",
+    "eg": "مثال: مدير مطعم عايز يزود المبيعات (هدف). لو زودها فعلًا يبقى فعّال Effective، ولو زودها من غير ما يصرف كتير على إعلانات يبقى كمان كفء Efficient. لو صرف كتير والمبيعات ما زادتش، يبقى لا فاعلية ولا كفاءة.",
+    "yt": "RmcTWPdFt1U",
+    "qs": [
+     {
+      "q": "الإدارة Management تُعرَّف بأنها:",
+      "opts": [
+       "عملية التخطيط والتنظيم والقيادة والرقابة على الموارد لتحقيق الأهداف بكفاءة وفاعلية",
+       "الإشراف على العمال فقط",
+       "إدارة الفلوس فقط",
+       "إعطاء أوامر بلا أهداف"
+      ],
+      "a": 0,
+      "why": "الإدارة تحقق الأهداف من خلال الآخرين بكفاءة وفاعلية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الكفاءة Efficiency تعني:",
+      "opts": [
+       "إنفاق موارد أكثر",
+       "تجاهل الأهداف",
+       "فعل الأشياء بطريقة صحيحة — أكبر ناتج بأقل مدخلات",
+       "فعل الأشياء الصحيحة فقط"
+      ],
+      "a": 2,
+      "why": "الكفاءة ناتج/مدخلات، والفاعلية تحقيق الأهداف.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الفاعلية Effectiveness تعني:",
+      "opts": [
+       "تقليل العمالة",
+       "تحقيق أهداف المنظمة",
+       "استخدام أرخص المدخلات",
+       "العمل ساعات أطول"
+      ],
+      "a": 1,
+      "why": "الفاعلية هي بلوغ الهدف.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "حسب الكتاب، ______________ هي إجمالي ناتج السلع أو الخدمات مقسومًا على المدخلات اللازمة لإنتاجه.",
+      "opts": [
+       "factoring",
+       "forfeiting",
+       "الارتباط correlation",
+       "الإنتاجية productivity"
+      ],
+      "a": 3,
+      "why": "الإنتاجية = الناتج ÷ المدخلات.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "صح أم خطأ: أدوار الرئيس الرمزي والقائد وحلقة الوصل كلها أدوار بين-شخصية Interpersonal عند مينتزبرج.",
+      "opts": [
+       "لا يمكن التحديد",
+       "صح",
+       "خطأ",
+       "صح للإدارة العليا فقط"
+      ],
+      "a": 1,
+      "why": "أدوار مينتزبرج البين-شخصية: رمزي وقائد وحلقة وصل.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "المديرون في الإدارة العليا مسؤولون أساسًا عن:",
+      "opts": [
+       "الإشراف اليومي على العمال",
+       "تشغيل الماكينات",
+       "حفظ المستندات",
+       "الأهداف طويلة الأجل والاتجاه العام"
+      ],
+      "a": 3,
+      "why": "العليا تضع الاستراتيجية والتنفيذية تشرف يوميًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي مهارة أهم للمديرين في الإدارة العليا؟",
+      "opts": [
+       "المهارات الفكرية Conceptual",
+       "المهارات الفنية Technical",
+       "المهارات اليدوية",
+       "مهارات الكتابة"
+      ],
+      "a": 0,
+      "why": "الفكرية تزيد أهميتها في الأعلى والفنية في الأسفل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "صح أم خطأ: فايول Fayol مرتبط أكثر بمبادئ الإدارة العلمية Scientific Management.",
+      "opts": [
+       "صح لفايول وتايلور معًا",
+       "لا يمكن التحديد",
+       "خطأ — تايلور Taylor هو صاحبها، وفايول صاحب المبادئ الإدارية",
+       "صح"
+      ],
+      "a": 2,
+      "why": "تايلور إدارة علمية وفايول 14 مبدأ إداريًا.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     }
+    ]
+   },
+   {
+    "t": "٢) وظائف الإدارة الأربع Functions of Management",
+    "ex": "شغل أي مدير بيتلخص في أربع وظائف Functions: ١) التخطيط Planning: نحدد الهدف والطريق. ٢) التنظيم Organizing: نقسم الشغل ونوزع المسؤوليات والموارد. ٣) التوجيه/القيادة Leading (أو Directing): نشجع الناس ونوجههم أثناء التنفيذ. ٤) الرقابة Controlling: نقارن اللي حصل بالخطة ونصلح الانحرافات. الوظائف دي دايرة شغالة على طول، مش خطوات بتخلص: الرقابة بتكشف مشكلة فنرجع نخطط من جديد. احفظ الترتيب بالإنجليزي: Planning, Organizing, Leading, Controlling — اختصارها POLC.",
+    "eg": "مثال: فتح فرع جديد: نخطط (المكان والميزانية والهدف)، ننظم (مين مسؤول عن إيه)، نوجه الفريق ونشجعه أثناء الشغل، ونراقب المبيعات كل شهر ونقارنها بالهدف ونصلح لو فيه نقص.",
+    "yt": "JxOHR5OfnOg",
+    "qs": [
+     {
+      "q": "وظائف الإدارة الأربع هي:",
+      "opts": [
+       "القيادة والاتباع والرقابة والبيع",
+       "التخطيط والتنظيم والقيادة والرقابة",
+       "التخطيط والبيع والإنتاج والشراء",
+       "التنظيم والمحاسبة والتسويق والتمويل"
+      ],
+      "a": 1,
+      "why": "POLC: تخطيط وتنظيم وقيادة ورقابة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي وظيفة تأتي أولًا منطقيًا؟",
+      "opts": [
+       "الرقابة Controlling",
+       "القيادة Leading",
+       "التنظيم Organizing",
+       "التخطيط Planning"
+      ],
+      "a": 3,
+      "why": "الأهداف والخطط قبل التنظيم والرقابة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "توزيع المهام وتجميع الأنشطة في إدارات هو:",
+      "opts": [
+       "الرقابة Controlling",
+       "التحفيز فقط",
+       "التنظيم Organizing",
+       "التخطيط Planning"
+      ],
+      "a": 2,
+      "why": "التنظيم يصمم الهيكل ويوزع العمل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "متابعة الأداء وتصحيح الانحرافات هو:",
+      "opts": [
+       "الرقابة Controlling",
+       "التخطيط Planning",
+       "القيادة Leading",
+       "التوظيف Staffing"
+      ],
+      "a": 0,
+      "why": "الرقابة تقارن الفعلي بالمعايير وتصحح.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "تحفيز الموظفين وتوجيه جهودهم أساسًا وظيفة:",
+      "opts": [
+       "التخطيط Planning",
+       "الرقابة Controlling",
+       "القيادة Leading",
+       "التنظيم Organizing"
+      ],
+      "a": 2,
+      "why": "القيادة تؤثر في الناس نحو الأهداف.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "صح أم خطأ: التوجيه ووضع الأهداف جزء من وظيفة الرقابة.",
+      "opts": [
+       "خطأ — وضع الأهداف تخطيط والتوجيه قيادة",
+       "صح",
+       "صح في الشركات الصغيرة فقط",
+       "لا يمكن التحديد"
+      ],
+      "a": 0,
+      "why": "كل نشاط ينتمي لوظيفته في POLC.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "مدير يضع مستهدفات مبيعات للسنة القادمة. هذا:",
+      "opts": [
+       "قيادة Leading",
+       "تخطيط Planning",
+       "رقابة Controlling",
+       "تنظيم Organizing"
+      ],
+      "a": 1,
+      "why": "وضع أهداف مستقبلية تخطيط.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "مدير يقارن المبيعات الفعلية بالمستهدف ويتصرف بشأن الفجوة. هذا:",
+      "opts": [
+       "تخطيط Planning",
+       "تنظيم Organizing",
+       "قيادة Leading",
+       "رقابة Controlling"
+      ],
+      "a": 3,
+      "why": "المقارنة والإجراء التصحيحي = رقابة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٣) التخطيط Planning والأهداف Goals",
+    "ex": "التخطيط Planning هو أول وظيفة: بنقرر من بدري هنعمل إيه وإزاي وإمتى ومين هيعمل. بيبدأ بتحديد الأهداف Goals، والهدف الشاطر بيكون SMART: محدد Specific، قابل للقياس Measurable، قابل للتحقيق Achievable، مرتبط بالشغل Relevant، وليه وقت محدد Time-bound. أنواع الخطط: استراتيجية Strategic (طويلة الأجل، للإدارة العليا)، تكتيكية Tactical (متوسطة، لمديري الأقسام)، وتشغيلية Operational (قصيرة ويومية). فايدة التخطيط إنه بيقلل المفاجآت والهدر وبيخلي كل الناس ماشية في اتجاه واحد، بس لازم الخطة تكون مرنة Flexible عشان الظروف بتتغير.",
+    "eg": "مثال: هدف ضعيف: «عايزين نبيع أكتر». هدف SMART: «نزود مبيعات فرع مدينة نصر 20% خلال 3 شهور». محدد وقابل للقياس وليه وقت، فتقدر تراقبه وتعرف وصلت ولا لأ.",
+    "yt": "ZB9BEQRIhwE",
+    "qs": [
+     {
+      "q": "صح أم خطأ: الأهداف هي أساس التخطيط التنظيمي.",
+      "opts": [
+       "صح للشركات الربحية فقط",
+       "لا يمكن التحديد",
+       "صح",
+       "خطأ"
+      ],
+      "a": 2,
+      "why": "التخطيط يبدأ من الأهداف.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "الهدف الذكي SMART هو:",
+      "opts": [
+       "محدد وقابل للقياس والتحقيق وذو صلة ومحدد بوقت",
+       "بسيط وحديث ونشط وسريع وشامل",
+       "سري وقابل للقياس ومجرد ومخاطر وبلا وقت",
+       "محدد ونقدي وتلقائي وجامد ونظري"
+      ],
+      "a": 0,
+      "why": "معايير SMART تجعل الهدف واضحًا وقابلًا للمتابعة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الخطط الاستراتيجية يضعها عادة ______ وتغطي الأجل ______.",
+      "opts": [
+       "مديرو التنفيذ / القصير",
+       "العمال / اليومي",
+       "العملاء / الطويل",
+       "الإدارة العليا / الطويل"
+      ],
+      "a": 3,
+      "why": "الاستراتيجية عليا وطويلة الأجل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الخطط التشغيلية Operational هي:",
+      "opts": [
+       "أمنيات غير مكتوبة",
+       "خطط قصيرة الأجل للأنشطة اليومية",
+       "خطط لعشر سنوات",
+       "رسالة الشركة"
+      ],
+      "a": 1,
+      "why": "التشغيلية قصيرة ومفصلة ومستويات أدنى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "صح أم خطأ: برنامج الإدارة بالأهداف MBO يتكون من: أهداف فضفاضة، واتخاذ قرار تشاركي، وفترة زمنية محددة، وتغذية راجعة عن الأداء.",
+      "opts": [
+       "صح",
+       "صح في الحكومة فقط",
+       "لا يمكن التحديد",
+       "خطأ — أهداف MBO محددة لا فضفاضة"
+      ],
+      "a": 3,
+      "why": "MBO أهداف محددة مشتركة مع تغذية راجعة.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "الخطوة الأولى في عملية التخطيط هي:",
+      "opts": [
+       "تقييم النتائج",
+       "وضع الأهداف",
+       "اختيار الخطة النهائية",
+       "تنفيذ الخطة"
+      ],
+      "a": 1,
+      "why": "الأهداف قبل البدائل والتنفيذ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "رسالة المنظمة Mission تصف:",
+      "opts": [
+       "مرتبات الموظفين",
+       "الموازنة السنوية فقط",
+       "غرض المنظمة وسبب وجودها",
+       "جدول الشهر القادم"
+      ],
+      "a": 2,
+      "why": "الرسالة الغرض والرؤية المستقبل المرغوب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي مما يلي ليس من خصائص التخطيط الفعال؟",
+      "opts": [
+       "الجمود والتعقيد",
+       "المرونة",
+       "الواقعية",
+       "الشمولية"
+      ],
+      "a": 0,
+      "why": "الخطط يجب أن تكون مرنة للتكيف مع التغير.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٤) التنظيم Organizing وتقسيم العمل",
+    "ex": "التنظيم Organizing هو ترتيب الشغل بعد التخطيط: بنقسم العمل Division of Labor على تخصصات، ونعمل إدارات Departments، ونحدد مين مسؤول عن إيه ومين رئيس مين. مفاهيم مهمة: السلطة Authority هي حق إصدار القرار، والمسؤولية Responsibility هي المحاسبة على النتيجة، ولازم يكونوا قد بعض. التفويض Delegation يعني المدير يدي جزء من سلطته لحد تحته، بس المسؤولية النهائية بتفضل عنده (السلطة تُفوَّض والمسؤولية لا تُفوَّض). ووحدة الأمر Unity of Command: كل موظف ياخد أوامره من رئيس واحد بس عشان ما يتلخبطش. ونطاق الإشراف Span of Control: عدد الناس اللي المدير الواحد يقدر يشرف عليهم بكفاءة.",
+    "eg": "مثال: شركة صغيرة: إدارة مبيعات، إدارة حسابات، إدارة مخازن. كل موظف عارف رئيسه المباشر ومسؤوليته. مدير المبيعات فوّض نائبه يوقّع خصومات لحد 5%، بس لو حصلت مشكلة المدير هو المسؤول قدام الإدارة العليا.",
+    "yt": "lCh4oQjdjJA",
+    "qs": [
+     {
+      "q": "تقسيم العمل Division of Labor يعني:",
+      "opts": [
+       "تقسيم الأرباح على العمال",
+       "إغلاق الإدارات",
+       "تعيين مديرين أكثر",
+       "تقسيم العمل إلى مهام متخصصة"
+      ],
+      "a": 3,
+      "why": "التخصص يزيد المهارة والكفاءة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "التقسيم الإداري على أساس الوظيفة يجمع الأنشطة حسب:",
+      "opts": [
+       "خط المنتج فقط",
+       "نوع العمل مثل التسويق والتمويل والإنتاج",
+       "المنطقة الجغرافية",
+       "نوع العميل"
+      ],
+      "a": 1,
+      "why": "الوظيفي يجمع العمل المتشابه معًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "نطاق الإشراف Span of Control يشير إلى:",
+      "opts": [
+       "عدد المرؤوسين الذين يشرف عليهم المدير مباشرة",
+       "إجمالي موظفي الشركة",
+       "عدد الإدارات",
+       "نطاق مرتب المدير"
+      ],
+      "a": 0,
+      "why": "نطاق أوسع يعني هيكلًا أكثر تسطحًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "التفويض Delegation يعني:",
+      "opts": [
+       "فصل موظف",
+       "مركزية القرارات",
+       "نقل السلطة لمرؤوس لأداء مهمة",
+       "تجنب كل المسؤولية"
+      ],
+      "a": 2,
+      "why": "السلطة تُفوَّض والمساءلة النهائية تبقى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "صح أم خطأ: تفويض السلطة يزيل مسؤولية المدير عن النتائج.",
+      "opts": [
+       "خطأ — السلطة تُفوَّض والمسؤولية لا تُفوَّض",
+       "صح",
+       "صح إذا كان مكتوبًا",
+       "لا يمكن التحديد"
+      ],
+      "a": 0,
+      "why": "المدير يبقى مسؤولًا أمام رؤسائه.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "وحدة الأمر Unity of Command تعني أن كل موظف:",
+      "opts": [
+       "يعمل وحده",
+       "يأمر المدير",
+       "يرفع تقاريره لرئيس واحد فقط",
+       "له رؤساء كثيرون"
+      ],
+      "a": 2,
+      "why": "رئيس واحد يمنع تعارض الأوامر (فايول).",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "المركزية Centralization تعني أن سلطة اتخاذ القرار:",
+      "opts": [
+       "موزعة على كل العمال",
+       "معطاة للعملاء",
+       "ملغاة",
+       "مركزة في المستويات العليا"
+      ],
+      "a": 3,
+      "why": "اللامركزية تدفع السلطة لأسفل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "شركة بها أقسام منفصلة للهواتف والتلفزيونات واللابتوبات تستخدم تقسيمًا على أساس:",
+      "opts": [
+       "عمر العميل",
+       "المنتج Product",
+       "الوظيفة Function",
+       "الجغرافيا"
+      ],
+      "a": 1,
+      "why": "كل خط منتج قسم مستقل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٥) الهيكل التنظيمي Organizational Structure",
+    "ex": "الهيكل التنظيمي Organizational Structure هو الخريطة اللي بتوضح الإدارات ومين بيتبع مين (الخريطة التنظيمية Organization Chart). أشهر الأنواع: الهيكل الوظيفي Functional Structure (تقسيم حسب التخصص: تسويق، إنتاج، مالية — مناسب للشركات الصغيرة بمنتج واحد)، والهيكل القطاعي/الأقسام Divisional Structure (تقسيم حسب المنتج أو المنطقة أو العميل — مناسب للشركات الكبيرة)، والهيكل المصفوفي Matrix Structure (الموظف ليه رئيسين: رئيس وظيفي ورئيس مشروع — مرن بس ممكن يلخبط). وكمان فيه المركزية Centralization (القرارات عند الإدارة العليا) واللامركزية Decentralization (القرارات موزعة على المستويات الأقل).",
+    "eg": "مثال: شركة أغذية عندها منتجات ألبان وعصاير وحلويات في محافظات مختلفة: الهيكل القطاعي حسب المنتج أو المنطقة أنسب. أما مكتب صغير 15 موظف، فالهيكل الوظيفي البسيط يكفي.",
+    "yt": "Z13wzqWVv08",
+    "qs": [
+     {
+      "q": "الهيكل التنظيمي Organization Chart يوضح:",
+      "opts": [
+       "المناصب وعلاقات السلطة وخطوط التقارير",
+       "المبيعات اليومية",
+       "شخصيات الموظفين",
+       "أسعار المنتجات"
+      ],
+      "a": 0,
+      "why": "الهيكل يرسم البنية الرسمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الهيكل المسطح Flat له:",
+      "opts": [
+       "بلا مديرين",
+       "موظف واحد",
+       "مستويات قليلة ونطاق إشراف واسع",
+       "مستويات كثيرة ونطاق ضيق"
+      ],
+      "a": 2,
+      "why": "المسطح طبقات قليلة والطويل طبقات كثيرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "السلطة التنفيذية Line Authority تعطي المدير حق:",
+      "opts": [
+       "تجاهل السياسات",
+       "توجيه عمل المرؤوسين واتخاذ القرارات",
+       "النصح فقط",
+       "تعيين الرئيس التنفيذي"
+      ],
+      "a": 1,
+      "why": "سلطة الاستشاريين نصح والتنفيذية أمر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "التنظيم غير الرسمي ينشأ من:",
+      "opts": [
+       "الهياكل الرسمية",
+       "قانون الحكومة",
+       "السياسات المكتوبة",
+       "العلاقات الاجتماعية بين الموظفين"
+      ],
+      "a": 3,
+      "why": "الصداقات والجماعات تكوّن الشبكة غير الرسمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "دراسات جامعة أيوا ناقشت كل أساليب القيادة التالية ما عدا _____.",
+      "opts": [
+       "الأوتوقراطي autocratic",
+       "المجامل accommodating",
+       "الحر laissez-faire",
+       "الديمقراطي democratic"
+      ],
+      "a": 1,
+      "why": "أساليب أيوا: أوتوقراطي وديمقراطي وحر.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "الهيكل المصفوفي Matrix يجمع بين:",
+      "opts": [
+       "الجغرافيا والعميل فقط",
+       "لا هيكل إطلاقًا",
+       "المبيعات والمحاسبة فقط",
+       "الهيكل الوظيفي وهيكل المنتج/المشروع"
+      ],
+      "a": 3,
+      "why": "الموظف قد يتبع مديرين في المصفوفي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "الهيكل الطويل له مستويات إدارية كثيرة",
+       "نطاق الإشراف لا يؤثر في الهيكل أبدًا",
+       "الهيكل الرسمي تصنعه الصداقات",
+       "اللامركزية تعني رئيسًا واحدًا يقرر كل شيء"
+      ],
+      "a": 0,
+      "why": "الطويل طبقات كثيرة ونطاق ضيق.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "سلسلة الأمر Chain of Command هي:",
+      "opts": [
+       "قناة تسويق",
+       "صداقات الموظفين",
+       "خط السلطة من الأعلى إلى الأسفل",
+       "خط إنتاج"
+      ],
+      "a": 2,
+      "why": "توضح من يتبع من.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٦) القيادة والتوجيه Leading",
+    "ex": "التوجيه Directing/Leading هو تحريك الناس أثناء التنفيذ: قيادة وتحفيز واتصال. القيادة Leadership هي التأثير في الناس عشان يشتغلوا بحماس نحو الهدف، وهي مختلفة عن الإدارة: المدير بيعتمد على سلطته الرسمية، والقائد بيأثر بشخصيته وثقة الناس فيه، والشخص ممكن يكون الاتنين. أنماط القيادة Leadership Styles: الأوتوقراطي Autocratic (يقرر لوحده — ينفع في الأزمات والطوارئ)، والديمقراطي Democratic (بيشارك الفريق في القرار — بيرفع الرضا والالتزام)، والحر/المفوّض Laissez-faire (يسيب الفريق يقرر — ينفع مع الخبراء). والقائد الشاطر بيغيّر أسلوبه حسب الموقف والناس (القيادة الموقفية Situational Leadership).",
+    "eg": "مثال: حريق في المخزن: المدير لازم يكون أوتوقراطي ويأمر فورًا من غير نقاش. أما تطوير منتج جديد مع فريق خبراء، فالأسلوب الديمقراطي بيطلع أفكار أحسن والتزام أكبر.",
+    "yt": "5dfpBV7GRE0",
+    "qs": [
+     {
+      "q": "القيادة/التوجيه يشمل أساسًا:",
+      "opts": [
+       "مراجعة الحسابات",
+       "التأثير في الناس وتحفيزهم لتحقيق الأهداف",
+       "رسم الهياكل التنظيمية",
+       "وضع الموازنات فقط"
+      ],
+      "a": 1,
+      "why": "القيادة وظيفة الناس.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "القائد الأوتوقراطي Autocratic:",
+      "opts": [
+       "يترك المجموعة تقرر كل شيء",
+       "لا يوجه أبدًا",
+       "يطلب من الموظفين القيادة",
+       "يتخذ القرارات وحده ويعطي الأوامر"
+      ],
+      "a": 3,
+      "why": "الأوتوقراطي قرار مركزي بيد القائد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "القائد الديمقراطي/التشاركي:",
+      "opts": [
+       "يتجنب كل القرارات",
+       "يعاقب المشاركة",
+       "يشرك الموظفين في اتخاذ القرار",
+       "يقرر وحده دائمًا"
+      ],
+      "a": 2,
+      "why": "المشاركة قد ترفع الالتزام.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "القيادة الحرة Laissez-faire تعني أن القائد:",
+      "opts": [
+       "يعطي المجموعة حرية شبه كاملة",
+       "يسيطر على كل تفصيلة",
+       "يضع قواعد صارمة",
+       "يقرر وحده"
+      ],
+      "a": 0,
+      "why": "أسلوب عدم التدخل ويناسب فرقًا خبيرة متحفزة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "نظرية السمات في القيادة تركز على:",
+      "opts": [
+       "مرتبات التابعين",
+       "التكنولوجيا",
+       "الخصائص الشخصية للقادة",
+       "الموقف فقط"
+      ],
+      "a": 2,
+      "why": "النظريات المبكرة بحثت عن سمات القائد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "أسلوب القيادة الفعال قد يعتمد على الموقف",
+       "أسلوب واحد الأفضل في كل مكان دائمًا",
+       "القادة لا يُطوَّرون أبدًا",
+       "التحفيز لا علاقة له بالقيادة"
+      ],
+      "a": 0,
+      "why": "نظريات الموقف توائم الأسلوب مع الموقف.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "مشرف يشرح المهام ويدرب الموظفين الجدد ويشجعهم يؤدي وظيفة:",
+      "opts": [
+       "التنظيم فقط",
+       "القيادة/التوجيه",
+       "الرقابة فقط",
+       "التخطيط فقط"
+      ],
+      "a": 1,
+      "why": "إرشاد الناس وتحفيزهم قيادة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "القوة المستندة إلى المنصب الرسمي للمدير هي:",
+      "opts": [
+       "قوة الخبرة Expert",
+       "قوة الإعجاب Referent",
+       "قوة المكافأة فقط",
+       "القوة الشرعية Legitimate"
+      ],
+      "a": 3,
+      "why": "المنصب يعطي سلطة شرعية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٧) الرقابة Controlling",
+    "ex": "الرقابة Controlling هي آخر وظيفة وبتقفل الدايرة: بنتأكد إن اللي حصل ماشي مع الخطة. خطواتها: ١) وضع معايير Standards (أرقام مستهدفة من الخطة)، ٢) قياس الأداء الفعلي Actual Performance، ٣) المقارنة وحساب الانحراف Deviation (الفرق بين الفعلي والمستهدف)، ٤) اتخاذ إجراء تصحيحي Corrective Action لو الانحراف كبير. أنواع الرقابة: وقائية/قبلية (قبل التنفيذ)، متزامنة (أثناء الشغل)، ولاحقة/بعدية (بعد ما يخلص). الرقابة مش تفتيش وعقاب؛ هدفها تصليح المسار بدري قبل ما المشكلة تكبر، وهي مرتبطة بالتخطيط: مفيش رقابة من غير خطة ومعايير.",
+    "eg": "مثال: هدف مبيعات الشهر 500,000 (معيار)، الفعلي 420,000، الانحراف = −80,000. المدير يدور على السبب (نقص مخزون؟ تسعير؟) وياخد إجراء تصحيحي: طلب بضاعة إضافية وعرض ترويجي، ويراقب الشهر اللي بعده.",
+    "yt": "ioAsUBuaoaE",
+    "qs": [
+     {
+      "q": "خطوات عملية الرقابة هي:",
+      "opts": [
+       "قياس ← تجاهل ← تكرار",
+       "وضع أهداف ← إغلاق الشركة",
+       "وضع معايير ← قياس الأداء ← مقارنة ← تصحيح الانحرافات",
+       "تصحيح ← تخطيط ← تعيين ← بيع"
+      ],
+      "a": 2,
+      "why": "الرقابة تحتاج معايير أولًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الرقابة المسبقة Feedforward تعمل:",
+      "opts": [
+       "قبل النشاط لمنع المشكلات",
+       "بعد النتائج فقط",
+       "أثناء العقاب",
+       "أبدًا"
+      ],
+      "a": 0,
+      "why": "المتزامنة أثناء واللاحقة بعد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "المعيار 100 وحدة/يوم والفعلي 85. الانحراف:",
+      "opts": [
+       "15 فوق المعيار",
+       "صفر",
+       "85 وحدة",
+       "15 وحدة تحت المعيار — قد يلزم إجراء تصحيحي"
+      ],
+      "a": 3,
+      "why": "100 − 85 = 15 نقص.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الموازنة أداة رقابة لأنها:",
+      "opts": [
+       "تلغي التخطيط",
+       "تضع مبالغ مخططة للمقارنة بالفعلي",
+       "تحل محل المديرين",
+       "تضمن الربح"
+      ],
+      "a": 1,
+      "why": "الموازنة مقابل الفعلي تكشف الفروق.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "الرقابة تعني عقاب الموظفين",
+       "الرقابة آخر السنة فقط",
+       "المعايير غير لازمة",
+       "الرقابة مرتبطة بالتخطيط — بلا خطط لا شيء نراقب ضده"
+      ],
+      "a": 3,
+      "why": "الخطط توفر معايير الرقابة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "فحص الجودة أثناء الإنتاج مثال على:",
+      "opts": [
+       "لا رقابة",
+       "رقابة متزامنة Concurrent",
+       "رقابة مسبقة Feedforward",
+       "رقابة لاحقة فقط"
+      ],
+      "a": 1,
+      "why": "الفحص أثناء العمل متزامن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "شكاوى العملاء التي تُراجع بعد البيع أساسًا:",
+      "opts": [
+       "رقابة متزامنة",
+       "تخطيط",
+       "رقابة لاحقة Feedback",
+       "رقابة مسبقة"
+      ],
+      "a": 2,
+      "why": "المعلومة بعد الحدث تغذية راجعة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الإدارة بالاستثناء تعني أن المديرين:",
+      "opts": [
+       "يركزون على الانحرافات المهمة فقط",
+       "يتجاهلون كل التقارير",
+       "يفحصون كل تفصيلة صغيرة",
+       "يستثنون الأصدقاء"
+      ],
+      "a": 0,
+      "why": "الفروق الكبيرة فقط تحتاج تدخلًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٨) اتخاذ القرار Decision Making",
+    "ex": "اتخاذ القرار Decision Making هو اختيار بديل من بدائل لحل مشكلة أو استغلال فرصة، وهو قلب شغل المدير. خطواته: ١) تحديد المشكلة Define the Problem بدقة، ٢) جمع المعلومات، ٣) توليد البدائل Alternatives، ٤) تقييم كل بديل (مكاسبه ومخاطره وتكلفته)، ٥) اختيار البديل الأنسب، ٦) التنفيذ، ٧) متابعة النتيجة وتقييمها. أنواع القرارات: مبرمجة Programmed (روتينية ومتكررة وليها قواعد جاهزة، زي إعادة طلب المخزون) وغير مبرمجة Non-Programmed (جديدة ومعقدة، زي فتح فرع في دولة جديدة). وظروف القرار: تأكد Certainty، مخاطرة Risk (احتمالات معروفة)، وعدم تأكد Uncertainty (معلومات ناقصة).",
+    "eg": "مثال: مبيعات فرع نزلت. المشكلة ممكن تكون أسعار أو خدمة أو منافس جديد. المدير يجمع بيانات، يقارن بدائل (تخفيض سعر، تدريب فريق، إعلان)، يختار الأنسب حسب التكلفة والأثر، ينفذ، وبعد شهر يقيس المبيعات تاني.",
+    "yt": "AyG152ayOGg",
+    "qs": [
+     {
+      "q": "الخطوة الأولى في اتخاذ القرار هي:",
+      "opts": [
+       "اختيار بديل",
+       "تنفيذ الحل",
+       "تقييم النتائج",
+       "تحديد المشكلة"
+      ],
+      "a": 3,
+      "why": "بلا تحديد مشكلة لا قرار جيد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "القرارات المبرمجة Programmed هي:",
+      "opts": [
+       "تُتخذ بلا معلومات",
+       "قرارات روتينية متكررة بإجراءات معروفة",
+       "فريدة وغير مهيكلة",
+       "تتخذها الإدارة العليا دائمًا"
+      ],
+      "a": 1,
+      "why": "غير المبرمجة مشكلات جديدة غير مهيكلة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "صح أم خطأ: القرارات المبرمجة تميل إلى التعقيد.",
+      "opts": [
+       "خطأ — هي روتينية ومهيكلة",
+       "صح",
+       "صح في البنوك فقط",
+       "لا يمكن التحديد"
+      ],
+      "a": 0,
+      "why": "التعقيد للقرارات غير المبرمجة.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "العقلانية المحدودة Bounded Rationality تعني أن متخذي القرار:",
+      "opts": [
+       "لا يستخدمون الحدس أبدًا",
+       "يعظمون الربح دائمًا",
+       "لا يستطيعون معالجة كل المعلومات فيرضون بحل مقبول",
+       "يعرفون كل البدائل تمامًا"
+      ],
+      "a": 2,
+      "why": "الرضا بحل جيد بما يكفي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "في حالة التأكد Certainty متخذ القرار:",
+      "opts": [
+       "يعرف نتيجة كل بديل",
+       "لا يعرف شيئًا",
+       "يخمن عشوائيًا",
+       "يتجنب القرار"
+      ],
+      "a": 0,
+      "why": "المخاطرة احتمالات معروفة وعدم التأكد مجهولة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "شجرة القرارات تساعد المديرين على:",
+      "opts": [
+       "تعيين الموظفين",
+       "تحديد المرتبات",
+       "رسم البدائل والاحتمالات والعوائد",
+       "رسم الهياكل التنظيمية"
+      ],
+      "a": 2,
+      "why": "القيمة المتوقعة = الاحتمال × العائد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "البديل أ: احتمال 60% ربح 100,000 واحتمال 40% صفر. القيمة المتوقعة =",
+      "opts": [
+       "100,000",
+       "40,000",
+       "160,000",
+       "60,000"
+      ],
+      "a": 3,
+      "why": "0.6 × 100,000 = 60,000.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "ميزة اتخاذ القرار الجماعي هي:",
+      "opts": [
+       "لا صراع أبدًا",
+       "معلومات أكثر وآراء متنوعة",
+       "أسرع دائمًا",
+       "شخص واحد يهيمن دائمًا"
+      ],
+      "a": 1,
+      "why": "المجموعات تجمع المعرفة لكنها أبطأ.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "٩) التحفيز Motivation ونظرية ماسلو",
+    "ex": "التحفيز Motivation هو الدافع اللي بيخلي الموظف يشتغل بحماس ويستمر. الحوافز Incentives نوعين: مادية (مرتب، مكافأة Bonus، عمولة) ومعنوية (تقدير، ترقية، تدريب، بيئة كويسة). نظرية ماسلو Maslow's Hierarchy بتقول احتياجات الإنسان خمس مستويات بالترتيب: ١) فسيولوجية (أكل ومرتب يكفي)، ٢) الأمان Safety (وظيفة ثابتة وتأمين)، ٣) اجتماعية Social (فريق وعلاقات)، ٤) التقدير Esteem (احترام ومكانة)، ٥) تحقيق الذات Self-Actualization (إبداع ونمو). الفكرة للمدير: الموظف اللي مرتبه ما بيكفيش أكله مش هيتحفز بشهادة تقدير؛ لازم تشبع الاحتياج اللي واقف عنده الأول. ونظرية هيرزبرج بتفرق بين عوامل صحية Hygiene (مرتب وظروف — غيابها يزعّل) وعوامل محفزة Motivators (إنجاز وتقدير — وجودها يحمّس).",
+    "eg": "مثال: موظف مبيعات مرتبه ثابت ومش بيزيد مهما باع، حماسه بيقل. الحل: عمولة على المبيعات (مادي) + لقب أفضل موظف الشهر (معنوي). وموظف قلقان من الفصل، أول تحفيز ليه إحساس بالأمان الوظيفي.",
+    "yt": "qlZWkeNoIfY",
+    "qs": [
+     {
+      "q": "في هرم ماسلو Maslow الحاجات الأساسية أولًا هي:",
+      "opts": [
+       "الحاجات الفسيولوجية (طعام وماء ومأوى)",
+       "تحقيق الذات",
+       "حاجات التقدير",
+       "الحاجات الاجتماعية"
+      ],
+      "a": 0,
+      "why": "فسيولوجية ← أمان ← اجتماعية ← تقدير ← تحقيق ذات.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "حاجات الأمان عند ماسلو تشمل:",
+      "opts": [
+       "المكانة",
+       "الإبداع",
+       "الأمن الوظيفي وظروف عمل آمنة",
+       "الصداقة"
+      ],
+      "a": 2,
+      "why": "الأمان بعد الحاجات الفسيولوجية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "تحقيق الذات Self-Actualization يعني:",
+      "opts": [
+       "تجنب العمل",
+       "بلوغ أقصى إمكانات الفرد ونموه",
+       "كسب أعلى مرتب",
+       "أصدقاء كثيرون"
+      ],
+      "a": 1,
+      "why": "هو قمة هرم ماسلو.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "حسب ماسلو، الحاجة المشبعة:",
+      "opts": [
+       "تحفز أكثر",
+       "تختفي من الهرم",
+       "تصبح حاجة أمان",
+       "لا تعود تحفز السلوك بقوة"
+      ],
+      "a": 3,
+      "why": "ينتقل الفرد للحاجة التالية غير المشبعة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "عوامل الوقاية Hygiene عند هيرزبرج تشمل:",
+      "opts": [
+       "المسؤولية",
+       "المرتب وظروف العمل",
+       "الإنجاز",
+       "التقدير"
+      ],
+      "a": 1,
+      "why": "الوقاية تمنع عدم الرضا والمحفزات تصنع الرضا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "أي مما يلي عامل محفز عند هيرزبرج؟",
+      "opts": [
+       "المرتب",
+       "سياسة الشركة",
+       "الأمن الوظيفي",
+       "الإنجاز والتقدير"
+      ],
+      "a": 3,
+      "why": "الإنجاز والتقدير والنمو محفزات.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "نظرية X تفترض أن الموظفين:",
+      "opts": [
+       "يكرهون العمل ويحتاجون رقابة",
+       "يحبون العمل طبيعيًا",
+       "يطلبون المسؤولية دائمًا",
+       "لا يحتاجون إشرافًا"
+      ],
+      "a": 0,
+      "why": "نظرية Y العمل طبيعي والناس تطلب المسؤولية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "موظف يعمل أساسًا للانتماء لفريق ودود. عند ماسلو هذه حاجة:",
+      "opts": [
+       "أمان",
+       "تحقيق ذات",
+       "اجتماعية Social",
+       "فسيولوجية"
+      ],
+      "a": 2,
+      "why": "الانتماء والصداقة حاجات اجتماعية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   },
+   {
+    "t": "١٠) الاتصال الإداري Communication",
+    "ex": "الاتصال Communication هو تبادل المعلومات والأفكار بين طرفين، وهو العمود الفقري للتوجيه. عناصر عملية الاتصال: المرسل Sender (بيصيغ الفكرة)، الرسالة Message، الوسيلة/القناة Channel (اجتماع، إيميل، تليفون)، المستقبل Receiver (بيفسر الرسالة)، والتغذية الراجعة Feedback (رد المستقبل اللي بيأكد الفهم). الاتصال الفعّال بيحصل لما المستقبل يفهم الرسالة زي ما المرسل قصدها بالظبط، والتغذية الراجعة هي اللي بتكشف سوء الفهم. أنواعه: رسمي Formal (حسب الهيكل) وغير رسمي Informal (علاقات وإشاعات)، ونازل Downward (من المدير للفريق)، وصاعد Upward (من الفريق للمدير)، وأفقي Horizontal (بين نفس المستوى). معوقات الاتصال: تشويش Noise، لغة معقدة، افتراضات، وضغط وقت.",
+    "eg": "مثال: مدير بعت إيميل «خلصوا التقرير بسرعة» من غير معاد محدد، فكل واحد فهم بسرعة بمعنى مختلف. الاتصال الفعّال: «التقرير يخلص الخميس 12 ظهرًا، وأكدوا الاستلام» — رسالة واضحة + تغذية راجعة.",
+    "yt": "DTAy88pWtNk",
+    "qs": [
+     {
+      "q": "الاتصال هو نقل وفهم ______________.",
+      "opts": [
+       "الكلمات words",
+       "المعنى meaning",
+       "الأفكار Ideas",
+       "المفاهيم concepts"
+      ],
+      "a": 1,
+      "why": "الاتصال يشترط فهم المعنى لا إرساله فقط.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "الاتصال بين شخصين أو أكثر يسمى ___________.",
+      "opts": [
+       "اتصال تنظيمي organizational",
+       "extra personal",
+       "اتصال ذاتي intrapersonal",
+       "اتصال بين-شخصي interpersonal"
+      ],
+      "a": 3,
+      "why": "الذاتي داخل النفس.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "__________ هو المنتج المادي الفعلي الذي يرمّزه المرسل.",
+      "opts": [
+       "ملحوظة مكتوبة",
+       "إشارة يد",
+       "الرسالة A message",
+       "فكرة An idea"
+      ],
+      "a": 2,
+      "why": "الناتج المرمّز هو الرسالة.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "__________ هو التلاعب المتعمد بالمعلومات لتبدو أكثر ملاءمة للمستقبل.",
+      "opts": [
+       "التصفية Filtering",
+       "Spin",
+       "الترميز Encoding",
+       "التلفيق Fabricating"
+      ],
+      "a": 0,
+      "why": "التصفية تحجب أو تتلاعب بالمعلومات.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "صح أم خطأ: الحلقة الأخيرة في عملية الاتصال هي التغذية الراجعة Feedback.",
+      "opts": [
+       "صح في الكتابة فقط",
+       "لا يمكن التحديد",
+       "صح",
+       "خطأ"
+      ],
+      "a": 2,
+      "why": "التغذية الراجعة تؤكد الفهم وتغلق الحلقة.",
+      "src": "past",
+      "srcNote": "Islamic University of Gaza, Faculty of Commerce, Business Administration (2) final exam 2011/2012 (verbatim English)"
+     },
+     {
+      "q": "التشويش Noise في الاتصال يعني:",
+      "opts": [
+       "أي شيء يشوّه الرسالة أو يعيقها",
+       "الصوت العالي فقط",
+       "التغذية الراجعة",
+       "القناة"
+      ],
+      "a": 0,
+      "why": "التشويش قد يكون ماديًا أو نفسيًا أو دلاليًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الاتصال النازل Downward يتدفق:",
+      "opts": [
+       "من العملاء إلى الملاك",
+       "من المديرين إلى المرؤوسين",
+       "من العمال إلى المديرين",
+       "بين المتساوين"
+      ],
+      "a": 1,
+      "why": "الصاعد عكسه والأفقي بين الأقران.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     },
+     {
+      "q": "الإنصات الفعال Active Listening يتطلب:",
+      "opts": [
+       "المقاطعة بسرعة",
+       "الحكم أثناء الاستماع",
+       "تعدد المهام",
+       "انتباهًا كاملًا وفهمًا وتغذية راجعة"
+      ],
+      "a": 3,
+      "why": "الاستماع للمعنى الكامل بلا حكم مبكر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Management textbook topics (POLC framework; Robbins/Coulter outline)"
+     }
+    ]
+   }
+  ]
+ }
+]

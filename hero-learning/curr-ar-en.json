@@ -1,0 +1,2276 @@
+{
+ "arabic": [
+  {
+   "t": "أنا وحلمي: كل منا له حلم وصندوق الأحلام",
+   "ex": "كل واحد فينا عنده حلم نفسه يحققه لما يكبر. الحلم مش بيتحقق بالنوم، بيتحقق بالمذاكرة والتمرين والصبر. صندوق الأحلام فكرة حلوة: نكتب حلمنا وخطوات صغيرة توصّلنا له. كلمات: حلم = أمنية، يجتهد = يتعب ويحاول، يحقق = يوصل لهدفه. نحو: المثنى يدل على اثنين، ونزود (ان) أو (ين): كتاب ← كتابان، ولد ← ولدان.",
+   "eg": "مثال: «الطالبان مجتهدان». طالبان = اثنان. و«رأيت الطالبين» طالبين مثنى برضه.",
+   "qs": [
+    {
+     "q": "اختر: معنى كلمة «حلم»:",
+     "opts": [
+      "أمنية نريد تحقيقها",
+      "نوم طويل",
+      "لعبة جديدة",
+      "مكان بعيد"
+     ],
+     "a": 0,
+     "why": "الحلم أمنية نسعى لها.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: يتحقق الحلم بـ........",
+     "opts": [
+      "اللعب فقط",
+      "المذاكرة والتمرين والصبر",
+      "النوم طول اليوم",
+      "الانتظار دون عمل"
+     ],
+     "a": 1,
+     "why": "الحلم يحتاج عملًا وصبرًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر المثنى من كلمة «كتاب»:",
+     "opts": [
+      "كتاب",
+      "كاتب",
+      "كتابان",
+      "كتب"
+     ],
+     "a": 2,
+     "why": "المثنى يدل على اثنين ونزود «ان».",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: كلمة «يجتهد» تقابل معنى:",
+     "opts": [
+      "ينام مبكرًا",
+      "يلعب بسرعة",
+      "يضحك كثيرًا",
+      "يحاول ويتعب لينجح"
+     ],
+     "a": 3,
+     "why": "يجتهد يعني يبذل مجهودًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «الطالبان» تدل على طالب واحد.",
+     "opts": [
+      "خطأ",
+      "صح",
+      "صح أحيانًا",
+      "لا توجد إجابة"
+     ],
+     "a": 0,
+     "why": "«الطالبان» مثنى، تدل على اثنين.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: في جملة «رأيتُ الطالبين» كلمة «الطالبين»:",
+     "opts": [
+      "فعل",
+      "مثنى",
+      "مفرد",
+      "جمع"
+     ],
+     "a": 1,
+     "why": "آخرها «ين» وتدل على اثنين.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: صندوق الأحلام نكتب فيه حلمنا و........",
+     "opts": [
+      "ألوانًا كثيرة",
+      "قصصًا قديمة",
+      "خطوات صغيرة توصلنا له",
+      "أسماء أصدقائنا فقط"
+     ],
+     "a": 2,
+     "why": "الخطوات الصغيرة تقربنا من الحلم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الجملة التي فيها مثنى:",
+     "opts": [
+      "المعلم مخلص",
+      "المعلمون مخلصون",
+      "أحب المعلم",
+      "المعلمان مخلصان"
+     ],
+     "a": 3,
+     "why": "«المعلمان» و«مخلصان» مثنى.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "من أنا؟ واسلمي يا مصر",
+   "ex": "«من أنا؟» يعني أعرف نفسي: اسمي، صفاتي الحلوة، والحاجات اللي بعرف أعملها. كل واحد مميز بحاجة. «اسلمي يا مصر» نشيد بيحببنا في بلدنا مصر، وندعي لها تفضل آمنة وقوية. كلمات: وطن = بلدنا، آمنة = في سلام، مميز = مختلف بحاجة حلوة. نحو: الضمائر كلمات تقوم مكان الاسم: أنا، نحن، هو، هي، أنتَ، أنتِ، هم.",
+   "eg": "مثال: «أنا أحب مصر». أنا ضمير. «هي تذاكر» هي ضمير للبنت.",
+   "qs": [
+    {
+     "q": "اختر: معنى كلمة «وطن»:",
+     "opts": [
+      "الحديقة",
+      "بلدنا التي نعيش فيها",
+      "المدرسة",
+      "الشارع"
+     ],
+     "a": 1,
+     "why": "الوطن هو بلدنا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: الضمير في «نحن نحب مصر» هو ........",
+     "opts": [
+      "مصر",
+      "في",
+      "نحن",
+      "نحب"
+     ],
+     "a": 2,
+     "why": "«نحن» ضمير يقوم مقام الاسم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الضمير المناسب: «........ تلعب بالكرة» (للبنت)",
+     "opts": [
+      "هو",
+      "هم",
+      "نحن",
+      "هي"
+     ],
+     "a": 3,
+     "why": "«هي» ضمير للبنت الواحدة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: كلمة «مميز» تقابل معنى:",
+     "opts": [
+      "مختلف بحاجة حلوة",
+      "سريع جدًا",
+      "كبير الحجم",
+      "حزين"
+     ],
+     "a": 0,
+     "why": "المميز عنده صفة حلوة تميزه.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «أنا» ضمير.",
+     "opts": [
+      "لا توجد إجابة",
+      "صح",
+      "خطأ",
+      "أحيانًا فقط"
+     ],
+     "a": 1,
+     "why": "«أنا» من الضمائر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: في نشيد «اسلمي يا مصر» ندعو لمصر أن:",
+     "opts": [
+      "تنام طويلًا",
+      "تتغير ألوانها",
+      "تبقى آمنة وقوية",
+      "تسافر بعيدًا"
+     ],
+     "a": 2,
+     "why": "اسلمي يعني كوني في سلام.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: «........ مجتهد» (للولد) نختار:",
+     "opts": [
+      "هي",
+      "أنتِ",
+      "هن",
+      "هو"
+     ],
+     "a": 3,
+     "why": "«هو» ضمير للولد الواحد.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الجملة التي فيها ضمير:",
+     "opts": [
+      "هم يحبون وطنهم",
+      "الكتاب جديد",
+      "الجو جميل",
+      "المدرسة كبيرة"
+     ],
+     "a": 0,
+     "why": "«هم» ضمير.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "أخلاقي حياتي: قوة الأخلاق والغالي المجاني",
+   "ex": "الأخلاق الحلوة قوة: الصدق، الأمانة، ومساعدة الناس بتخلي الناس تحبنا وتثق فينا. فيه حاجات غالية بس مجانية: الابتسامة، الكلمة الحلوة، والشكر، دي ما بتتشراش بفلوس بس قيمتها كبيرة. كلمات: صادق = يقول الحقيقة، أمين = يحفظ الأمانة، مجاني = من غير فلوس. نحو: جمع المذكر السالم يدل على أكثر من اثنين ونزود (ون) أو (ين): معلم ← معلمون، مجتهد ← مجتهدون.",
+   "eg": "مثال: «المجتهدون ناجحون». مجتهدون وناجحون جمع مذكر سالم.",
+   "qs": [
+    {
+     "q": "اختر: معنى كلمة «صادق»:",
+     "opts": [
+      "سريع",
+      "قوي",
+      "يقول الحقيقة",
+      "يضحك كثيرًا"
+     ],
+     "a": 2,
+     "why": "الصادق يقول الحقيقة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: الشخص الأمين ........",
+     "opts": [
+      "يخفي حاجة الناس",
+      "يكذب على أصحابه",
+      "يأخذ ما ليس له",
+      "يحفظ الأمانة ويرجعها"
+     ],
+     "a": 3,
+     "why": "الأمين يحفظ الأمانة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر جمع المذكر السالم من «لاعب»:",
+     "opts": [
+      "لاعبون",
+      "لاعبان",
+      "لاعبات",
+      "ملاعب"
+     ],
+     "a": 0,
+     "why": "نزود «ون»: لاعبون.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «مجاني» تقابل معنى:",
+     "opts": [
+      "كبير",
+      "من غير فلوس",
+      "غالي الثمن",
+      "جديد"
+     ],
+     "a": 1,
+     "why": "المجاني لا ندفع له مالًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ الابتسامة والكلمة الحلوة من الحاجات الغالية المجانية.",
+     "opts": [
+      "أحيانًا فقط",
+      "لا توجد إجابة",
+      "صح",
+      "خطأ"
+     ],
+     "a": 2,
+     "why": "قيمتها كبيرة ولا تُشترى بمال.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: كلمة «الفلاحون» في «الفلاحون نشيطون»:",
+     "opts": [
+      "مثنى",
+      "مفرد",
+      "فعل",
+      "جمع مذكر سالم"
+     ],
+     "a": 3,
+     "why": "آخرها «ون» وتدل على أكثر من اثنين.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: جمع المذكر السالم من «مجتهد» هو ........",
+     "opts": [
+      "مجتهدون",
+      "مجتهدان",
+      "مجتهدة",
+      "اجتهاد"
+     ],
+     "a": 0,
+     "why": "نزود «ون» على المفرد.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر التصرف الذي يدل على الأخلاق الحلوة:",
+     "opts": [
+      "الصراخ في وجه الناس",
+      "مساعدة الناس والصدق معهم",
+      "الكذب على الأصدقاء",
+      "أخذ حاجة غيرنا"
+     ],
+     "a": 1,
+     "why": "الصدق والمساعدة من الأخلاق الحلوة.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "فكر قليلًا تربح كثيرًا وطريق السعادة",
+   "ex": "قبل ما نتكلم أو نتصرف، نفكر شوية: الكلمة دي هتزعل حد؟ التصرف ده صح؟ التفكير القليل يوفر علينا مشاكل كتير. طريق السعادة: نرضى، نشكر، نساعد، ونعمل الصح. كلمات: يفكر = يستخدم عقله، يربح = يكسب، سعادة = فرح وراحة قلب. نحو: الجملة الاسمية تبدأ باسم: المبتدأ هو أول اسم بنتكلم عنه، والخبر بيكمل المعنى ويقول عنه إيه.",
+   "eg": "مثال: «العلمُ نافعٌ». العلم = مبتدأ، نافع = خبر.",
+   "qs": [
+    {
+     "q": "اختر: المبتدأ في «الحديقةُ جميلةٌ» هو:",
+     "opts": [
+      "جميلة",
+      "في",
+      "لا يوجد",
+      "الحديقة"
+     ],
+     "a": 3,
+     "why": "المبتدأ أول اسم نتكلم عنه.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: الخبر في «الطالبُ مجتهدٌ» هو ........",
+     "opts": [
+      "مجتهد",
+      "الطالب",
+      "ال",
+      "في"
+     ],
+     "a": 0,
+     "why": "«مجتهد» يخبرنا عن الطالب.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر معنى «فكر قليلًا تربح كثيرًا»:",
+     "opts": [
+      "لا تفكر أبدًا",
+      "فكر قبل أن تتصرف تكسب",
+      "تكلم بسرعة دائمًا",
+      "نم كثيرًا"
+     ],
+     "a": 1,
+     "why": "التفكير قبل التصرف يمنع المشاكل.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: كلمة «يربح» تقابل معنى:",
+     "opts": [
+      "ينام",
+      "يجري",
+      "يكسب",
+      "يخسر"
+     ],
+     "a": 2,
+     "why": "يربح يعني يكسب.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ الجملة الاسمية تبدأ باسم.",
+     "opts": [
+      "خطأ",
+      "أحيانًا فقط",
+      "لا توجد إجابة",
+      "صح"
+     ],
+     "a": 3,
+     "why": "الجملة الاسمية تبدأ باسم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الجملة الاسمية:",
+     "opts": [
+      "الشمس مشرقة",
+      "يلعب الولد",
+      "اكتب الدرس",
+      "ذهب أحمد"
+     ],
+     "a": 0,
+     "why": "بدأت باسم: الشمس.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: من طريق السعادة أن نشكر و........",
+     "opts": [
+      "نترك عملنا",
+      "نساعد ونعمل الصح",
+      "نزعل الناس",
+      "نكذب"
+     ],
+     "a": 1,
+     "why": "الشكر والمساعدة من طريق السعادة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: في «العلمُ نافعٌ» كلمة «نافع»:",
+     "opts": [
+      "فعل",
+      "حرف",
+      "خبر",
+      "مبتدأ"
+     ],
+     "a": 2,
+     "why": "«نافع» تكمل المعنى وتخبر عن العلم.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "رسالة لأصدقاء الطبيعة والشجرة العجوز",
+   "ex": "الطبيعة حوالينا: شجر، نيل، هوا، وحيوانات. صديق الطبيعة يحافظ عليها: ما يرميش زبالة، يزرع، ويوفر المية. الشجرة العجوز علمتنا إن الشجرة بتدي ضل وثمار وهوا نضيف، ولازم نحميها وما نقطعهاش. كلمات: يحافظ = يحمي، ظل = ضل، عجوز = كبيرة في السن. نحو: الأسماء الموصولة: الذي (للولد)، التي (للبنت)، اللذان، اللتان، الذين، اللاتي.",
+   "eg": "مثال: «الولد الذي يزرع شجرة بطل». الذي اسم موصول. «البنت التي تحافظ على النيل شاطرة».",
+   "qs": [
+    {
+     "q": "اختر: معنى كلمة «يحافظ»:",
+     "opts": [
+      "يحمي",
+      "يقطع",
+      "يرمي",
+      "ينسى"
+     ],
+     "a": 0,
+     "why": "يحافظ يعني يحمي.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: صديق الطبيعة لا يرمي ........",
+     "opts": [
+      "الكرة لصاحبه",
+      "الزبالة في الشارع",
+      "الماء على الزرع",
+      "البذور في الأرض"
+     ],
+     "a": 1,
+     "why": "رمي الزبالة يؤذي الطبيعة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الاسم الموصول المناسب: «الولد ........ يزرع شجرة بطل»",
+     "opts": [
+      "اللاتي",
+      "اللتان",
+      "الذي",
+      "التي"
+     ],
+     "a": 2,
+     "why": "«الذي» للولد الواحد.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «عجوز» تقابل معنى:",
+     "opts": [
+      "صغيرة جدًا",
+      "سريعة",
+      "جديدة",
+      "كبيرة في السن"
+     ],
+     "a": 3,
+     "why": "العجوز كبيرة في السن.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ الشجرة تعطينا ظلًا وثمارًا وهواءً نظيفًا.",
+     "opts": [
+      "صح",
+      "خطأ",
+      "أحيانًا فقط",
+      "لا توجد إجابة"
+     ],
+     "a": 0,
+     "why": "الشجرة تنفعنا بظلها وثمارها.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الاسم الموصول المناسب: «البنت ........ تحافظ على النيل شاطرة»",
+     "opts": [
+      "اللذان",
+      "التي",
+      "الذي",
+      "الذين"
+     ],
+     "a": 1,
+     "why": "«التي» للبنت الواحدة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: نوفر الماء ولا ........",
+     "opts": [
+      "نسقي به الزرع",
+      "نغسل به أيدينا",
+      "نهدره",
+      "نشربه"
+     ],
+     "a": 2,
+     "why": "توفير الماء يعني لا نهدره.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر التصرف الصحيح مع الشجرة:",
+     "opts": [
+      "نقطع أغصانها للعب",
+      "نرمي الزبالة تحتها",
+      "نكتب على جذعها بسكين",
+      "نحميها ولا نقطعها"
+     ],
+     "a": 3,
+     "why": "حماية الشجرة واجب صديق الطبيعة.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "أفعال صغيرة نتائج كبيرة وفي البستان",
+   "ex": "فعل صغير ممكن يعمل نتيجة كبيرة: نطفي النور، نوفر المية، نزرع بذرة، أو نساعد صاحبنا. في البستان بنشوف ورد وثمار ونحل وفراشات، ونتعلم نهتم بالنبات. كلمات: بستان = حديقة كبيرة فيها شجر وثمار، بذرة = أول ما نزرع، نتيجة = اللي يحصل بعد الفعل. نحو: التنوين نون ساكنة في آخر الاسم نسمعها وما نكتبهاش نون: كتابٌ، كتابًا، كتابٍ.",
+   "eg": "مثال: «زرعتُ وردةً». وردةً آخرها تنوين بالفتح. «في البستانِ وردٌ» تنوين بالكسر والضم.",
+   "qs": [
+    {
+     "q": "اختر: معنى كلمة «بستان»:",
+     "opts": [
+      "سوق كبير",
+      "حديقة كبيرة فيها شجر وثمار",
+      "غرفة صغيرة",
+      "شارع واسع"
+     ],
+     "a": 1,
+     "why": "البستان حديقة كبيرة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: فعل صغير مثل زرع بذرة ممكن يعمل ........",
+     "opts": [
+      "صوتًا عاليًا",
+      "ظلامًا",
+      "نتيجة كبيرة",
+      "مشكلة كبيرة"
+     ],
+     "a": 2,
+     "why": "الأفعال الصغيرة لها نتائج كبيرة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الكلمة التي آخرها تنوين بالفتح:",
+     "opts": [
+      "وردة",
+      "الوردة",
+      "وردات",
+      "وردةً"
+     ],
+     "a": 3,
+     "why": "«وردةً» آخرها تنوين بالفتح.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «نتيجة» تقابل معنى:",
+     "opts": [
+      "الذي يحصل بعد الفعل",
+      "أول الفعل",
+      "اسم مكان",
+      "لون جميل"
+     ],
+     "a": 0,
+     "why": "النتيجة ما يحصل بعد الفعل.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ التنوين نون ساكنة نسمعها ولا نكتبها نونًا.",
+     "opts": [
+      "لا توجد إجابة",
+      "صح",
+      "خطأ",
+      "أحيانًا فقط"
+     ],
+     "a": 1,
+     "why": "نسمع التنوين ولا نكتبه نونًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الكلمة التي فيها تنوين بالضم:",
+     "opts": [
+      "كتابٍ",
+      "الكتاب",
+      "كتابٌ",
+      "كتابًا"
+     ],
+     "a": 2,
+     "why": "«كتابٌ» آخرها تنوين بالضم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: في البستان نشاهد وردًا وثمارًا و........",
+     "opts": [
+      "سيارات كثيرة",
+      "سفنًا",
+      "طائرات",
+      "نحلًا وفراشات"
+     ],
+     "a": 3,
+     "why": "النحل والفراشات في البستان.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الفعل الصغير النافع:",
+     "opts": [
+      "إطفاء النور عند الخروج",
+      "ترك الماء مفتوحًا",
+      "رمي الورق في الأرض",
+      "قطع الورد كله"
+     ],
+     "a": 0,
+     "why": "إطفاء النور يوفر الكهرباء.",
+     "src": "exam-style"
+    }
+   ]
+  }
+ ],
+ "english": [
+  {
+   "t": "Unit 1: Five Senses and Healthy Habits",
+   "ex": "الحواس الخمسة: see أشوف بالعين، hear أسمع بالأذن، smell أشم بالأنف، taste أتذوق باللسان، touch ألمس باليد. عادات صحية: eat healthy food آكل أكل صحي، drink water أشرب مية، brush my teeth أغسل سناني، sleep early أنام بدري، exercise أعمل رياضة.",
+   "eg": "Example: I see with my eyes. I hear with my ears. I drink water every day.",
+   "qs": [
+    {
+     "q": "Choose: I ___ with my eyes.",
+     "opts": [
+      "see",
+      "hear",
+      "smell",
+      "taste"
+     ],
+     "a": 0,
+     "why": "نشوف بالعين: see.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: I hear with my ___.",
+     "opts": [
+      "hands",
+      "ears",
+      "eyes",
+      "nose"
+     ],
+     "a": 1,
+     "why": "نسمع بالأذن: ears.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «smell» means:",
+     "opts": [
+      "ألمس باليد",
+      "أتذوق باللسان",
+      "أشم بالأنف",
+      "أرى بالعين"
+     ],
+     "a": 2,
+     "why": "smell يعني أشم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the healthy habit:",
+     "opts": [
+      "sleep very late",
+      "eat only sweets",
+      "never brush my teeth",
+      "drink water every day"
+     ],
+     "a": 3,
+     "why": "شرب الماء عادة صحية.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? We taste with our tongue.",
+     "opts": [
+      "True",
+      "False",
+      "Sometimes only",
+      "No answer"
+     ],
+     "a": 0,
+     "why": "نتذوق باللسان.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: ___ my teeth every day.",
+     "opts": [
+      "Touch",
+      "Brush",
+      "Drink",
+      "Sleep"
+     ],
+     "a": 1,
+     "why": "نغسل أسناننا: brush my teeth.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: I ___ with my hands.",
+     "opts": [
+      "hear",
+      "taste",
+      "touch",
+      "see"
+     ],
+     "a": 2,
+     "why": "نلمس باليد: touch.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «sleep early» means:",
+     "opts": [
+      "آكل أكلًا صحيًا",
+      "أعمل رياضة",
+      "أشرب ماء",
+      "أنام بدري"
+     ],
+     "a": 3,
+     "why": "sleep early يعني أنام بدري.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Unit 2: Helping Our Community",
+   "ex": "نساعد مجتمعنا: help my neighbours أساعد جيراني، clean the street أنضف الشارع، plant trees أزرع شجر، recycle أعيد التدوير، be kind أكون طيب. كلمات: community = المجتمع/الحي، neighbour = جار، together = مع بعض. نقول: We can help. إحنا نقدر نساعد.",
+   "eg": "Example: We plant trees in our street. I help my neighbour.",
+   "qs": [
+    {
+     "q": "Choose: We ___ trees in our street.",
+     "opts": [
+      "sleep",
+      "plant",
+      "eat",
+      "drink"
+     ],
+     "a": 1,
+     "why": "نزرع الشجر: plant trees.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: I help my ___.",
+     "opts": [
+      "street",
+      "tree",
+      "neighbour",
+      "book"
+     ],
+     "a": 2,
+     "why": "أساعد جاري: neighbour.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «community» means:",
+     "opts": [
+      "المدرسة فقط",
+      "الحديقة",
+      "السوق",
+      "المجتمع / الحي"
+     ],
+     "a": 3,
+     "why": "community يعني المجتمع.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: We can ___ the street.",
+     "opts": [
+      "clean",
+      "taste",
+      "hear",
+      "smell"
+     ],
+     "a": 0,
+     "why": "ننظف الشارع: clean.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? Recycling helps our community.",
+     "opts": [
+      "No answer",
+      "True",
+      "False",
+      "Sometimes only"
+     ],
+     "a": 1,
+     "why": "إعادة التدوير تساعد المجتمع.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: ___ kind to people.",
+     "opts": [
+      "Clean",
+      "Recycle",
+      "Be",
+      "Plant"
+     ],
+     "a": 2,
+     "why": "be kind يعني كن طيبًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «together» means:",
+     "opts": [
+      "وحدي",
+      "بعيدًا",
+      "بسرعة",
+      "مع بعض"
+     ],
+     "a": 3,
+     "why": "together يعني معًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the good action:",
+     "opts": [
+      "We help our neighbours.",
+      "We throw rubbish in the street.",
+      "We break the trees.",
+      "We shout at people."
+     ],
+     "a": 0,
+     "why": "مساعدة الجيران عمل طيب.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Unit 3: Animals",
+   "ex": "حيوانات: elephant فيل كبير، giraffe زرافة رقبتها طويلة، lion أسد، monkey قرد، crocodile تمساح، hippo فرس النهر. صفات: big كبير، small صغير، fast سريع، slow بطيء، tall طويل. نقارن: bigger than أكبر من، faster than أسرع من.",
+   "eg": "Example: The giraffe is taller than the lion. The elephant is big.",
+   "qs": [
+    {
+     "q": "Choose: The giraffe has a long ___.",
+     "opts": [
+      "ear",
+      "leg",
+      "neck",
+      "tail"
+     ],
+     "a": 2,
+     "why": "الزرافة رقبتها طويلة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: An elephant is ___.",
+     "opts": [
+      "small",
+      "slow only",
+      "tall only",
+      "big"
+     ],
+     "a": 3,
+     "why": "الفيل كبير: big.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «crocodile» means:",
+     "opts": [
+      "تمساح",
+      "أسد",
+      "قرد",
+      "زرافة"
+     ],
+     "a": 0,
+     "why": "crocodile يعني تمساح.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: The giraffe is ___ than the lion.",
+     "opts": [
+      "more tall",
+      "taller",
+      "tall",
+      "tallest only"
+     ],
+     "a": 1,
+     "why": "نقارن بـ taller than.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? A monkey is an animal.",
+     "opts": [
+      "Sometimes only",
+      "No answer",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "why": "القرد حيوان.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: A hippo is a ___ animal. (فرس النهر)",
+     "opts": [
+      "tiny",
+      "fast only",
+      "small",
+      "big"
+     ],
+     "a": 3,
+     "why": "فرس النهر حيوان كبير.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «slow» is the opposite of:",
+     "opts": [
+      "fast",
+      "big",
+      "tall",
+      "small"
+     ],
+     "a": 0,
+     "why": "slow عكسها fast.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the correct sentence:",
+     "opts": [
+      "Elephant than monkey big.",
+      "The elephant is bigger than the monkey.",
+      "The elephant is big than the monkey.",
+      "The elephant bigger monkey."
+     ],
+     "a": 1,
+     "why": "نقارن بـ bigger than.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Unit 4: Places in Egypt, My City and Big Numbers",
+   "ex": "أماكن في مصر: the Pyramids الأهرامات، the Nile النيل، the museum المتحف، the library المكتبة، the market السوق، the hospital المستشفى. أرقام كبيرة: one hundred = 100، two hundred = 200، one thousand = 1,000. نسأل: Where is the museum? فين المتحف؟",
+   "eg": "Example: The Pyramids are in Giza. There are two hundred books.",
+   "qs": [
+    {
+     "q": "Choose: The Pyramids are in ___.",
+     "opts": [
+      "the sea",
+      "the library",
+      "the market",
+      "Giza"
+     ],
+     "a": 3,
+     "why": "الأهرامات في الجيزة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: Where is the ___? I want a book.",
+     "opts": [
+      "library",
+      "hospital",
+      "market",
+      "Nile"
+     ],
+     "a": 0,
+     "why": "الكتب في المكتبة: library.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «museum» means:",
+     "opts": [
+      "مكتبة",
+      "متحف",
+      "مستشفى",
+      "سوق"
+     ],
+     "a": 1,
+     "why": "museum يعني متحف.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: one hundred = ___",
+     "opts": [
+      "1,000",
+      "200",
+      "100",
+      "10"
+     ],
+     "a": 2,
+     "why": "one hundred تساوي 100.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? The Nile is a river in Egypt.",
+     "opts": [
+      "False",
+      "Sometimes only",
+      "No answer",
+      "True"
+     ],
+     "a": 3,
+     "why": "النيل نهر في مصر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: There are two ___ books. (200)",
+     "opts": [
+      "hundred",
+      "thousand",
+      "ten",
+      "one"
+     ],
+     "a": 0,
+     "why": "two hundred يعني 200.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «hospital» means:",
+     "opts": [
+      "مكتبة",
+      "مستشفى",
+      "متحف",
+      "سوق"
+     ],
+     "a": 1,
+     "why": "hospital يعني مستشفى.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: one thousand = ___",
+     "opts": [
+      "10",
+      "2,000",
+      "1,000",
+      "100"
+     ],
+     "a": 2,
+     "why": "one thousand تساوي 1,000.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Unit 5: Jobs",
+   "ex": "وظائف: doctor دكتور، teacher مدرس، farmer فلاح، engineer مهندس، baker خباز، firefighter رجل إطفاء، nurse ممرضة. نسأل: What does he do? هو بيشتغل إيه؟ He is a doctor. He helps sick people يساعد المرضى.",
+   "eg": "Example: A farmer grows food. A teacher teaches children.",
+   "qs": [
+    {
+     "q": "Choose: A ___ helps sick people.",
+     "opts": [
+      "doctor",
+      "farmer",
+      "baker",
+      "teacher"
+     ],
+     "a": 0,
+     "why": "الدكتور يساعد المرضى.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: A teacher ___ children.",
+     "opts": [
+      "drives",
+      "teaches",
+      "grows",
+      "bakes"
+     ],
+     "a": 1,
+     "why": "المدرس يعلّم الأطفال.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «farmer» means:",
+     "opts": [
+      "خباز",
+      "ممرضة",
+      "فلاح",
+      "مهندس"
+     ],
+     "a": 2,
+     "why": "farmer يعني فلاح.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: What does he do? He is a ___.",
+     "opts": [
+      "bread",
+      "school",
+      "hospital",
+      "baker"
+     ],
+     "a": 3,
+     "why": "baker وظيفة: خباز.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? A firefighter helps in fires.",
+     "opts": [
+      "True",
+      "False",
+      "Sometimes only",
+      "No answer"
+     ],
+     "a": 0,
+     "why": "رجل الإطفاء يساعد في الحرائق.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: A farmer ___ food.",
+     "opts": [
+      "reads",
+      "grows",
+      "teaches",
+      "bakes only"
+     ],
+     "a": 1,
+     "why": "الفلاح يزرع الطعام.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «nurse» means:",
+     "opts": [
+      "فلاح",
+      "خباز",
+      "ممرضة",
+      "مهندس"
+     ],
+     "a": 2,
+     "why": "nurse يعني ممرضة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the correct question:",
+     "opts": [
+      "What he does do?",
+      "He do what?",
+      "Do what he?",
+      "What does he do?"
+     ],
+     "a": 3,
+     "why": "نسأل عن الوظيفة بـ What does he do?",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Unit 6: The Hundred Dresses - Story",
+   "ex": "قصة The Hundred Dresses عن بنت عندها فساتين كتير في خيالها وكلامها، ونتعلم منها: ما نتريقش على حد، نكون طيبين، ونعتذر لما نغلط. كلمات: dress = فستان، kind = طيب، sorry = آسف، laugh at = يضحك على حد (تريقة)، brave = شجاع. القصة تعلمنا نفكر في مشاعر غيرنا.",
+   "eg": "Example: Be kind to everyone. Say sorry when you are wrong.",
+   "qs": [
+    {
+     "q": "Choose: «dress» means:",
+     "opts": [
+      "باب",
+      "فستان",
+      "حذاء",
+      "كتاب"
+     ],
+     "a": 1,
+     "why": "dress يعني فستان.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: Be ___ to everyone.",
+     "opts": [
+      "angry",
+      "rude",
+      "kind",
+      "unkind"
+     ],
+     "a": 2,
+     "why": "be kind يعني كن طيبًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «sorry» means:",
+     "opts": [
+      "سعيد",
+      "شجاع",
+      "سريع",
+      "آسف"
+     ],
+     "a": 3,
+     "why": "sorry يعني آسف.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: When we are wrong, we say ___.",
+     "opts": [
+      "sorry",
+      "goodbye only",
+      "thank you only",
+      "hello only"
+     ],
+     "a": 0,
+     "why": "عند الخطأ نعتذر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? We should not laugh at others.",
+     "opts": [
+      "No answer",
+      "True",
+      "False",
+      "Sometimes only"
+     ],
+     "a": 1,
+     "why": "لا نضحك على غيرنا تريقة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: «brave» means ___.",
+     "opts": [
+      "آسف",
+      "حزين",
+      "شجاع",
+      "طيب"
+     ],
+     "a": 2,
+     "why": "brave يعني شجاع.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «laugh at» means:",
+     "opts": [
+      "يضحك مع صديقه بسعادة",
+      "يبتسم فقط",
+      "يلعب",
+      "يضحك على حد تريقة"
+     ],
+     "a": 3,
+     "why": "laugh at يعني التريقة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the lesson of the story:",
+     "opts": [
+      "Think about other people's feelings.",
+      "Laugh at your friends.",
+      "Never say sorry.",
+      "Hide your feelings always."
+     ],
+     "a": 0,
+     "why": "القصة تعلمنا مراعاة مشاعر غيرنا.",
+     "src": "exam-style"
+    }
+   ]
+  }
+ ],
+ "englishal": [
+  {
+   "t": "AL 1: Reading a Short Story",
+   "ex": "في AL نقرأ قصة قصيرة وندور على: مين؟ فين؟ إيه اللي حصل؟ الأول اقرأ الأسئلة، وبعدين اقرأ القصة وعلّم على الكلمات المهمة. Main idea = الفكرة الرئيسية. Character = شخصية. Setting = المكان والوقت.",
+   "eg": "Story: Sara found a small bird under a tree. She gave it water. Then it flew away. Main idea: Sara helped a bird.",
+   "qs": [
+    {
+     "q": "Read: Sara found a bird and gave it water. What did Sara give the bird?",
+     "opts": [
+      "water",
+      "food",
+      "a box",
+      "a book"
+     ],
+     "a": 0,
+     "why": "القصة تقول: gave it water.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: The main idea is:",
+     "opts": [
+      "a hard word",
+      "the most important idea",
+      "the first word",
+      "the last letter"
+     ],
+     "a": 1,
+     "why": "Main idea هي الفكرة الرئيسية.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «character» means:",
+     "opts": [
+      "وقت القصة",
+      "عنوان فقط",
+      "شخصية في القصة",
+      "مكان القصة"
+     ],
+     "a": 2,
+     "why": "character يعني شخصية.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: Omar is at school. He reads a book. Where is Omar?",
+     "opts": [
+      "at home",
+      "in the park",
+      "in a shop",
+      "at school"
+     ],
+     "a": 3,
+     "why": "النص يقول at school.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? Before reading, look at the questions.",
+     "opts": [
+      "True",
+      "False",
+      "Sometimes only",
+      "No answer"
+     ],
+     "a": 0,
+     "why": "نقرأ الأسئلة أولًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: «Setting» is the place and ___.",
+     "opts": [
+      "picture only",
+      "time",
+      "person",
+      "word"
+     ],
+     "a": 1,
+     "why": "Setting هو المكان والوقت.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: The cat ran under the table. What did the cat do?",
+     "opts": [
+      "ate",
+      "sang",
+      "ran",
+      "slept"
+     ],
+     "a": 2,
+     "why": "النص يقول ran.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the main idea: «Ali helped a small bird. It flew away.»",
+     "opts": [
+      "Ali has a table.",
+      "Birds are big.",
+      "Ali went to school.",
+      "Ali helped a bird."
+     ],
+     "a": 3,
+     "why": "الفكرة الرئيسية: علي ساعد العصفور.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "AL 2: Vocabulary - Synonyms and Antonyms",
+   "ex": "Synonym = كلمة نفس المعنى: happy = glad، big = large، fast = quick. Antonym = عكس المعنى: hot × cold، happy × sad، begin × finish. في الامتحان دور على كلمة قريبة في المعنى من الجملة.",
+   "eg": "Example: The box is large. large = big. The water is cold, not hot.",
+   "qs": [
+    {
+     "q": "Choose the synonym of «happy»:",
+     "opts": [
+      "slow",
+      "glad",
+      "sad",
+      "cold"
+     ],
+     "a": 1,
+     "why": "happy نفس معنى glad.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: big = ___ (same meaning)",
+     "opts": [
+      "hot",
+      "finish",
+      "large",
+      "small"
+     ],
+     "a": 2,
+     "why": "big و large نفس المعنى.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: The antonym of «hot» is:",
+     "opts": [
+      "warm only",
+      "fast",
+      "glad",
+      "cold"
+     ],
+     "a": 3,
+     "why": "عكس hot هو cold.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the synonym of «fast»:",
+     "opts": [
+      "quick",
+      "slow",
+      "sad",
+      "small"
+     ],
+     "a": 0,
+     "why": "fast نفس معنى quick.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? «begin» and «finish» are antonyms.",
+     "opts": [
+      "No answer",
+      "True",
+      "False",
+      "Sometimes only"
+     ],
+     "a": 1,
+     "why": "begin عكسها finish.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: The opposite of «happy» is ___.",
+     "opts": [
+      "large",
+      "quick",
+      "sad",
+      "glad"
+     ],
+     "a": 2,
+     "why": "عكس happy هو sad.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: Which two words have the same meaning?",
+     "opts": [
+      "hot – cold",
+      "happy – sad",
+      "begin – finish",
+      "big – large"
+     ],
+     "a": 3,
+     "why": "big و large نفس المعنى.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: The box is large. «large» means:",
+     "opts": [
+      "big",
+      "small",
+      "heavy only",
+      "new"
+     ],
+     "a": 0,
+     "why": "large يعني كبير.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "AL 3: Grammar - Present and Past",
+   "ex": "Present simple للحقائق والعادات: He plays every day. مع he/she/it نزود s. Past simple للي حصل وخلص: Yesterday he played. كلمات الماضي: yesterday, last week. أفعال شاذة: go→went، see→saw، eat→ate.",
+   "eg": "Example: She reads every day. Yesterday she read a story.",
+   "qs": [
+    {
+     "q": "Choose: He ___ every day.",
+     "opts": [
+      "played yesterday only",
+      "playing now only",
+      "plays",
+      "play"
+     ],
+     "a": 2,
+     "why": "مع he نزود s: plays.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: Yesterday he ___.",
+     "opts": [
+      "plays",
+      "play",
+      "playing",
+      "played"
+     ],
+     "a": 3,
+     "why": "yesterday للماضي: played.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: go → past:",
+     "opts": [
+      "went",
+      "goed",
+      "goes",
+      "going"
+     ],
+     "a": 0,
+     "why": "ماضي go هو went.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: She ___ every day.",
+     "opts": [
+      "readed",
+      "reads",
+      "read yesterday only",
+      "reading only"
+     ],
+     "a": 1,
+     "why": "مع she نزود s: reads.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? «yesterday» is a past word.",
+     "opts": [
+      "Sometimes only",
+      "No answer",
+      "True",
+      "False"
+     ],
+     "a": 2,
+     "why": "yesterday كلمة ماضي.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: Yesterday I ___ a story. (see)",
+     "opts": [
+      "see",
+      "sees",
+      "seeing",
+      "saw"
+     ],
+     "a": 3,
+     "why": "ماضي see هو saw.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: eat → past:",
+     "opts": [
+      "ate",
+      "eated",
+      "eats",
+      "eating"
+     ],
+     "a": 0,
+     "why": "ماضي eat هو ate.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the past sentence:",
+     "opts": [
+      "He plays on Fridays.",
+      "Last week we played.",
+      "We play every day.",
+      "She reads now."
+     ],
+     "a": 1,
+     "why": "last week تدل على الماضي.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "AL 4: Writing a Paragraph",
+   "ex": "الفقرة Paragraph فيها: Topic sentence جملة رئيسية تقول الفكرة، وبعدين 3 جمل تفاصيل، وجملة أخيرة ختامية. نبدأ بحرف كبير Capital، ونحط نقطة في آخر الجملة. كلمات ترتيب: First, Then, Finally.",
+   "eg": "Example: My cat is lovely. First, she is small. Then, she likes milk. Finally, she sleeps near me.",
+   "qs": [
+    {
+     "q": "Choose: A paragraph starts with a ___ sentence.",
+     "opts": [
+      "last",
+      "question only",
+      "short only",
+      "topic"
+     ],
+     "a": 3,
+     "why": "نبدأ بجملة رئيسية topic sentence.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: First, Then, ___ are order words.",
+     "opts": [
+      "Finally",
+      "Yesterday",
+      "Happy",
+      "Big"
+     ],
+     "a": 0,
+     "why": "Finally من كلمات الترتيب.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «Capital» letter is:",
+     "opts": [
+      "عنوان فقط",
+      "حرف كبير في أول الجملة",
+      "نقطة في آخر الجملة",
+      "كلمة صعبة"
+     ],
+     "a": 1,
+     "why": "نبدأ بحرف كبير.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the correct sentence:",
+     "opts": [
+      "My cat is small",
+      "my Cat Is Small.",
+      "My cat is small.",
+      "my cat is small"
+     ],
+     "a": 2,
+     "why": "حرف كبير ونقطة في الآخر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? We put a full stop at the end of a sentence.",
+     "opts": [
+      "False",
+      "Sometimes only",
+      "No answer",
+      "True"
+     ],
+     "a": 3,
+     "why": "نحط نقطة في آخر الجملة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: After the topic sentence we write ___ sentences.",
+     "opts": [
+      "detail",
+      "title only",
+      "question only",
+      "name only"
+     ],
+     "a": 0,
+     "why": "بعد الجملة الرئيسية جمل تفاصيل.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose the order:",
+     "opts": [
+      "First – Finally – Then",
+      "First – Then – Finally",
+      "Finally – First – Then",
+      "Then – Finally – First"
+     ],
+     "a": 1,
+     "why": "الترتيب: First ثم Then ثم Finally.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: «My cat is lovely. First, she is small.» The topic sentence is:",
+     "opts": [
+      "she is small",
+      "lovely",
+      "My cat is lovely.",
+      "First, she is small."
+     ],
+     "a": 2,
+     "why": "الجملة الرئيسية أول جملة.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "AL 5: Inference - Read Between the Lines",
+   "ex": "Inference يعني نفهم حاجة مش مكتوبة على طول، من أدلة في النص. مثال: الولد لابس جاكيت تقيل وبيترعش، نفهم إن الجو برد. Clue = دليل. نسأل: النص بيقول إيه؟ وأنا أعرف إيه؟ نجمعهم نوصل للمعنى.",
+   "eg": "Example: Omar held an umbrella and his shoes were wet. Inference: It was raining.",
+   "qs": [
+    {
+     "q": "Read: The boy wears a heavy jacket and shakes. We understand:",
+     "opts": [
+      "it is cold",
+      "it is hot",
+      "he is hungry",
+      "he is sleepy only"
+     ],
+     "a": 0,
+     "why": "الجاكيت والرعشة دليل على البرد.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Choose: A «clue» is:",
+     "opts": [
+      "the last page",
+      "a hint in the text",
+      "the title only",
+      "a hard word"
+     ],
+     "a": 1,
+     "why": "clue يعني دليل في النص.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Match: «Inference» means:",
+     "opts": [
+      "حفظ الكلمات",
+      "كتابة فقرة",
+      "فهم حاجة مش مكتوبة على طول",
+      "قراءة العنوان فقط"
+     ],
+     "a": 2,
+     "why": "Inference نفهم من الأدلة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: Omar held an umbrella and his shoes were wet. It was:",
+     "opts": [
+      "snowing only",
+      "sunny",
+      "windy only",
+      "raining"
+     ],
+     "a": 3,
+     "why": "المظلة والحذاء المبلل دليل مطر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "True or false? In inference we use clues from the text.",
+     "opts": [
+      "True",
+      "False",
+      "Sometimes only",
+      "No answer"
+     ],
+     "a": 0,
+     "why": "نستخدم أدلة النص.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: Sara's stomach made a sound. She looked at the food. Sara is:",
+     "opts": [
+      "happy only",
+      "hungry",
+      "cold",
+      "tired only"
+     ],
+     "a": 1,
+     "why": "صوت البطن والنظر للأكل دليل جوع.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Complete: Text clue + what I know = ___.",
+     "opts": [
+      "spelling",
+      "capital",
+      "inference",
+      "title"
+     ],
+     "a": 2,
+     "why": "نجمع الدليل ومعرفتنا نوصل للمعنى.",
+     "src": "exam-style"
+    },
+    {
+     "q": "Read: The room is dark. Ali turns on the lamp. Why?",
+     "opts": [
+      "to sleep",
+      "to eat",
+      "to play outside",
+      "to see better"
+     ],
+     "a": 3,
+     "why": "نشغل المصباح لنرى أفضل.",
+     "src": "exam-style"
+    }
+   ]
+  }
+ ],
+ "german": [
+  {
+   "t": "Deutsch 1: Begrüßung - التحية والتعريف بالنفس",
+   "ex": "تحيات: Hallo = أهلًا، Guten Morgen = صباح الخير، Guten Tag = نهارك سعيد، Auf Wiedersehen = إلى اللقاء، Danke = شكرًا، Bitte = من فضلك/عفوًا. أعرف نفسي: Ich heiße ... = اسمي...، Ich bin ... Jahre alt = عمري ... سنة، Ich komme aus Ägypten = أنا من مصر.",
+   "eg": "Beispiel: Hallo! Ich heiße Omar. Ich bin zehn Jahre alt. Ich komme aus Ägypten.",
+   "qs": [
+    {
+     "q": "اختر: «صباح الخير» بالألماني:",
+     "opts": [
+      "Guten Morgen",
+      "Guten Tag",
+      "Auf Wiedersehen",
+      "Danke"
+     ],
+     "a": 0,
+     "why": "Guten Morgen صباح الخير.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: Ich ___ Omar. (اسمي عمر)",
+     "opts": [
+      "danke",
+      "heiße",
+      "bin alt",
+      "komme"
+     ],
+     "a": 1,
+     "why": "Ich heiße يعني اسمي.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Danke» تقابل معنى:",
+     "opts": [
+      "إلى اللقاء",
+      "من فضلك",
+      "شكرًا",
+      "أهلًا"
+     ],
+     "a": 2,
+     "why": "Danke يعني شكرًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: «إلى اللقاء» بالألماني:",
+     "opts": [
+      "Hallo",
+      "Guten Morgen",
+      "Bitte",
+      "Auf Wiedersehen"
+     ],
+     "a": 3,
+     "why": "Auf Wiedersehen إلى اللقاء.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «Hallo» معناها أهلًا.",
+     "opts": [
+      "صح",
+      "خطأ",
+      "أحيانًا فقط",
+      "لا توجد إجابة"
+     ],
+     "a": 0,
+     "why": "Hallo تحية: أهلًا.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: Ich komme aus ___. (أنا من مصر)",
+     "opts": [
+      "Danke",
+      "Ägypten",
+      "Omar",
+      "Hallo"
+     ],
+     "a": 1,
+     "why": "Ägypten يعني مصر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الجملة الصحيحة:",
+     "opts": [
+      "Ich komme Omar.",
+      "Hallo bin ich alt.",
+      "Ich bin zehn Jahre alt.",
+      "Ich heiße zehn Jahre."
+     ],
+     "a": 2,
+     "why": "Ich bin ... Jahre alt للعمر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Bitte» تقابل معنى:",
+     "opts": [
+      "شكرًا",
+      "صباح الخير",
+      "إلى اللقاء",
+      "من فضلك / عفوًا"
+     ],
+     "a": 3,
+     "why": "Bitte من فضلك أو عفوًا.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Deutsch 2: Zahlen und Farben - الأرقام والألوان",
+   "ex": "أرقام: eins 1، zwei 2، drei 3، vier 4، fünf 5، sechs 6، sieben 7، acht 8، neun 9، zehn 10. ألوان: rot أحمر، blau أزرق، grün أخضر، gelb أصفر، schwarz أسود، weiß أبيض. نسأل: Welche Farbe? أي لون؟",
+   "eg": "Beispiel: drei Bücher = ثلاثة كتب. Das Auto ist rot. العربية حمراء.",
+   "qs": [
+    {
+     "q": "اختر: «ثلاثة» بالألماني:",
+     "opts": [
+      "zehn",
+      "drei",
+      "zwei",
+      "vier"
+     ],
+     "a": 1,
+     "why": "drei يعني ثلاثة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: eins, zwei, ___ (1، 2، 3)",
+     "opts": [
+      "sieben",
+      "neun",
+      "drei",
+      "fünf"
+     ],
+     "a": 2,
+     "why": "بعد zwei يأتي drei.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «rot» تقابل لون:",
+     "opts": [
+      "أزرق",
+      "أخضر",
+      "أصفر",
+      "أحمر"
+     ],
+     "a": 3,
+     "why": "rot يعني أحمر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: «أزرق» بالألماني:",
+     "opts": [
+      "blau",
+      "grün",
+      "gelb",
+      "schwarz"
+     ],
+     "a": 0,
+     "why": "blau يعني أزرق.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «zehn» معناها عشرة.",
+     "opts": [
+      "لا توجد إجابة",
+      "صح",
+      "خطأ",
+      "أحيانًا فقط"
+     ],
+     "a": 1,
+     "why": "zehn يعني 10.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: Das Auto ist ___. (العربية حمراء)",
+     "opts": [
+      "drei",
+      "zehn",
+      "rot",
+      "eins"
+     ],
+     "a": 2,
+     "why": "rot لون أحمر.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الرقم الصحيح: fünf =",
+     "opts": [
+      "3",
+      "7",
+      "9",
+      "5"
+     ],
+     "a": 3,
+     "why": "fünf يعني خمسة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «weiß» تقابل لون:",
+     "opts": [
+      "أبيض",
+      "أسود",
+      "أحمر",
+      "أخضر"
+     ],
+     "a": 0,
+     "why": "weiß يعني أبيض.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Deutsch 3: Familie und Schule - العيلة والمدرسة",
+   "ex": "عيلة: Mutter أم، Vater أب، Bruder أخ، Schwester أخت، Familie عيلة. مدرسة: Schule مدرسة، Lehrer مدرس، Buch كتاب، Heft كراسة، Stift قلم، Tasche شنطة. أدوات التعريف: der للمذكر، die للمؤنث والجمع، das للمحايد. نحفظ الكلمة مع أداتها.",
+   "eg": "Beispiel: die Mutter, der Vater, das Buch, die Schule.",
+   "qs": [
+    {
+     "q": "اختر: «أم» بالألماني:",
+     "opts": [
+      "Bruder",
+      "Schwester",
+      "Mutter",
+      "Vater"
+     ],
+     "a": 2,
+     "why": "Mutter يعني أم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: ___ Buch (الكتاب)",
+     "opts": [
+      "der",
+      "die Mutter",
+      "ein Vater",
+      "das"
+     ],
+     "a": 3,
+     "why": "نقول das Buch.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Schule» تقابل معنى:",
+     "opts": [
+      "مدرسة",
+      "كتاب",
+      "كراسة",
+      "شنطة"
+     ],
+     "a": 0,
+     "why": "Schule يعني مدرسة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: «قلم» بالألماني:",
+     "opts": [
+      "Lehrer",
+      "Stift",
+      "Heft",
+      "Tasche"
+     ],
+     "a": 1,
+     "why": "Stift يعني قلم.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «der Vater» صحيحة.",
+     "opts": [
+      "أحيانًا فقط",
+      "لا توجد إجابة",
+      "صح",
+      "خطأ"
+     ],
+     "a": 2,
+     "why": "Vater مذكر: der Vater.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: ___ Mutter (الأم)",
+     "opts": [
+      "der",
+      "das",
+      "ein Buch",
+      "die"
+     ],
+     "a": 3,
+     "why": "Mutter مؤنث: die Mutter.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الكلمة المختلفة:",
+     "opts": [
+      "Hund",
+      "Buch",
+      "Heft",
+      "Stift"
+     ],
+     "a": 0,
+     "why": "Hund حيوان، والباقي أدوات مدرسة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Bruder» تقابل معنى:",
+     "opts": [
+      "عيلة",
+      "أخ",
+      "أخت",
+      "أب"
+     ],
+     "a": 1,
+     "why": "Bruder يعني أخ.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Deutsch 4: Essen und Tiere - الأكل والحيوانات",
+   "ex": "أكل: Brot عيش، Wasser مية، Apfel تفاحة، Milch لبن، Käse جبنة. حيوانات: Hund كلب، Katze قطة، Vogel عصفور، Fisch سمكة، Pferd حصان. نقول: Ich esse ... أنا باكل، Ich trinke ... أنا بشرب، Ich mag ... أنا بحب.",
+   "eg": "Beispiel: Ich esse einen Apfel. Ich trinke Wasser. Ich mag die Katze.",
+   "qs": [
+    {
+     "q": "اختر: «عيش / خبز» بالألماني:",
+     "opts": [
+      "Wasser",
+      "Milch",
+      "Käse",
+      "Brot"
+     ],
+     "a": 3,
+     "why": "Brot يعني خبز.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: Ich trinke ___. (أشرب ماء)",
+     "opts": [
+      "Wasser",
+      "Brot",
+      "Apfel",
+      "Katze"
+     ],
+     "a": 0,
+     "why": "Wasser يعني ماء.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Hund» تقابل معنى:",
+     "opts": [
+      "سمكة",
+      "كلب",
+      "قطة",
+      "عصفور"
+     ],
+     "a": 1,
+     "why": "Hund يعني كلب.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: «تفاحة» بالألماني:",
+     "opts": [
+      "Fisch",
+      "Pferd",
+      "Apfel",
+      "Milch"
+     ],
+     "a": 2,
+     "why": "Apfel يعني تفاحة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «Katze» معناها قطة.",
+     "opts": [
+      "خطأ",
+      "أحيانًا فقط",
+      "لا توجد إجابة",
+      "صح"
+     ],
+     "a": 3,
+     "why": "Katze يعني قطة.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: Ich ___ einen Apfel. (آكل تفاحة)",
+     "opts": [
+      "esse",
+      "trinke",
+      "mag Wasser",
+      "bin"
+     ],
+     "a": 0,
+     "why": "esse يعني آكل.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الكلمة المختلفة:",
+     "opts": [
+      "Käse",
+      "Vogel",
+      "Brot",
+      "Milch"
+     ],
+     "a": 1,
+     "why": "Vogel حيوان، والباقي أكل وشرب.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «Ich mag» تقابل معنى:",
+     "opts": [
+      "أنا بشرب",
+      "أنا اسمي",
+      "أنا بحب",
+      "أنا باكل"
+     ],
+     "a": 2,
+     "why": "Ich mag يعني أنا أحب.",
+     "src": "exam-style"
+    }
+   ]
+  },
+  {
+   "t": "Deutsch 5: sein und haben - يكون وعنده",
+   "ex": "فعل sein = يكون: ich bin أنا أكون، du bist أنت تكون، er/sie ist هو/هي يكون. فعل haben = عنده/يمتلك: ich habe عندي، du hast عندك، er/sie hat عنده/عندها. الجملة الألمانية الفعل فيها تاني حاجة: Ich bin Schüler. أنا طالب.",
+   "eg": "Beispiel: Ich habe ein Buch. عندي كتاب. Sie ist Lehrerin. هي مدرسة.",
+   "qs": [
+    {
+     "q": "اختر: ich ___ (أنا أكون)",
+     "opts": [
+      "bin",
+      "bist",
+      "ist",
+      "haben"
+     ],
+     "a": 0,
+     "why": "ich bin أنا أكون.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: du ___ (أنت تكون)",
+     "opts": [
+      "habe",
+      "bist",
+      "bin",
+      "ist"
+     ],
+     "a": 1,
+     "why": "du bist أنت تكون.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «ich habe» تقابل معنى:",
+     "opts": [
+      "هو عنده",
+      "أنت عندك",
+      "عندي",
+      "أنا أكون"
+     ],
+     "a": 2,
+     "why": "ich habe يعني عندي.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر: er/sie ___ (هو/هي يكون)",
+     "opts": [
+      "bin",
+      "bist",
+      "hast",
+      "ist"
+     ],
+     "a": 3,
+     "why": "er/sie ist.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صح أم خطأ؟ «Ich habe ein Buch» معناها عندي كتاب.",
+     "opts": [
+      "صح",
+      "خطأ",
+      "أحيانًا فقط",
+      "لا توجد إجابة"
+     ],
+     "a": 0,
+     "why": "habe يعني عندي.",
+     "src": "exam-style"
+    },
+    {
+     "q": "أكمل: du ___ ein Buch. (عندك كتاب)",
+     "opts": [
+      "bin",
+      "hast",
+      "habe",
+      "hat"
+     ],
+     "a": 1,
+     "why": "du hast عندك.",
+     "src": "exam-style"
+    },
+    {
+     "q": "اختر الجملة الصحيحة:",
+     "opts": [
+      "Du bin Schüler.",
+      "Er habe Schüler ist.",
+      "Ich bin Schüler.",
+      "Ich bist Schüler."
+     ],
+     "a": 2,
+     "why": "ich مع bin.",
+     "src": "exam-style"
+    },
+    {
+     "q": "صِل: «er hat» تقابل معنى:",
+     "opts": [
+      "أنا عندي",
+      "أنت تكون",
+      "هي تكون",
+      "هو عنده"
+     ],
+     "a": 3,
+     "why": "er hat هو عنده.",
+     "src": "exam-style"
+    }
+   ]
+  }
+ ]
+}

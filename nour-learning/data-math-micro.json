@@ -1,0 +1,2260 @@
+[
+ {
+  "id": "math",
+  "name": "الرياضيات البحتة Pure Mathematics",
+  "icon": "∑",
+  "color": "#2563eb",
+  "desc": "امتحان 30 ديسمبر 2026 — تأسيس جبر وبعده مجموعات ودوال ونهايات ومشتقات وتكامل ومصفوفات ومعادلات، بشرح بسيط وأمثلة بالأرقام.",
+  "lessons": [
+   {
+    "t": "١) تأسيس الجبر Algebra Basics",
+    "ex": "الجبر Algebra يعني نستخدم حرف زي x مكان رقم مش عارفينه. أهم حاجة ترتيب العمليات Order of Operations: أقواس، أسس Powers، ضرب وقسمة، بعدين جمع وطرح. لما ننقل رقم الناحية التانية من علامة = إشارته بتتغير. الحدود المتشابهة Like Terms بس هي اللي بتتجمع، يعني 3x+2x=5x لكن 3x+2 ما تتجمعش.",
+    "eg": "مثال: بسّط 3(x+2)+2x. نوزع: 3x+6+2x = 5x+6. ولو x=4 يبقى 5×4+6=26.",
+    "yt": "cH4ym2Q640Y",
+    "qs": [
+     {
+      "q": "بسّط: 3(x + 4) − 2x =",
+      "opts": [
+       "x + 12",
+       "5x + 12",
+       "x + 4",
+       "3x + 12"
+      ],
+      "a": 0,
+      "why": "3x+12−2x = x+12.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "(x + 3)(x − 3) =",
+      "opts": [
+       "x² − 6x − 9",
+       "x² + 6x − 9",
+       "x² − 9",
+       "x² + 9"
+      ],
+      "a": 2,
+      "why": "فرق مربعين: x² − 9.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "حلّل: x² + 5x + 6 =",
+      "opts": [
+       "(x + 5)(x + 1)",
+       "(x + 2)(x + 3)",
+       "(x + 1)(x + 6)",
+       "(x − 2)(x − 3)"
+      ],
+      "a": 1,
+      "why": "2+3=5 و2×3=6.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "إذا كان 2x + 6 = 20 فإن x =",
+      "opts": [
+       "13",
+       "10",
+       "26",
+       "7"
+      ],
+      "a": 3,
+      "why": "2x=14 ← x=7.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "2³ × 2² =",
+      "opts": [
+       "12",
+       "32",
+       "64",
+       "16"
+      ],
+      "a": 1,
+      "why": "2⁵ = 32 (نجمع الأسس).",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "√49 + √16 =",
+      "opts": [
+       "65",
+       "7",
+       "9",
+       "11"
+      ],
+      "a": 3,
+      "why": "7 + 4 = 11.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "سعر 200 جنيه زاد 15%. السعر الجديد:",
+      "opts": [
+       "230 جنيه",
+       "215 جنيه",
+       "300 جنيه",
+       "185 جنيه"
+      ],
+      "a": 0,
+      "why": "200 × 1.15 = 230.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "بسّط (x⁶ ÷ x²) × x =",
+      "opts": [
+       "x³",
+       "x⁴",
+       "x⁵",
+       "x⁹"
+      ],
+      "a": 2,
+      "why": "x⁴ × x = x⁵.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٢) المجموعات Sets",
+    "ex": "المجموعة Set هي تجميعة عناصر Elements مكتوبة بين { }. الاتحاد Union ورمزه ∪ يعني كل العناصر من المجموعتين، والتقاطع Intersection ورمزه ∩ يعني المشترك بس. الفرق Difference يعني اللي في الأولى ومش في التانية. العدد الطبيعي Natural، الصحيح Integer، النسبي Rational، والحقيقي Real.",
+    "eg": "مثال: A={1,2,3} و B={3,4}. الاتحاد A∪B={1,2,3,4}، والتقاطع A∩B={3}، و A-B={1,2}.",
+    "yt": "1jV5tQy64CY",
+    "qs": [
+     {
+      "q": "A = {1,2,3} و B = {3,4}. A ∩ B =",
+      "opts": [
+       "∅",
+       "{3}",
+       "{1,2,3,4}",
+       "{1,2}"
+      ],
+      "a": 1,
+      "why": "التقاطع العناصر المشتركة فقط: 3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "A = {1,2,3} و B = {3,4}. A ∪ B =",
+      "opts": [
+       "{3}",
+       "{1,2,4}",
+       "{3,4}",
+       "{1,2,3,4}"
+      ],
+      "a": 3,
+      "why": "الاتحاد كل العناصر بلا تكرار.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "إذا n(A)=10 و n(B)=8 و n(A∩B)=3 فإن n(A∪B) =",
+      "opts": [
+       "18",
+       "5",
+       "15",
+       "21"
+      ],
+      "a": 2,
+      "why": "10+8−3 = 15.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المجموعة الخالية يُرمز لها:",
+      "opts": [
+       "∅ أو { }",
+       "{0}",
+       "U",
+       "N"
+      ],
+      "a": 0,
+      "why": "{0} فيها عنصر واحد (صفر) فليست خالية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "أي مجموعة جزئية من {1,2,3}؟",
+      "opts": [
+       "{4,5}",
+       "{0,1}",
+       "{1,3}",
+       "{1,4}"
+      ],
+      "a": 2,
+      "why": "كل عناصر {1,3} داخل {1,2,3}.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المجموعة الشاملة U={1..10} و A={2,4,6,8,10}. متممة A' =",
+      "opts": [
+       "{1,3,5,7,9}",
+       "{2,4,6,8,10}",
+       "{1,2,3}",
+       "∅"
+      ],
+      "a": 0,
+      "why": "الأعداد الفردية خارج A.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مجموعة فيها n عنصر عدد مجموعاتها الجزئية:",
+      "opts": [
+       "n!",
+       "2ⁿ",
+       "n²",
+       "2n"
+      ],
+      "a": 1,
+      "why": "عند n=3: ‏8 مجموعات جزئية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "فصل 40 طالبًا: 25 إنجليزي و20 فرنساوي و10 كلاهما. لا يدرس أيًا منهما:",
+      "opts": [
+       "10",
+       "15",
+       "0",
+       "5"
+      ],
+      "a": 3,
+      "why": "أحدهما 35 ولا أي منهما 5.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٣) الدوال Functions",
+    "ex": "الدالة Function هي ماكينة: تدخل x يطلع y واحد بس، وبنكتب f(x) وتتقرأ f of x. المجال Domain هو قيم x المسموحة، والمدى Range هو قيم y اللي بتطلع. الدالة الخطية Linear شكلها f(x)=mx+b وميلها Slope هو m. المقام ما ينفعش يبقى صفر، واللي تحت الجذر ما ينفعش يبقى سالب.",
+    "eg": "مثال: f(x)=2x+3. لما x=4: f(4)=2×4+3=11. ولما x=0: f(0)=3.",
+    "yt": "p5UlA2S5u8s",
+    "qs": [
+     {
+      "q": "f(x) = 2x + 3. ‏f(4) =",
+      "opts": [
+       "14",
+       "5",
+       "11",
+       "8"
+      ],
+      "a": 2,
+      "why": "8+3 = 11.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = x² − 1. ‏f(−3) =",
+      "opts": [
+       "8",
+       "−10",
+       "5",
+       "10"
+      ],
+      "a": 0,
+      "why": "9−1 = 8.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مجال f(x) = 1/(x − 2) هو:",
+      "opts": [
+       "كل x حقيقي",
+       "x > 2 فقط",
+       "x = 2 فقط",
+       "كل x حقيقي ما عدا x = 2"
+      ],
+      "a": 3,
+      "why": "المقام لا يساوي صفرًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مجال f(x) = √(x − 5) هو:",
+      "opts": [
+       "x > 0",
+       "x ≥ 5",
+       "x ≤ 5",
+       "كل x حقيقي"
+      ],
+      "a": 1,
+      "why": "داخل الجذر يجب أن يكون ≥ 0.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x)=x+1 و g(x)=2x. ‏(f∘g)(3) =",
+      "opts": [
+       "8",
+       "6",
+       "9",
+       "7"
+      ],
+      "a": 3,
+      "why": "g(3)=6 ثم f(6)=7.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "ميل الخط المار بـ(0,2) و(4,10) هو:",
+      "opts": [
+       "4",
+       "2",
+       "8",
+       "1/2"
+      ],
+      "a": 1,
+      "why": "8 ÷ 4 = 2.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "دالة الطلب P = 50 − 2Q. عند Q = 10 فإن P =",
+      "opts": [
+       "70",
+       "5",
+       "30",
+       "40"
+      ],
+      "a": 2,
+      "why": "50−20 = 30.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "أي مما يلي دالة؟",
+      "opts": [
+       "كل x له y واحد فقط",
+       "x واحد له قيمتان y",
+       "x²+y²=25 كدالة y(x) في كل مكان",
+       "خط رأسي x=3 كدالة y(x)"
+      ],
+      "a": 0,
+      "why": "الدالة: ناتج واحد لكل مدخل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٤) النهايات Limits",
+    "ex": "النهاية Limit يعني f(x) بتقرب من كام لما x تقرب من رقم، مش لازم توصل له. بنكتب lim x→a f(x). أول خطوة التعويض المباشر Direct Substitution، ولو طلع 0/0 نحلل ونختصر. النهاية موجودة بس لو اليمين والشمال متساويين.",
+    "eg": "مثال: lim x→2 (x²-4)/(x-2). نحلل البسط (x-2)(x+2)، نختصر، يبقى x+2، نعوض x=2 يطلع 4.",
+    "yt": "2BdU-zIOX-0",
+    "qs": [
+     {
+      "q": "نهاية (2x + 1) عندما x→3 =",
+      "opts": [
+       "6",
+       "3",
+       "∞",
+       "7"
+      ],
+      "a": 3,
+      "why": "بالتعويض: 7.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية (x² − 4)/(x − 2) عندما x→2 =",
+      "opts": [
+       "غير معرفة للأبد",
+       "4",
+       "0",
+       "2"
+      ],
+      "a": 1,
+      "why": "تحليل واختصار: x+2 ← 4.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية (3x + 1)/(x + 2) عندما x→∞ =",
+      "opts": [
+       "3",
+       "1",
+       "∞",
+       "1/3"
+      ],
+      "a": 0,
+      "why": "نسبة معاملي أعلى درجة 3/1.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية (sin x)/x عندما x→0 =",
+      "opts": [
+       "∞",
+       "غير معرفة",
+       "1",
+       "0"
+      ],
+      "a": 2,
+      "why": "نهاية قياسية تساوي 1.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية (x² + 2x + 1) عندما x→1 =",
+      "opts": [
+       "4",
+       "2",
+       "1",
+       "0"
+      ],
+      "a": 0,
+      "why": "1+2+1 = 4.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية 5/x عندما x→∞ =",
+      "opts": [
+       "∞",
+       "1",
+       "0",
+       "5"
+      ],
+      "a": 2,
+      "why": "المقام يكبر والكسر ← 0.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نهاية √x عندما x→4 =",
+      "opts": [
+       "4",
+       "16",
+       "0",
+       "2"
+      ],
+      "a": 3,
+      "why": "√4 = 2.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "الدالة متصلة عند x=a إذا:",
+      "opts": [
+       "الرسم فيه قفزة",
+       "نهاية f(x) عند x→a تساوي f(a)",
+       "f(a) غير معرفة",
+       "النهاية غير موجودة"
+      ],
+      "a": 1,
+      "why": "الاتصال: النهاية تساوي القيمة وكلاهما موجود.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٥) المشتقات Derivatives",
+    "ex": "المشتقة Derivative ورمزها f'(x) بتقيس معدل التغير Rate of Change وميل المماس Slope of Tangent. قاعدة القوة Power Rule: مشتقة xⁿ هي n xⁿ⁻¹، يعني نزل الأس واضرب وقلل الأس واحد. مشتقة الثابت Constant بصفر. مشتقة eˣ هي eˣ، ومشتقة ln x هي 1/x.",
+    "eg": "مثال: f(x)=3x²+5x-7. المشتقة f'(x)=6x+5، لأن مشتقة -7 بصفر. عند x=2 الميل=17.",
+    "yt": "YPDKdcOl3zU",
+    "qs": [
+     {
+      "q": "مشتقة f(x) = x³ هي:",
+      "opts": [
+       "3x²",
+       "x²",
+       "3x",
+       "x⁴/4"
+      ],
+      "a": 0,
+      "why": "قاعدة القوة: n·xⁿ⁻¹.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = 4x² + 3x − 5. ‏f′(x) =",
+      "opts": [
+       "4x + 3",
+       "8x² + 3",
+       "8x + 3",
+       "8x − 5"
+      ],
+      "a": 2,
+      "why": "مشتقة الثابت صفر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = x². ميل المماس عند x = 3 هو:",
+      "opts": [
+       "2",
+       "6",
+       "9",
+       "3"
+      ],
+      "a": 1,
+      "why": "f′=2x وعند 3 الميل 6.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مشتقة (x+1)(x+2) تساوي:",
+      "opts": [
+       "2x + 2",
+       "x² + 3x + 2",
+       "2",
+       "2x + 3"
+      ],
+      "a": 3,
+      "why": "فك: x²+3x+2 ومشتقتها 2x+3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = 1/x = x⁻¹. ‏f′(x) =",
+      "opts": [
+       "−x",
+       "−1/x²",
+       "1/x²",
+       "ln x"
+      ],
+      "a": 1,
+      "why": "قاعدة القوة: −x⁻².",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "التكلفة الكلية C(Q) = Q² + 10Q + 100. التكلفة الحدية عند Q = 5:",
+      "opts": [
+       "175",
+       "15",
+       "10",
+       "20"
+      ],
+      "a": 3,
+      "why": "MC = 2Q+10 وعند 5 تساوي 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مشتقة eˣ هي:",
+      "opts": [
+       "eˣ",
+       "x·eˣ⁻¹",
+       "ln x",
+       "1/x"
+      ],
+      "a": 0,
+      "why": "eˣ مشتقتها نفسها.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = (2x + 1)³. بقاعدة السلسلة f′(x) =",
+      "opts": [
+       "6(2x + 1)",
+       "(2x + 1)²",
+       "6(2x + 1)²",
+       "3(2x + 1)²"
+      ],
+      "a": 2,
+      "why": "3(2x+1)² × مشتقة الداخل 2.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٦) تطبيقات المشتقة Applications of Derivatives",
+    "ex": "المشتقة بتقولنا الدالة بتزيد Increasing لو f'(x)>0 وبتقل Decreasing لو f'(x)<0. كمان المشتقة هي الميل Slope، وبيها نجيب معادلة المماس Tangent Line: y-y1=m(x-x1). في الاقتصاد المشتقة بتدي التكلفة الحدية Marginal Cost والإيراد الحدي Marginal Revenue.",
+    "eg": "مثال: f(x)=x²، f'(x)=2x. عند x=3 الميل m=6 والنقطة (3,9). معادلة المماس: y-9=6(x-3) يعني y=6x-9.",
+    "yt": "wzvLVH27ZD8",
+    "qs": [
+     {
+      "q": "الإيراد R(Q) = 50Q − Q². الإيراد الحدي عند Q = 10:",
+      "opts": [
+       "50",
+       "30",
+       "400",
+       "40"
+      ],
+      "a": 1,
+      "why": "MR = 50−2Q وعند 10 تساوي 30.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "الربح π(Q) = −Q² + 40Q − 100. الكمية المعظمة للربح:",
+      "opts": [
+       "40",
+       "10",
+       "100",
+       "20"
+      ],
+      "a": 3,
+      "why": "المشتقة صفر عند Q=20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "أقصى ربح لـπ(Q) = −Q² + 40Q − 100 هو:",
+      "opts": [
+       "400",
+       "−100",
+       "300",
+       "700"
+      ],
+      "a": 2,
+      "why": "عند Q=20: ‏300.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "الدالة متزايدة حيث مشتقتها:",
+      "opts": [
+       "موجبة",
+       "سالبة",
+       "صفر في كل مكان",
+       "غير معرفة"
+      ],
+      "a": 0,
+      "why": "مشتقة موجبة تزايد وسالبة تناقص.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = x³ − 3x. النقاط الحرجة حيث f′=0 هي:",
+      "opts": [
+       "x = 3 و x = −3",
+       "لا شيء",
+       "x = 1 و x = −1",
+       "x = 0 فقط"
+      ],
+      "a": 2,
+      "why": "3x²−3=0 ← x=±1.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "متوسط التكلفة AC = C/Q. إذا C = Q² + 100 فعند Q = 10:",
+      "opts": [
+       "20",
+       "200",
+       "10",
+       "110"
+      ],
+      "a": 0,
+      "why": "C=200 والمتوسط 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "الطلب Q = 100 − 2P. ‏dQ/dP =",
+      "opts": [
+       "−100",
+       "−2",
+       "2",
+       "100"
+      ],
+      "a": 1,
+      "why": "ميل دالة الطلب −2.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المسافة s(t)=t²+4t. السرعة عند t=3:",
+      "opts": [
+       "21",
+       "6",
+       "4",
+       "10"
+      ],
+      "a": 3,
+      "why": "السرعة مشتقة المسافة: 10.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٧) القيم العظمى والصغرى Max & Min",
+    "ex": "عشان نجيب أكبر أو أصغر قيمة Maximum / Minimum: نشتق، نساوي المشتقة بصفر f'(x)=0، نحل ونلاقي النقط الحرجة Critical Points. بعدين المشتقة التانية Second Derivative: لو سالبة تبقى عظمى Max، ولو موجبة تبقى صغرى Min. ده مهم لأكبر ربح Profit وأقل تكلفة Cost.",
+    "eg": "مثال: الربح P(x)=-x²+10x. P'(x)=-2x+10=0 يعني x=5. أكبر ربح P(5)=-25+50=25.",
+    "yt": "zN_3swomeY0",
+    "qs": [
+     {
+      "q": "f(x) = −x² + 6x. القيمة العظمى عند x =",
+      "opts": [
+       "0",
+       "−3",
+       "3",
+       "6"
+      ],
+      "a": 2,
+      "why": "المشتقة صفر عند x=3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x) = x² − 4x + 7. القيمة الصغرى هي:",
+      "opts": [
+       "3",
+       "7",
+       "−4",
+       "11"
+      ],
+      "a": 0,
+      "why": "الرأس x=2 والقيمة 3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "اختبار المشتقة الثانية: عند نقطة حرجة f′′(x) < 0 تعني:",
+      "opts": [
+       "قيمة صغرى محلية",
+       "انقلاب دائمًا",
+       "لا نقطة حرجة",
+       "قيمة عظمى محلية"
+      ],
+      "a": 3,
+      "why": "مقعر لأسفل عظمى ولأعلى صغرى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "منشأة: MR = 100 − 10Q و MC = 20 + 6Q. كمية تعظيم الربح (MR=MC):",
+      "opts": [
+       "2",
+       "5",
+       "8",
+       "10"
+      ],
+      "a": 1,
+      "why": "80=16Q ← Q=5.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "محيط مستطيل ثابت 40؛ المساحة أقصى عندما الأضلاع:",
+      "opts": [
+       "20 وصفر",
+       "15 و5",
+       "12 و8",
+       "10 و10 (مربع)"
+      ],
+      "a": 3,
+      "why": "للمحيط الثابت المربع يعظم المساحة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "f(x)=x³−3x². النقاط الحرجة:",
+      "opts": [
+       "لا شيء",
+       "x=0 و x=2",
+       "x=1 فقط",
+       "x=3 فقط"
+      ],
+      "a": 1,
+      "why": "3x(x−2)=0.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "التكلفة C(Q)=2Q²−20Q+200 أقل ما يمكن عند Q =",
+      "opts": [
+       "20",
+       "2",
+       "5",
+       "10"
+      ],
+      "a": 2,
+      "why": "المشتقة صفر عند Q=5.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "عند عظمى/صغرى داخلية المشتقة صفر (إن وجدت)",
+       "المشتقة أقصى عند نقطة العظمى",
+       "المشتقة الثانية موجبة دائمًا",
+       "الأطراف لا تعطي عظمى/صغرى أبدًا"
+      ],
+      "a": 0,
+      "why": "تُفحص النقاط الحرجة والأطراف.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٨) أساسيات التكامل Integration Basics",
+    "ex": "التكامل Integration هو عكس الاشتقاق، يعني نرجع من المشتقة للدالة الأصلية. قاعدة القوة: تكامل xⁿ هو xⁿ⁺¹/(n+1)+C، نزود الأس واحد ونقسم عليه، ولازم نزود ثابت التكامل Constant C. التكامل المحدد Definite Integral من a لـ b بيدي رقم ويمثل مساحة Area تحت المنحنى.",
+    "eg": "مثال: ∫(2x+3)dx = x²+3x+C. والتكامل المحدد ∫ من 0 لـ2 لـ2x dx = [x²] من 0 لـ2 =4-0=4.",
+    "yt": "JXnKymGlLe0",
+    "qs": [
+     {
+      "q": "∫ 3x² dx =",
+      "opts": [
+       "6x + C",
+       "x³/3 + C",
+       "3x³ + C",
+       "x³ + C"
+      ],
+      "a": 3,
+      "why": "نزيد الأس 1 ونقسم على الأس الجديد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "∫ (2x + 1) dx =",
+      "opts": [
+       "2 + C",
+       "x² + x + C",
+       "2x² + x + C",
+       "x² + C"
+      ],
+      "a": 1,
+      "why": "نكامل حدًا حدًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "∫₀² 2x dx =",
+      "opts": [
+       "4",
+       "2",
+       "8",
+       "0"
+      ],
+      "a": 0,
+      "why": "‏[x²] من 0 إلى 2 = 4.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "∫ 5 dx =",
+      "opts": [
+       "x⁵ + C",
+       "0",
+       "5x + C",
+       "5 + C"
+      ],
+      "a": 2,
+      "why": "تكامل الثابت kx + C.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "∫ 1/x dx =",
+      "opts": [
+       "ln|x| + C",
+       "1/x² + C",
+       "x ln x + C",
+       "eˣ + C"
+      ],
+      "a": 0,
+      "why": "تكامل قياسي لـ1/x.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "التكلفة الحدية MC = 6Q. التكلفة الكلية (ثابتة 50) C(Q) =",
+      "opts": [
+       "3Q²",
+       "6Q + 50",
+       "3Q² + 50",
+       "6Q² + 50"
+      ],
+      "a": 2,
+      "why": "نكامل الحدية والثابت هو التكلفة الثابتة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المساحة تحت y = x من x=0 إلى x=4 هي:",
+      "opts": [
+       "16",
+       "4",
+       "2",
+       "8"
+      ],
+      "a": 3,
+      "why": "التكامل من 0 إلى 4 يساوي 8.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "∫₁³ (x²) dx =",
+      "opts": [
+       "27/3",
+       "26/3",
+       "9",
+       "8"
+      ],
+      "a": 1,
+      "why": "27/3 − 1/3 = 26/3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "٩) المصفوفات والمحددات Matrices & Determinants",
+    "ex": "المصفوفة Matrix هي جدول أرقام في صفوف Rows وأعمدة Columns، وحجمها صفوف×أعمدة. الجمع والطرح لازم نفس الحجم، وضرب مصفوفتين لازم أعمدة الأولى = صفوف التانية. المحدد Determinant رقم واحد من مصفوفة مربعة، ولمصفوفة 2×2: |a b; c d| = ad-bc.",
+    "eg": "مثال: A=[[2,1],[3,4]] محددها =2×4-1×3=8-3=5. لو المحدد بصفر المصفوفة ملهاش معكوس Inverse.",
+    "yt": "HrrppK75GPw",
+    "qs": [
+     {
+      "q": "محدد [[2,3],1,4]] هو:",
+      "opts": [
+       "5",
+       "11",
+       "8",
+       "−5"
+      ],
+      "a": 0,
+      "why": "8 − 3 = 5.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "محدد [[5,2],3,1]] هو:",
+      "opts": [
+       "7",
+       "1",
+       "−1",
+       "11"
+      ],
+      "a": 2,
+      "why": "5 − 6 = −1.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المصفوفة لها معكوس فقط إذا:",
+      "opts": [
+       "كل عناصرها موجبة",
+       "محددها ≠ 0",
+       "محددها = 0",
+       "مستطيلة"
+      ],
+      "a": 1,
+      "why": "المصفوفة الشاذة (محدد صفر) بلا معكوس.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "معكوس [[2,0],0,2]] هو:",
+      "opts": [
+       "[[2,0],[0,2]]",
+       "[[-2,0],[0,-2]]",
+       "[[0,1/2],[1/2,0]]",
+       "[[1/2,0],[0,1/2]]"
+      ],
+      "a": 3,
+      "why": "المحدد 4 والمعكوس ربع المصفوفة المرافقة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "A أبعادها 2×3 و B أبعادها 3×2. أبعاد AB هي:",
+      "opts": [
+       "غير معرف",
+       "2×2",
+       "3×3",
+       "2×3"
+      ],
+      "a": 1,
+      "why": "‏(2×3)(3×2) = 2×2.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "[[1,2],[3,4]] + [[5,6],[7,8]] =",
+      "opts": [
+       "[[5,12],[21,32]]",
+       "[[6,8],[10,11]]",
+       "[[4,4],[4,4]]",
+       "[[6,8],[10,12]]"
+      ],
+      "a": 3,
+      "why": "نجمع العناصر المتناظرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "محدد [[1,2,3],[0,4,5],[0,0,6]] (مثلثية علوية) هو:",
+      "opts": [
+       "24",
+       "15",
+       "6",
+       "0"
+      ],
+      "a": 0,
+      "why": "حاصل ضرب القطر: 24.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "حل: x + y = 5 و x − y = 1. ‏x =",
+      "opts": [
+       "5",
+       "1",
+       "3",
+       "2"
+      ],
+      "a": 2,
+      "why": "بجمع المعادلتين x=3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   },
+   {
+    "t": "١٠) المعادلات Equations",
+    "ex": "المعادلة الخطية Linear Equation فيها x بأس واحد، بنعزل x في ناحية. المعادلة التربيعية Quadratic شكلها ax²+bx+c=0 وبنحلها بالتحليل Factoring أو القانون العام Quadratic Formula. نظام معادلتين System بنحله بالتعويض Substitution أو الحذف Elimination. دايمًا اتأكد بالتعويض في المعادلة الأصلية.",
+    "eg": "مثال: x²-5x+6=0 تتحلل (x-2)(x-3)=0، يبقى x=2 أو x=3. و2x+4=10 يعني 2x=6 وx=3.",
+    "yt": "vehtMGBS1rQ",
+    "qs": [
+     {
+      "q": "حل x² − 5x + 6 = 0:",
+      "opts": [
+       "x = 5 أو x = 6",
+       "x = 2 أو x = 3",
+       "x = −2 أو x = −3",
+       "x = 1 أو x = 6"
+      ],
+      "a": 1,
+      "why": "(x−2)(x−3)=0.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "حل 3x − 9 = 0:",
+      "opts": [
+       "x = −3",
+       "x = 9",
+       "x = 27",
+       "x = 3"
+      ],
+      "a": 3,
+      "why": "3x=9 ← x=3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نظام: x + y = 10 و x − y = 4. الحل:",
+      "opts": [
+       "x=5, y=5",
+       "x=10, y=4",
+       "x=7, y=3",
+       "x=3, y=7"
+      ],
+      "a": 2,
+      "why": "بجمعهما x=7 وy=3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "نقطة التعادل: إيراد 20Q وتكلفة 500 + 10Q. كمية التعادل:",
+      "opts": [
+       "50",
+       "25",
+       "500",
+       "10"
+      ],
+      "a": 0,
+      "why": "10Q=500 ← Q=50.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "مميز x² + 2x + 5 = 0 هو:",
+      "opts": [
+       "0، جذر واحد",
+       "24",
+       "−16، لا جذور حقيقية",
+       "16، جذران حقيقيان"
+      ],
+      "a": 2,
+      "why": "4−20 = −16 أصغر من صفر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "حل |x − 2| = 3:",
+      "opts": [
+       "x = 5 أو x = −1",
+       "x = 5 فقط",
+       "x = 1 أو x = −5",
+       "x = 3"
+      ],
+      "a": 0,
+      "why": "x−2=±3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "المتباينة 2x + 4 > 10 تعطي:",
+      "opts": [
+       "x > −3",
+       "x > 3",
+       "x < 3",
+       "x > 7"
+      ],
+      "a": 1,
+      "why": "2x>6 ← x>3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     },
+     {
+      "q": "العرض Qs = −20 + 4P يساوي الطلب Qd = 100 − 2P. سعر التوازن:",
+      "opts": [
+       "10",
+       "30",
+       "60",
+       "20"
+      ],
+      "a": 3,
+      "why": "6P=120 ← P=20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Pure Math for business first-year topics (algebra, sets, functions, limits, derivatives, integration, matrices, equations); Egyptian Faculty of Commerce first-year papers cover determinants/inverses and marginal applications (Ain Shams Jan 2025, Beni Suef 2025/26 as reported)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "micro",
+  "name": "مبادئ الاقتصاد الجزئي Principles of Microeconomics",
+  "icon": "📈",
+  "color": "#059669",
+  "desc": "امتحان 4 يناير 2027 — ندرة وطلب وعرض وتوازن ومرونة ومنفعة وإنتاج وتكاليف ومنافسة كاملة واحتكار، بأمثلة من الحياة.",
+  "lessons": [
+   {
+    "t": "١) الندرة وتكلفة الفرصة Scarcity & Opportunity Cost",
+    "ex": "الاقتصاد Economics بيدرس إزاي نستخدم موارد محدودة Limited Resources عشان احتياجات كتير. الندرة Scarcity يعني الموارد مش كفاية لكل اللي عاوزينه، فبنختار Choice. تكلفة الفرصة البديلة Opportunity Cost هي قيمة أفضل بديل سيبناه، مش مجموع كل البدائل. منحنى إمكانيات الإنتاج PPF بيورينا الاختيارات الممكنة.",
+    "eg": "مثال: معاك ساعتين: تذاكر رياضة أو اقتصاد. لو اخترت رياضة، تكلفة الفرصة هي مذاكرة الاقتصاد اللي سيبتها. ولو اشتغلت بدل ما تحضر محاضرة بأجر 200 جنيه، دي تكلفة فرصتك.",
+    "yt": "T6iy-yzSwJ0",
+    "qs": [
+     {
+      "q": "الندرة Scarcity تعني:",
+      "opts": [
+       "رغبات الإنسان غير محدودة والموارد محدودة",
+       "الموارد غير محدودة",
+       "الفلوس ناقصة دائمًا",
+       "السلع بلا سعر"
+      ],
+      "a": 0,
+      "why": "الندرة تفرض الاختيار في كل اقتصاد.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "مقدار التضحية بإنتاج إحدى السلعتين مقابل زيادة إنتاج الأخرى بوحدة واحدة يسمى:",
+      "opts": [
+       "ميل منحنى الطلب",
+       "مرونة القوس",
+       "تكلفة الفرصة البديلة Opportunity Cost",
+       "المستوى التكنولوجي"
+      ],
+      "a": 2,
+      "why": "تكلفة الفرصة هي أفضل بديل متروك.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "نقطة داخل منحنى إمكانيات الإنتاج PPC تعني:",
+      "opts": [
+       "نمو اقتصادي",
+       "الموارد غير مستخدمة بالكامل/بكفاءة",
+       "الإنتاج مستحيل",
+       "أقصى إنتاج"
+      ],
+      "a": 1,
+      "why": "الداخل بطالة/عدم كفاءة والخارج غير ممكن الآن.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "من خواص منحنى إمكانيات الإنتاج أنه سالب الميل و:",
+      "opts": [
+       "محدب باتجاه الأصل",
+       "يمر بنقطة الأصل",
+       "أفقي",
+       "مقعر باتجاه نقطة الأصل Concave"
+      ],
+      "a": 3,
+      "why": "تزايد تكلفة الفرصة يجعل المنحنى مقعرًا.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "الاقتصاد الجزئي يدرس قواعد السلوك الاقتصادي:",
+      "opts": [
+       "لا شيء مما سبق",
+       "للفرد أو الوحدة الاقتصادية",
+       "للفرد والمجتمع ككل",
+       "للمجتمع كوحدة واحدة"
+      ],
+      "a": 1,
+      "why": "الجزئي وحدات فردية والكلي الاقتصاد كله.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "عندك 3 ساعات فراغ واخترت المذاكرة بدل عمل بـ200 جنيه. تكلفة فرصة المذاكرة:",
+      "opts": [
+       "3 ساعات نوم",
+       "صفر",
+       "600 جنيه",
+       "200 جنيه متروكة"
+      ],
+      "a": 3,
+      "why": "أفضل بديل متروك هو عمل الـ200 جنيه.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "بسبب الندرة كل اختيار له تكلفة فرصة",
+       "الندرة في الدول الفقيرة فقط",
+       "السلع الحرة تكلفتها عالية",
+       "الرغبات محدودة"
+      ],
+      "a": 0,
+      "why": "الندرة عالمية والاختيار دائمًا بثمن البديل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "النمو الاقتصادي يظهر على منحنى PPC بـ:",
+      "opts": [
+       "انتقال للداخل",
+       "نقطة داخل المنحنى",
+       "انتقال المنحنى كله للخارج",
+       "حركة على المنحنى"
+      ],
+      "a": 2,
+      "why": "موارد/تكنولوجيا أكثر تنقل المنحنى للخارج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٢) الطلب Demand",
+    "ex": "الطلب Demand هو الكمية اللي الناس عاوزة تشتريها وقادرة تدفع تمنها عند كل سعر Price. قانون الطلب Law of Demand: السعر يزيد، الكمية المطلوبة Quantity Demanded تقل، والعكس، مع ثبات باقي العوامل Ceteris Paribus. منحنى الطلب بينزل لتحت Downward Sloping. الدخل Income وأسعار البدائل Substitutes والمكملات Complements بيحركوا المنحنى كله.",
+    "eg": "مثال: دالة الطلب Qd=100-2P. عند P=10 الكمية=80، وعند P=20 الكمية=60. السعر زاد فالكمية قلت.",
+    "yt": "ixeeZTUHtts",
+    "qs": [
+     {
+      "q": "قانون الطلب ينص على أنه مع ثبات العوامل الأخرى:",
+      "opts": [
+       "يرتفع الإنتاج عند ارتفاع الطلب",
+       "تنخفض الكمية المطلوبة عند ارتفاع السعر",
+       "يرتفع الاستهلاك عند ارتفاع الدخل",
+       "ينخفض السعر عند ارتفاع الاستهلاك"
+      ],
+      "a": 1,
+      "why": "علاقة عكسية بين السعر والكمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "يزيد الطلب على سلعة (ينتقل المنحنى يمينًا) عندما:",
+      "opts": [
+       "يرتفع سعر السلعة المكملة",
+       "ينخفض سعرها هي",
+       "تزيد الكمية المعروضة",
+       "يرتفع سعر السلعة البديلة"
+      ],
+      "a": 3,
+      "why": "تغير سعر السلعة نفسها حركة على المنحنى لا انتقال.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "بيانيًا، توقع ارتفاع سعر السلعة مستقبلًا يؤدي إلى:",
+      "opts": [
+       "منحنى طلب صاعد",
+       "حركة على منحنى الطلب فقط",
+       "انتقال منحنى الطلب يمينًا الآن",
+       "انتقال منحنى الطلب يسارًا"
+      ],
+      "a": 2,
+      "why": "المشترون يشترون الآن قبل ارتفاع السعر.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "يرتبط الطلب بعلاقة عكسية مع دخل المستهلك إذا كانت السلعة:",
+      "opts": [
+       "سلعة دنيا Inferior",
+       "سلعة ضرورية",
+       "سلعة عادية Normal",
+       "سلعة كمالية"
+      ],
+      "a": 0,
+      "why": "الدنيا: الدخل يزيد والطلب ينقص.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "يُفسَّر قانون الطلب بـ:",
+      "opts": [
+       "قانون تناقص التكلفة الحدية",
+       "قانون تناقص الناتج الحدي",
+       "أثر الدخل وأثر الإحلال",
+       "هدف تعظيم الربح"
+      ],
+      "a": 2,
+      "why": "سعر أعلى: إحلال بعيدًا ودخل حقيقي أقل.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "دالة الطلب Qd = 100 − 2P. عند P = 20 الكمية المطلوبة:",
+      "opts": [
+       "60",
+       "80",
+       "40",
+       "100"
+      ],
+      "a": 0,
+      "why": "100 − 40 = 60.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "معادلة الطلب Q = 40 − 3P تعني أن الكمية المطلوبة:",
+      "opts": [
+       "تنخفض 37 عند ارتفاع السعر بوحدة",
+       "ترتفع 3 وحدات عندما ينخفض السعر بوحدة",
+       "تنخفض إلى 3 أضعاف السعر",
+       "تنخفض 3% عند ارتفاع السعر 1%"
+      ],
+      "a": 1,
+      "why": "الميل −3: تغير الكمية = −3 × تغير السعر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "أي عامل لا ينقل منحنى الطلب؟",
+      "opts": [
+       "دخل المستهلك",
+       "الأذواق والتفضيلات",
+       "سعر البدائل",
+       "تغير سعر السلعة نفسها"
+      ],
+      "a": 3,
+      "why": "السعر نفسه يسبب حركة على المنحنى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٣) العرض Supply",
+    "ex": "العرض Supply هو الكمية اللي المنتجين عاوزين يبيعوها عند كل سعر. قانون العرض Law of Supply: السعر يزيد، الكمية المعروضة Quantity Supplied تزيد، لأن الربح Profit بيزيد. منحنى العرض طالع لفوق Upward Sloping. تكاليف الإنتاج Costs والتكنولوجيا Technology والضرائب Taxes بيحركوا منحنى العرض كله.",
+    "eg": "مثال: Qs=20+3P. عند P=10 الكمية المعروضة=50، وعند P=20 تبقى 80. سعر أعلى شجع إنتاج أكتر.",
+    "yt": "BETiu6Vkp0I",
+    "qs": [
+     {
+      "q": "قانون العرض ينص على:",
+      "opts": [
+       "ينخفض السعر عند زيادة العرض دائمًا",
+       "يزيد الطلب مع السعر",
+       "تزيد الكمية المعروضة عند ارتفاع السعر مع ثبات العوامل الأخرى",
+       "ينخفض الاستهلاك عند ارتفاع السعر"
+      ],
+      "a": 2,
+      "why": "علاقة طردية بين السعر والكمية المعروضة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "ينتقل منحنى العرض إلى اليمين عندما:",
+      "opts": [
+       "تنخفض أسعار عناصر الإنتاج",
+       "يرتفع سعر السلعة",
+       "يرتفع الطلب",
+       "ينخفض عدد المنتجين"
+      ],
+      "a": 0,
+      "why": "مدخلات أرخص/منتجون أكثر يزيدون العرض.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "دالة العرض Qs = −10 + 2P. عند P = 15 الكمية المعروضة:",
+      "opts": [
+       "40",
+       "5",
+       "30",
+       "20"
+      ],
+      "a": 3,
+      "why": "−10 + 30 = 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "ضريبة على المنتجين عمومًا:",
+      "opts": [
+       "لا تؤثر في العرض",
+       "تنقل العرض يسارًا (تنقص العرض)",
+       "تنقل العرض يمينًا",
+       "تنقل الطلب يمينًا"
+      ],
+      "a": 1,
+      "why": "تكلفة أعلى تنقص العرض عند كل سعر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "تحسن التكنولوجيا في الإنتاج:",
+      "opts": [
+       "ينقص العرض",
+       "يزيد الطلب فقط",
+       "يرفع السعر دائمًا",
+       "يزيد العرض (ينتقل يمينًا)"
+      ],
+      "a": 3,
+      "why": "تكلفة وحدة أقل تعني عرضًا أكثر عند كل سعر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "منحنى العرض ينحدر لأسفل عادة",
+       "تغير السعر نفسه حركة على منحنى العرض",
+       "العرض والكمية المعروضة شيء واحد",
+       "ارتفاع أسعار المدخلات يزيد العرض"
+      ],
+      "a": 1,
+      "why": "العرض المنحنى كله والكمية المعروضة نقطة واحدة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "إذا كان تغير الكمية 3 وتغير السعر 1 والكمية المعروضة عند سعر صفر تساوي −3 فدالة العرض:",
+      "opts": [
+       "Qs = −3 − P",
+       "Qs = 3 + P",
+       "Qs = −3 + 3P",
+       "Qs = −3 + P"
+      ],
+      "a": 2,
+      "why": "الثابت −3 والميل +3.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "الكمية المعروضة هي الكمية التي البائعون:",
+      "opts": [
+       "يرغبون ويستطيعون بيعها عند سعر معين خلال فترة",
+       "يجب أن يبيعوها بأي سعر",
+       "يحتاجون بيعها فعلًا",
+       "يريدون أن يشتريها المستهلكون"
+      ],
+      "a": 0,
+      "why": "الرغبة والقدرة عند سعر تعرّف العرض.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     }
+    ]
+   },
+   {
+    "t": "٤) توازن السوق Market Equilibrium",
+    "ex": "التوازن Equilibrium بيحصل لما الكمية المطلوبة تساوي الكمية المعروضة Qd=Qs، وساعتها بنلاقي سعر التوازن Equilibrium Price وكمية التوازن. لو السعر أعلى من التوازن يحصل فائض Surplus، ولو أقل يحصل عجز Shortage. السوق بيتحرك لوحده ناحية التوازن.",
+    "eg": "مثال: Qd=100-2P وQs=20+2P. نساوي: 100-2P=20+2P يعني 80=4P وP=20. الكمية Q=100-40=60.",
+    "yt": "UXVOkpVVclE",
+    "qs": [
+     {
+      "q": "توازن السوق يتحقق عندما:",
+      "opts": [
+       "يتساوى السعر مع الكمية",
+       "يوجد فائض طلب فقط",
+       "يوجد فائض عرض فقط",
+       "تتساوى الكمية المطلوبة مع الكمية المعروضة"
+      ],
+      "a": 3,
+      "why": "عند التوازن لا عجز ولا فائض.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "Qd = 24 − 2P و Qs = −1 + 3P. سعر التوازن:",
+      "opts": [
+       "25",
+       "5",
+       "14",
+       "0"
+      ],
+      "a": 1,
+      "why": "24−2P = −1+3P ← P = 5.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "مع Qd = 24 − 2P و Qs = −1 + 3P كمية التوازن:",
+      "opts": [
+       "14",
+       "5",
+       "0",
+       "24"
+      ],
+      "a": 0,
+      "why": "P=5 ← Qd = 14.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "السعر أعلى من التوازن. النتيجة:",
+      "opts": [
+       "توازن",
+       "الطلب ينتقل يمينًا",
+       "فائض عرض والسعر يميل للانخفاض",
+       "عجز والسعر يميل للارتفاع"
+      ],
+      "a": 2,
+      "why": "فوق التوازن العرض أكبر من الطلب.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "سعر أقصى (سقف) تحت التوازن يسبب:",
+      "opts": [
+       "عجزًا (فائض طلب)",
+       "فائض عرض",
+       "لا أثر",
+       "سعر توازن أعلى"
+      ],
+      "a": 0,
+      "why": "عند سعر منخفض الطلب أكبر من العرض.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "يزيد الطلب مع ثبات العرض. سعر وكمية التوازن:",
+      "opts": [
+       "كلاهما ينخفض",
+       "السعر يرتفع والكمية تنقص",
+       "كلاهما يرتفع",
+       "السعر ينخفض والكمية تزيد"
+      ],
+      "a": 2,
+      "why": "انتقال الطلب يمينًا يرفع السعر والكمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "يزيد العرض مع ثبات الطلب. التوازن:",
+      "opts": [
+       "السعر يرتفع والكمية تنقص",
+       "كلاهما يرتفع",
+       "كلاهما ينخفض",
+       "السعر ينخفض والكمية تزيد"
+      ],
+      "a": 3,
+      "why": "انتقال العرض يمينًا يخفض السعر ويرفع الكمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "Qd = 50 − P و Qs = 10 + P. عند P = 30:",
+      "opts": [
+       "فائض 10",
+       "فائض 20 (العرض 40 والطلب 20)",
+       "عجز 20",
+       "توازن"
+      ],
+      "a": 1,
+      "why": "الطلب 20 والعرض 40 والفائض 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٥) المرونة Elasticity",
+    "ex": "مرونة الطلب السعرية Price Elasticity of Demand بتقيس الكمية بتتغير قد إيه لما السعر يتغير 1%. القانون: Ed = %ΔQ ÷ %ΔP. لو النتيجة أكبر من 1 الطلب مرن Elastic، ولو أقل من 1 غير مرن Inelastic، ولو تساوي 1 متكافئ Unit Elastic. السلع الضرورية Necessities غالبًا غير مرنة.",
+    "eg": "مثال: السعر زاد 10% والكمية قلت 20%. المرونة =20÷10=2، يعني طلب مرن، والإيراد الكلي Total Revenue هيقل لما السعر يزيد.",
+    "yt": "rXHiytmu3UM",
+    "qs": [
+     {
+      "q": "المرونة السعرية للطلب تساوي 1 تعني:",
+      "opts": [
+       "النسبة المئوية لتغير الكمية تساوي النسبة المئوية لتغير السعر (متكافئة)",
+       "تغير الكمية يساوي تغير السعر بالوحدات",
+       "منحنى الطلب أفقي",
+       "الإيراد الكلي يزيد دائمًا مع السعر"
+      ],
+      "a": 0,
+      "why": "متكافئة المرونة: القيمة المطلقة = 1.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "ارتفع سعر السكر 40% فانخفضت الكمية المطلوبة 10%. المرونة السعرية للطلب:",
+      "opts": [
+       "−0.5",
+       "−4",
+       "−0.25 (غير مرن)",
+       "0.25 فقط بإشارة موجبة"
+      ],
+      "a": 2,
+      "why": "المرونة = −10% ÷ 40% = −0.25.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "الطلب على السلع الضرورية:",
+      "opts": [
+       "مرن Elastic",
+       "غير مرن Inelastic",
+       "لا نهائي المرونة",
+       "متكافئ المرونة"
+      ],
+      "a": 1,
+      "why": "الضروريات بدائلها قليلة فمرونتها أقل من 1.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "المرونة الدخلية للطلب تكون أكبر قيمة في حالة:",
+      "opts": [
+       "الطعام",
+       "الملابس",
+       "السكن",
+       "الكماليات Luxuries"
+      ],
+      "a": 3,
+      "why": "الكماليات أكثر استجابة لتغير الدخل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "إذا كانت المرونة 2 (مرن) وانخفض السعر فالإيراد الكلي:",
+      "opts": [
+       "يصبح صفرًا",
+       "يزيد",
+       "ينقص",
+       "يبقى ثابتًا"
+      ],
+      "a": 1,
+      "why": "المرن: الكمية تزيد بنسبة أكبر من انخفاض السعر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "ارتفع السعر 5% فزادت الكمية المعروضة 3%. مرونة العرض السعرية:",
+      "opts": [
+       "1.66",
+       "0.05",
+       "0.03",
+       "0.6"
+      ],
+      "a": 3,
+      "why": "مرونة العرض = 3% ÷ 5% = 0.6.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "يكون الطلب أكثر مرونة عندما:",
+      "opts": [
+       "توجد بدائل جيدة كثيرة",
+       "السلعة ضرورية",
+       "الفترة قصيرة جدًا",
+       "نسبة الإنفاق من الدخل ضئيلة"
+      ],
+      "a": 0,
+      "why": "البدائل تجعل المشترين يتحولون بسهولة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "المرونة التقاطعية بين الشاي والقهوة موجبة، فهما:",
+      "opts": [
+       "سلعتان دنيتان",
+       "غير مرتبطتين بإشارة سالبة",
+       "بديلتان Substitutes",
+       "مكملتان Complements"
+      ],
+      "a": 2,
+      "why": "سعر البديل يرتفع فيزيد طلب الأخرى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٦) سلوك المستهلك والمنفعة Consumer & Utility",
+    "ex": "المنفعة Utility هي الإشباع Satisfaction اللي بناخده من السلعة. المنفعة الكلية Total Utility TU هي مجموع الإشباع، والمنفعة الحدية Marginal Utility MU هي إشباع الوحدة الإضافية. قانون تناقص المنفعة الحدية Diminishing MU: كل وحدة زيادة بتدي إشباع أقل من اللي قبلها. المستهلك بيتوازن لما MU/P متساوية لكل السلع.",
+    "eg": "مثال: أول كوب عصير MU=10، التاني 7، التالت 4. المنفعة الكلية بعد 3 أكواب=10+7+4=21، والحدية بتقل.",
+    "yt": "ox8xCAtaxbY",
+    "qs": [
+     {
+      "q": "المنفعة الحدية Marginal Utility هي:",
+      "opts": [
+       "المنفعة لكل جنيه دائمًا",
+       "التغير في المنفعة الكلية من استهلاك وحدة إضافية",
+       "الرضا الكلي من كل الوحدات",
+       "سعر الوحدة الأخيرة"
+      ],
+      "a": 1,
+      "why": "المنفعة الحدية = تغير الكلية ÷ تغير الكمية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "المنفعة الكلية للتفاح: الأولى 5 والثانية كلية 12 والثالثة كلية 21. المنافع الحدية:",
+      "opts": [
+       "38، 17، 5",
+       "5، 12، 21",
+       "7، 9، 12",
+       "5، 7، 9"
+      ],
+      "a": 3,
+      "why": "5 ثم 12−5=7 ثم 21−12=9.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "حسب قانون تناقص المنفعة الحدية:",
+      "opts": [
+       "المنفعة الحدية ترتفع مع الاستهلاك",
+       "السعر يجب أن يصبح صفرًا",
+       "المنفعة الحدية تنخفض كلما زادت الوحدات المستهلكة",
+       "المنفعة الكلية تنخفض مع كل وحدة"
+      ],
+      "a": 2,
+      "why": "كل وحدة إضافية تضيف رضا أقل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "عندما تساوي المنفعة الحدية صفرًا تكون المنفعة الكلية:",
+      "opts": [
+       "أقصى ما يمكن Maximum",
+       "أقل ما يمكن",
+       "سالبة",
+       "صفرًا"
+      ],
+      "a": 0,
+      "why": "الكلية تبلغ ذروتها عند حدية صفر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "توازن المستهلك (سلعتان) يشترط:",
+      "opts": [
+       "Px = Py",
+       "TUx = TUy",
+       "MUx/Px = MUy/Py",
+       "MUx = MUy دائمًا"
+      ],
+      "a": 2,
+      "why": "آخر جنيه يعطي منفعة حدية متساوية في الاستخدامين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "منفعة الشاي الحدية 20 وسعره 10، والقهوة 30 وسعرها 10. لتعظيم المنفعة اشترِ:",
+      "opts": [
+       "قهوة أكثر وشايًا أقل",
+       "شايًا أكثر وقهوة أقل",
+       "كميات متساوية دائمًا",
+       "لا هذا ولا ذاك"
+      ],
+      "a": 0,
+      "why": "قهوة 3 أكبر من شاي 2 فحوّل الإنفاق للقهوة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "منحنى السواء Indifference Curve يوضح توليفات تعطي:",
+      "opts": [
+       "منفعة صفرية",
+       "نفس مستوى الرضا",
+       "نفس السعر",
+       "أقصى تكلفة"
+      ],
+      "a": 1,
+      "why": "منحنى أعلى رضا أعلى.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "خط الموازنة ينتقل للخارج عندما:",
+      "opts": [
+       "يرتفع سعر سلعة واحدة",
+       "تتغير الأذواق",
+       "تنخفض المنفعة",
+       "يزيد دخل المستهلك"
+      ],
+      "a": 3,
+      "why": "دخل أكثر يشتري أكثر من السلعتين.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٧) الإنتاج Production",
+    "ex": "دالة الإنتاج Production Function بتربط المدخلات Inputs زي العمل Labor ورأس المال Capital بالمخرجات Output. الناتج الكلي Total Product TP، والناتج الحدي Marginal Product MP هو زيادة الناتج من عامل إضافي، والناتج المتوسط Average Product AP=TP/L. قانون تناقص الغلة Diminishing Returns: بعد نقطة معينة MP بيقل.",
+    "eg": "مثال: عامل واحد ينتج 10، عاملين 25، تلاتة 35. MP العامل التاني=15، والتالت=10، يعني بدأ يقل. AP عند 2 عمال=25÷2=12.5.",
+    "yt": "7X1ATSlOHYw",
+    "qs": [
+     {
+      "q": "الناتج الكلي TP = 100 بخمسة عمال. الناتج المتوسط AP =",
+      "opts": [
+       "5",
+       "95",
+       "20",
+       "500"
+      ],
+      "a": 2,
+      "why": "المتوسط = 100 ÷ 5 = 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "العمال 4←5 والناتج الكلي 80←95. الناتج الحدي للعامل الخامس:",
+      "opts": [
+       "15",
+       "95",
+       "19",
+       "175"
+      ],
+      "a": 0,
+      "why": "الحدي = 95 − 80 = 15.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "قانون تناقص العوائد الحدية ينطبق عندما:",
+      "opts": [
+       "كل العناصر تزيد بنفس النسبة",
+       "الأجل الطويل فقط",
+       "لا عناصر ثابتة",
+       "يزيد عنصر متغير واحد والباقي ثابت (أجل قصير)"
+      ],
+      "a": 3,
+      "why": "الأجل القصير فيه عنصر ثابت على الأقل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "في الأجل القصير المنشأة لديها:",
+      "opts": [
+       "لا ناتج",
+       "عنصر ثابت واحد على الأقل",
+       "كل العناصر متغيرة",
+       "لا تكاليف"
+      ],
+      "a": 1,
+      "why": "الأجل الطويل كل العناصر متغيرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "عندما يكون الناتج الحدي MP أعلى من المتوسط AP فإن AP:",
+      "opts": [
+       "ينخفض Falling",
+       "صفر",
+       "سالب",
+       "يرتفع Rising"
+      ],
+      "a": 3,
+      "why": "الحدي يرفع المتوسط إذا كان أعلى منه.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "عوائد الحجم Returns to Scale تتعلق بـ:",
+      "opts": [
+       "انتقال الطلب",
+       "تغير الناتج عند تغير كل العناصر بنفس النسبة (أجل طويل)",
+       "إضافة عامل واحد",
+       "تغير الأسعار"
+      ],
+      "a": 1,
+      "why": "مضاعفة العناصر وناتج أكثر من الضعف = عوائد متزايدة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "منحنى الناتج المتساوي Isoquant يوضح توليفات عناصر تنتج:",
+      "opts": [
+       "أقصى ربح",
+       "ناتجًا صفريًا",
+       "نفس مستوى الناتج",
+       "نفس التكلفة"
+      ],
+      "a": 2,
+      "why": "خط التكلفة المتساوية نفس التكلفة الكلية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "الناتج الكلي أقصى عندما الناتج الحدي:",
+      "opts": [
+       "صفر",
+       "أقصى",
+       "يساوي المتوسط",
+       "سالب كبير"
+      ],
+      "a": 0,
+      "why": "الكلي يرتفع ما دام الحدي موجبًا ويبلغ ذروته عند صفر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٨) التكاليف Costs",
+    "ex": "التكلفة الثابتة Fixed Cost FC ما بتتغيرش مع الإنتاج زي الإيجار Rent، والمتغيرة Variable Cost VC بتتغير زي الخامات. التكلفة الكلية TC=FC+VC. التكلفة الحدية Marginal Cost MC هي تكلفة الوحدة الإضافية، والمتوسطة Average Cost AC=TC/Q. منحنى MC بيقطع AC عند أقل نقطة لـ AC.",
+    "eg": "مثال: FC=100 وVC=60 عند إنتاج 10 وحدات. TC=160 وAC=160÷10=16 للوحدة. لو الوحدة الـ11 زودت TC لـ175 فالـ MC=15.",
+    "yt": "nex2LHGKhek",
+    "qs": [
+     {
+      "q": "التكلفة الكلية TC = 500 والناتج Q = 25. متوسط التكلفة الكلية ATC =",
+      "opts": [
+       "525",
+       "475",
+       "12,500",
+       "20"
+      ],
+      "a": 3,
+      "why": "المتوسط = 500 ÷ 25 = 20.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "التكلفة الثابتة 200 والمتغيرة 300 عند Q=10. التكلفة الكلية ومتوسط المتغيرة:",
+      "opts": [
+       "TC=300 و AVC=30",
+       "TC=500 و AVC=30",
+       "TC=100 و AVC=20",
+       "TC=500 و AVC=50"
+      ],
+      "a": 1,
+      "why": "الكلية 500 ومتوسط المتغيرة 30.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "التكلفة الحدية MC هي:",
+      "opts": [
+       "التغير في التكلفة الكلية من وحدة ناتج إضافية",
+       "التكلفة الكلية مقسومة على الناتج",
+       "الثابتة لكل وحدة",
+       "متوسط التكلفة المتغيرة"
+      ],
+      "a": 0,
+      "why": "الحدية = تغير الكلية ÷ تغير الناتج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "التكلفة الكلية من 400 (Q=10) إلى 460 (Q=12). التكلفة الحدية للوحدة الإضافية:",
+      "opts": [
+       "46",
+       "40",
+       "30",
+       "60"
+      ],
+      "a": 2,
+      "why": "60 ÷ 2 = 30.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "أي تكلفة توجد حتى لو الناتج صفر (أجل قصير)؟",
+      "opts": [
+       "التكلفة الثابتة Fixed",
+       "التكلفة المتغيرة",
+       "التكلفة الحدية",
+       "متوسط المتغيرة"
+      ],
+      "a": 0,
+      "why": "الإيجار مثلًا يُدفع بصرف النظر عن الناتج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "منحنى التكلفة الحدية يقطع متوسط التكلفة الكلية عند:",
+      "opts": [
+       "Q = 0",
+       "أبدًا",
+       "أدنى نقطة لمتوسط التكلفة الكلية",
+       "أقصى نقطة له"
+      ],
+      "a": 2,
+      "why": "حدية تحت المتوسط تخفضه وفوقه ترفعه.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "الربح الاقتصادي يختلف عن المحاسبي لأنه يطرح أيضًا:",
+      "opts": [
+       "التكاليف الصريحة فقط",
+       "الإيراد",
+       "الضرائب فقط",
+       "التكاليف الضمنية (الفرصة البديلة)"
+      ],
+      "a": 3,
+      "why": "الاقتصادي = إيراد − صريحة − ضمنية.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "إيراد 1,000 وتكاليف صريحة 700 وضمنية 200. الربح الاقتصادي:",
+      "opts": [
+       "1,900",
+       "100",
+       "300",
+       "500"
+      ],
+      "a": 1,
+      "why": "1,000 − 900 = 100 والمحاسبي 300.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "٩) المنافسة الكاملة Perfect Competition",
+    "ex": "المنافسة الكاملة Perfect Competition فيها بائعين كتير، سلعة متجانسة Homogeneous، ودخول وخروج حر Free Entry، فالشركة آخذة للسعر Price Taker ما تقدرش تغيره. الإيراد الحدي MR يساوي السعر P. الشركة تعظم الربح Profit Maximization لما MR=MC. في الأجل الطويل Long Run الربح الاقتصادي بيبقى صفر.",
+    "eg": "مثال: السعر P=20 وMC بتزيد. الشركة تنتج لحد ما MC=20، مثلًا Q=50. الإيراد الكلي TR=20×50=1000.",
+    "yt": "oNNF19iyVUE",
+    "qs": [
+     {
+      "q": "في المنافسة الكاملة يوجد:",
+      "opts": [
+       "مشترون وبائعون كثيرون لمنتج متجانس",
+       "بائع واحد فقط",
+       "بائعون كبار قليلون",
+       "منتجات متميزة فقط"
+      ],
+      "a": 0,
+      "why": "منتج متجانس ودخول وخروج حر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "الطلب الذي يواجهه البائع في سوق المنافسة الكاملة هو:",
+      "opts": [
+       "مرن لكن ليس لا نهائيًا",
+       "عديم المرونة",
+       "لا نهائي المرونة (أفقي)",
+       "غير مرن"
+      ],
+      "a": 2,
+      "why": "المنشأة آخذة للسعر عند سعر السوق.",
+      "src": "past",
+      "srcNote": "Sana'a University, Faculty of Commerce & Economics, Principles of Microeconomics midterm 04/11/2019 (translated from Arabic)"
+     },
+     {
+      "q": "منشأة المنافسة الكاملة تعظم الربح حيث:",
+      "opts": [
+       "الإيراد أقصى دائمًا",
+       "السعر = التكلفة الحدية P = MC",
+       "السعر = متوسط التكلفة دائمًا",
+       "MC = 0"
+      ],
+      "a": 1,
+      "why": "أنتج ما دام السعر أكبر من الحدية وتوقف عند التساوي.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "السعر 20 ومتوسط التكلفة الكلية 15 والكمية 100. ربح المنشأة:",
+      "opts": [
+       "2,000",
+       "1,500",
+       "35",
+       "500"
+      ],
+      "a": 3,
+      "why": "(20−15) × 100 = 500.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "في الأجل الطويل منشآت المنافسة الكاملة تحقق:",
+      "opts": [
+       "ربح احتكار",
+       "ربحًا عاديًا (اقتصادي صفر)",
+       "ربحًا اقتصاديًا عاليًا دائمًا",
+       "خسائر دائمًا"
+      ],
+      "a": 1,
+      "why": "الدخول الحر يدفع السعر لأدنى متوسط تكلفة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "يجب أن تغلق المنشأة في الأجل القصير إذا كان السعر أقل من:",
+      "opts": [
+       "متوسط التكلفة الكلية",
+       "التكلفة الحدية",
+       "التكلفة الثابتة",
+       "متوسط التكلفة المتغيرة AVC"
+      ],
+      "a": 3,
+      "why": "تحت AVC لا تغطي التكاليف المتغيرة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "أي عبارة صحيحة؟",
+      "opts": [
+       "منشأة المنافسة آخذة للسعر لا صانعة له",
+       "منشأة المنافسة تحدد سعر السوق",
+       "الدخول محظور في المنافسة الكاملة",
+       "المنتجات ذات علامات قوية"
+      ],
+      "a": 0,
+      "why": "عرض وطلب السوق يحددان السعر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "السعر 12 و AVC=10 و ATC=16. في الأجل القصير المنشأة:",
+      "opts": [
+       "تحقق ربحًا اقتصاديًا",
+       "ترفع السعر فوق السوق",
+       "تستمر في الإنتاج رغم الخسارة",
+       "تغلق فورًا"
+      ],
+      "a": 2,
+      "why": "السعر أكبر من AVC فيغطي المتغيرة وجزءًا من الثابتة.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   },
+   {
+    "t": "١٠) الاحتكار Monopoly",
+    "ex": "الاحتكار Monopoly يعني بائع واحد One Seller وسلعة ملهاش بديل قريب وحواجز دخول Barriers to Entry. المحتكر صانع سعر Price Maker، ومنحنى طلبه بينزل لتحت، فالـ MR أقل من السعر P. بيعظم الربح عند MR=MC وبعدين يحدد السعر من منحنى الطلب. الاحتكار غالبًا سعر أعلى وكمية أقل من المنافسة.",
+    "eg": "مثال: عند Q=40 يكون MR=MC=10، لكن السعر من الطلب P=25. الربح للوحدة=25-ATC، ولو ATC=15 فالربح الكلي=(25-15)×40=400.",
+    "yt": "-bgwo0X6ePE",
+    "qs": [
+     {
+      "q": "الاحتكار Monopoly سوق فيه:",
+      "opts": [
+       "دخول حر",
+       "بائع واحد لمنتج بلا بدائل قريبة",
+       "بائعون كثيرون",
+       "بائعان فقط"
+      ],
+      "a": 1,
+      "why": "حواجز الدخول تحمي المحتكر.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "أي عبارة عن الاحتكار خاطئة؟",
+      "opts": [
+       "الشركة المحتكرة هي المنتج الوحيد",
+       "لا توجد بدائل قريبة للسلعة",
+       "كل العبارات الأخرى صحيحة",
+       "لا توجد عوائق للدخول أو الخروج في الاحتكار"
+      ],
+      "a": 3,
+      "why": "حواجز الدخول أساسية للاحتكار.",
+      "src": "exam-style",
+      "srcNote": "exam-style: adapted from Umm Al-Qura Univ. microeconomics question set with answers (not a dated past paper)"
+     },
+     {
+      "q": "المحتكر يعظم الربح حيث:",
+      "opts": [
+       "السعر = ATC",
+       "MR = 0 دائمًا",
+       "الإيراد الحدي = التكلفة الحدية MR = MC",
+       "السعر = MC"
+      ],
+      "a": 2,
+      "why": "ثم يُقرأ السعر من منحنى الطلب فوق MC.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "للمحتكر، الإيراد الحدي:",
+      "opts": [
+       "أقل من السعر MR < P",
+       "يساوي السعر دائمًا",
+       "أكبر من السعر",
+       "صفر دائمًا"
+      ],
+      "a": 0,
+      "why": "بيع أكثر يتطلب خفض السعر على كل الوحدات.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "الطلب P = 100 − Q. الإيراد الكلي أقصى عندما Q =",
+      "opts": [
+       "25",
+       "0",
+       "50",
+       "100"
+      ],
+      "a": 2,
+      "why": "MR = 100 − 2Q = 0 ← Q = 50.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "التمييز السعري Price Discrimination يعني:",
+      "opts": [
+       "فرض أسعار مختلفة على مشترين مختلفين لنفس المنتج",
+       "سعر واحد للجميع",
+       "خفض الجودة",
+       "رفض البيع"
+      ],
+      "a": 0,
+      "why": "يتطلب قوة سوقية وأسواق قابلة للفصل.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "مقارنة بالمنافسة الكاملة، الاحتكار عادة يؤدي إلى:",
+      "opts": [
+       "ربح صفر دائمًا",
+       "سعر أعلى وكمية أقل",
+       "سعر أقل وكمية أكبر",
+       "نفس السعر والكمية"
+      ],
+      "a": 1,
+      "why": "خسارة الرفاهة من تقييد الناتج.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     },
+     {
+      "q": "الاحتكار الطبيعي ينشأ عندما:",
+      "opts": [
+       "الحكومة تحظر المنافسة فقط",
+       "للمنتج بدائل كثيرة",
+       "التكاليف الثابتة صفر",
+       "منشأة واحدة تخدم السوق بتكلفة أقل من كثيرين (وفورات حجم)"
+      ],
+      "a": 3,
+      "why": "ثابتة عالية ومتوسط تكلفة متناقص يصنعان احتكارًا طبيعيًا.",
+      "src": "exam-style",
+      "srcNote": "exam-style: standard Principles of Microeconomics textbook topics (OpenStax Principles of Microeconomics outline)"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,921 @@
+[
+ {
+  "id": "german",
+  "name": "Deutsch — اللغة الألمانية",
+  "icon": "🇩🇪",
+  "color": "#b45309",
+  "desc": "ألماني تالتة إعدادي ترم أول 2026/2027: تأسيس تقديم ومضارع وأدوات وأسئلة ونفي، ومنهج الدرسين 9 و10 عائلة وهوايات ويوم وساعة وDativ وحروف جر وأمر وحوار امتحان.",
+  "lessons": [
+   {
+    "t": "Grundlage 1: Sich vorstellen — قدم نفسك",
+    "ex": "Ich heiße Adam. أنا اسمي آدم. Ich bin fünfzehn Jahre alt. عمري 15 سنة. Ich komme aus Ägypten und wohne in Kairo. أنا من مصر وأسكن القاهرة. فعل sein يكون: ich bin, du bist, er/sie ist, wir sind, ihr seid, sie sind. فعل haben يملك: ich habe, du hast, er hat, wir haben.",
+    "eg": "Hallo! Ich heiße Adam, ich bin Schüler und ich lerne Deutsch.",
+    "qs": [
+     {
+      "q": "Ergänze: Ich ___ Adam.",
+      "opts": [
+       "heißt du",
+       "heißen",
+       "heiße",
+       "heißt"
+      ],
+      "a": 2,
+      "why": "Ich heiße = أنا اسمي.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich ___ fünfzehn Jahre alt.",
+      "opts": [
+       "bist",
+       "bin",
+       "ist",
+       "sind"
+      ],
+      "a": 1,
+      "why": "sein: ich bin, du bist, er ist.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich komme ___ Ägypten.",
+      "opts": [
+       "nach dem",
+       "aus",
+       "von zu",
+       "in der"
+      ],
+      "a": 1,
+      "why": "kommen aus = يأتي من بلد.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich wohne ___ Kairo.",
+      "opts": [
+       "nach",
+       "zu der",
+       "in",
+       "aus"
+      ],
+      "a": 2,
+      "why": "wohnen in + مدينة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«Wie heißt du?» يعني:",
+      "opts": [
+       "ما اسمك؟",
+       "كم عمرك؟",
+       "كيف حالك؟",
+       "أين تسكن؟"
+      ],
+      "a": 0,
+      "why": "سؤال عن الاسم.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ ist dein Hobby? — Ich schwimme gern.",
+      "opts": [
+       "Wer ist alt",
+       "Woher",
+       "Wann",
+       "Was"
+      ],
+      "a": 3,
+      "why": "Was = ماذا؛ سؤال عن الهواية.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Grundlage 2: Präsens — تصريف المضارع",
+    "ex": "الأفعال المنتظمة: نشيل en ونضيف ich e, du st, er t, wir en, ihr t, sie en. مثال lernen: ich lerne, du lernst, er lernt. أفعال تتغير: fahren → du fährst/er fährt، sehen → du siehst، helfen → du hilfst. الفعل دائمًا في المكان الثاني في الجملة الخبرية.",
+    "eg": "Ich lerne Deutsch. Heute lerne ich Deutsch. الفعل lerne في المكان الثاني.",
+    "qs": [
+     {
+      "q": "Ergänze: Ich ___ Deutsch.",
+      "opts": [
+       "lernst",
+       "lernen wir",
+       "lernt",
+       "lerne"
+      ],
+      "a": 3,
+      "why": "ich + e في المضارع المنتظم.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Du ___ Fußball.",
+      "opts": [
+       "spielst",
+       "spielen",
+       "spiele",
+       "spielt"
+      ],
+      "a": 0,
+      "why": "du + st.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Er ___ zur Schule.",
+      "opts": [
+       "fahren",
+       "fahre",
+       "fährt",
+       "fährst"
+      ],
+      "a": 2,
+      "why": "fahren يتغير: du fährst, er fährt.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Wir ___ heute.",
+      "opts": [
+       "lernen",
+       "lernst",
+       "lerne",
+       "lernt"
+      ],
+      "a": 0,
+      "why": "wir + en مثل المصدر.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: الفعل في الجملة الألمانية الخبرية يأتي في المكان الثاني غالبًا.",
+      "opts": [
+       "خطأ؛ في الأول دائمًا",
+       "صح",
+       "خطأ؛ في آخر الجملة دائمًا",
+       "صح في السؤال فقط"
+      ],
+      "a": 1,
+      "why": "Ich lerne heute zu Hause.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ihr ___ Musik.",
+      "opts": [
+       "höre",
+       "hört",
+       "hörst",
+       "hören wir"
+      ],
+      "a": 1,
+      "why": "ihr + t.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Grundlage 3: Artikel — der die das",
+    "ex": "كل اسم له أداة: der مذكر، die مؤنث، das محايد، والجمع die. احفظ الاسم بأداته دائمًا: der Vater, die Mutter, das Buch, die Schule, der Lehrer. النكرة: ein للمذكر والمحايد، eine للمؤنث. في النصب Akkusativ المذكر فقط يتغير: der→den, ein→einen.",
+    "eg": "Das ist ein Buch. Ich sehe den Lehrer. Ich habe einen Bruder.",
+    "qs": [
+     {
+      "q": "Ergänze: ___ Vater ist Lehrer. (مذكر)",
+      "opts": [
+       "Die",
+       "Ein die",
+       "Das",
+       "Der"
+      ],
+      "a": 3,
+      "why": "der للمذكر: der Vater, der Lehrer.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ Mutter ist nett. (مؤنث)",
+      "opts": [
+       "Das",
+       "Ein der",
+       "Der",
+       "Die"
+      ],
+      "a": 3,
+      "why": "die للمؤنث والجمع: die Mutter, die Schule.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ Buch ist neu. (محايد)",
+      "opts": [
+       "Der",
+       "Die",
+       "Ein die",
+       "Das"
+      ],
+      "a": 3,
+      "why": "das للمحايد: das Buch.",
+      "src": "exam-style"
+     },
+     {
+      "q": "أكمل: نحفظ كل اسم ألماني مع …… دائمًا.",
+      "opts": [
+       "ترجمته الإنجليزية",
+       "عدد حروفه فقط",
+       "لونه",
+       "أداته der/die/das"
+      ],
+      "a": 3,
+      "why": "الأداة تحدد تصريف الاسم.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich habe ___ Schwester. (نكرة مؤنث)",
+      "opts": [
+       "der",
+       "eine",
+       "ein",
+       "einen"
+      ],
+      "a": 1,
+      "why": "eine للمؤنث النكرة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: أداة الجمع في الألمانية هي die دائمًا في حالة الرفع.",
+      "opts": [
+       "صح في المذكر فقط",
+       "صح",
+       "خطأ؛ das للجمع",
+       "خطأ؛ der للجمع"
+      ],
+      "a": 1,
+      "why": "die Bücher, die Schulen.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Grundlage 4: Fragen — تكوين السؤال",
+    "ex": "سؤال نعم/لا يبدأ بالفعل: Lernst du Deutsch? سؤال بأداة: Wie heißt du? Wo wohnst du? Wann beginnt die Schule? Warum lernst du Deutsch? Wer من للفاعل، Wen من للمفعول، Was ماذا. الفعل بعد أداة السؤال في المكان الثاني.",
+    "eg": "Woher kommst du? — Ich komme aus Ägypten. Wen siehst du? — Ich sehe den Lehrer.",
+    "qs": [
+     {
+      "q": "سؤال نعم/لا في الألمانية يبدأ بـ:",
+      "opts": [
+       "الفاعل دائمًا",
+       "النفي",
+       "الفعل: Lernst du Deutsch?",
+       "أداة السؤال دائمًا"
+      ],
+      "a": 2,
+      "why": "الفعل أولًا ثم الفاعل.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ wohnst du? — In Kairo.",
+      "opts": [
+       "Wer",
+       "Warum",
+       "Wann",
+       "Wo"
+      ],
+      "a": 3,
+      "why": "Wo = أين.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ beginnt die Schule? — Um acht Uhr.",
+      "opts": [
+       "Wo",
+       "Wen",
+       "Was",
+       "Wann"
+      ],
+      "a": 3,
+      "why": "Wann = متى.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___ lernst du Deutsch? — Weil ich es mag.",
+      "opts": [
+       "Wer",
+       "Warum",
+       "Woher",
+       "Wie alt"
+      ],
+      "a": 1,
+      "why": "Warum = لماذا.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«Wie heißt du?» سؤال عن:",
+      "opts": [
+       "الوقت",
+       "المكان",
+       "العمر",
+       "الاسم"
+      ],
+      "a": 3,
+      "why": "Wie = كيف/ما في هذا التركيب.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: Wer تسأل عن الفاعل (من؟) وWen عن المفعول به.",
+      "opts": [
+       "صح في الجمع فقط",
+       "صح",
+       "خطأ؛ العكس",
+       "خطأ؛ كلاهما للمكان"
+      ],
+      "a": 1,
+      "why": "Wer kommt? Wen siehst du?",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Grundlage 5: Negation und Possessiv — النفي والملكية",
+    "ex": "kein ينفي الاسم النكرة: Ich habe kein Buch / keine Schwester / keinen Bruder. nicht ينفي الفعل أو الصفة: Ich spiele nicht. الملكية: mein كتابي، dein كتابك، sein له، ihr لها، unser لنا. النهاية تتغير حسب الأداة والحالة مثل ein.",
+    "eg": "Das ist mein Buch. Ich habe keine Zeit. Er spielt heute nicht.",
+    "qs": [
+     {
+      "q": "Ergänze: Ich habe ___ Buch. (نفي نكرة محايد)",
+      "opts": [
+       "nicht",
+       "keine die",
+       "nein der",
+       "kein"
+      ],
+      "a": 3,
+      "why": "kein ينفي الاسم النكرة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich habe ___ Schwester. (نفي نكرة مؤنث)",
+      "opts": [
+       "nicht eine der",
+       "kein",
+       "keine",
+       "keinen"
+      ],
+      "a": 2,
+      "why": "keine للمؤنث.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich spiele ___ . (لا ألعب)",
+      "opts": [
+       "nicht",
+       "nein ich",
+       "kein",
+       "keine"
+      ],
+      "a": 0,
+      "why": "nicht تنفي الفعل أو الصفة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Das ist ___ Buch. (كتابي)",
+      "opts": [
+       "dein",
+       "mein",
+       "sein sie",
+       "ihr wir"
+      ],
+      "a": 1,
+      "why": "mein = ملكي، dein = ملكك.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: kein تستخدم مع الأسماء النكرة وnicht مع الفعل والصفة.",
+      "opts": [
+       "صح",
+       "خطأ؛ لا فرق",
+       "صح في الماضي فقط",
+       "خطأ؛ العكس دائمًا"
+      ],
+      "a": 0,
+      "why": "Ich habe kein Buch. Ich spiele nicht.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ist das ___ Heft? (كراستك)",
+      "opts": [
+       "ihr der",
+       "mein ich",
+       "sein wir",
+       "dein"
+      ],
+      "a": 3,
+      "why": "dein للمخاطب.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Lektion 9: Familie und Hobbys — العائلة والهوايات",
+    "ex": "منهج الترم الأول الدرس التاسع يدور حول العائلة واليوم والهوايات. كلمات: die Familie, der Vater, die Mutter, der Bruder, die Schwester, das Hobby, Fußball spielen, Musik hören, Bücher lesen, schwimmen, malen. gern يعني بحب/باستمتاع: Ich spiele gern Fußball. am liebsten يعني الأكثر تفضيلًا.",
+    "eg": "Meine Familie ist klein. In meiner Freizeit spiele ich gern Fußball und höre Musik.",
+    "qs": [
+     {
+      "q": "«die Familie» تعني:",
+      "opts": [
+       "الصديق",
+       "الهواية",
+       "المدرسة",
+       "العائلة"
+      ],
+      "a": 3,
+      "why": "der Vater, die Mutter, der Bruder, die Schwester.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Mein Bruder ___ Fußball.",
+      "opts": [
+       "spielen wir",
+       "spielst",
+       "spielt",
+       "spiele"
+      ],
+      "a": 2,
+      "why": "er spielt.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«das Hobby» يعني:",
+      "opts": [
+       "اليوم",
+       "الهواية",
+       "الساعة",
+       "الواجب"
+      ],
+      "a": 1,
+      "why": "Fußball spielen هواية رياضية.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich habe eine Schwester und einen ___.",
+      "opts": [
+       "Mutter",
+       "Bruder",
+       "Schwester der",
+       "Familie die"
+      ],
+      "a": 1,
+      "why": "einen Bruder مفعول مذكر.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: في حالة النصب Akkusativ يتغير der إلى den.",
+      "opts": [
+       "صح في المؤنث فقط",
+       "خطأ؛ يصبح das",
+       "صح",
+       "خطأ؛ يبقى der"
+      ],
+      "a": 2,
+      "why": "Ich sehe den Lehrer.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Sie liest ___ Buch. (كتابًا نكرة محايد)",
+      "opts": [
+       "ein",
+       "einen",
+       "eine",
+       "der"
+      ],
+      "a": 0,
+      "why": "das Buch → ein Buch في النصب.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«die Schwester» تعني:",
+      "opts": [
+       "الأخت",
+       "الأخ",
+       "الابنة فقط",
+       "الأم"
+      ],
+      "a": 0,
+      "why": "der Bruder الأخ، die Schwester الأخت.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Wir spielen ___ Wochenende Fußball.",
+      "opts": [
+       "aus",
+       "zu dem",
+       "im der",
+       "am"
+      ],
+      "a": 3,
+      "why": "am Wochenende = في عطلة نهاية الأسبوع.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Lektion 9: Tagesablauf und Uhrzeit — اليوم والساعة",
+    "ex": "كلمات اليوم: aufstehen يستيقظ، frühstücken يفطر، zur Schule gehen، lernen، zu Mittag essen، Hausaufgaben machen، schlafen gehen. الساعة: Es ist acht Uhr. Um sieben Uhr stehe ich auf. halb acht يعني سبعة ونصف. الأفعال المنفصلة يروح مقطعها آخر الجملة: Ich stehe um sechs auf.",
+    "eg": "Ich stehe um sechs Uhr auf, frühstücke und gehe zur Schule.",
+    "qs": [
+     {
+      "q": "«aufstehen» تعني:",
+      "opts": [
+       "يفطر",
+       "يذاكر",
+       "يستيقظ/ينهض",
+       "ينام"
+      ],
+      "a": 2,
+      "why": "من أفعال اليوم: aufstehen, frühstücken, lernen.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Es ist acht ___.",
+      "opts": [
+       "Stunden der",
+       "Uhr",
+       "Zeit ich",
+       "Tag"
+      ],
+      "a": 1,
+      "why": "Es ist acht Uhr = الساعة الثامنة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«Um sieben Uhr» تعني:",
+      "opts": [
+       "الساعة السابعة الآن فقط",
+       "في الساعة السابعة",
+       "قبل أسبوع",
+       "بعد سبع ساعات"
+      ],
+      "a": 1,
+      "why": "um + ساعة لوقت الحدث.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich mache meine ___. (الواجبات)",
+      "opts": [
+       "Schule die ich",
+       "Uhr",
+       "Hausaufgaben",
+       "Frühstück der"
+      ],
+      "a": 2,
+      "why": "Hausaufgaben machen = يعمل الواجب.",
+      "src": "exam-style"
+     },
+     {
+      "q": "ترتيب اليوم الصحيح:",
+      "opts": [
+       "zu Mittag essen ← aufstehen",
+       "schlafen ← aufstehen ← frühstücken",
+       "aufstehen ← frühstücken ← zur Schule gehen ← lernen",
+       "lernen ← schlafen ← aufstehen صباحًا"
+      ],
+      "a": 2,
+      "why": "تسلسل أنشطة اليوم.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: «zu Mittag essen» تعني تناول الغداء.",
+      "opts": [
+       "صح",
+       "خطأ؛ تناول العشاء",
+       "صح في المدرسة فقط",
+       "خطأ؛ الذهاب للنوم"
+      ],
+      "a": 0,
+      "why": "Mittag = الظهر/الغداء.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Am Abend ___ ich. (أنام/أذهب للنوم)",
+      "opts": [
+       "aufstehe",
+       "frühstücke",
+       "lerne du",
+       "schlafe"
+      ],
+      "a": 3,
+      "why": "schlafen gehen في المساء.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«frühstücken» تعني:",
+      "opts": [
+       "يستحم",
+       "يتناول العشاء",
+       "يتناول الفطور",
+       "يسافر"
+      ],
+      "a": 2,
+      "why": "Frühstück = الفطور.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Lektion 10: Dativ — حالة الجر",
+    "ex": "منهج الترم الأول الدرس العاشر يكمل الحالات. Dativ: der/das → dem، die → der، الجمع → den + n غالبًا. ضمائر: mir لي، dir لك، ihm له، ihr لها، uns لنا. أفعال تأخذ Dativ: helfen يساعد، danken يشكر، gehören يخص. حروف جر Dativ: mit مع، zu إلى، bei عند، von من، aus من، nach بعد/إلى مدينة.",
+    "eg": "Ich helfe meinem Bruder. Das Buch gehört mir. Ich fahre mit dem Bus.",
+    "qs": [
+     {
+      "q": "في حالة الجر Dativ يتحول der/das إلى:",
+      "opts": [
+       "dem",
+       "den",
+       "der die",
+       "des"
+      ],
+      "a": 0,
+      "why": "der/das → dem، die → der.",
+      "src": "exam-style"
+     },
+     {
+      "q": "في Dativ تتحول die (مؤنث) إلى:",
+      "opts": [
+       "der",
+       "die das",
+       "den",
+       "dem"
+      ],
+      "a": 0,
+      "why": "Ich helfe der Mutter.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Ich gebe ___ Lehrer das Buch. (للمعلم)",
+      "opts": [
+       "der die",
+       "das",
+       "dem",
+       "den"
+      ],
+      "a": 2,
+      "why": "geben + Dativ للشخص: dem Lehrer.",
+      "src": "exam-style"
+     },
+     {
+      "q": "ضمير Dativ بمعنى «لي» هو:",
+      "opts": [
+       "mir",
+       "mein der",
+       "ich",
+       "mich"
+      ],
+      "a": 0,
+      "why": "mir لي، dir لك، ihm له، ihr لها.",
+      "src": "exam-style"
+     },
+     {
+      "q": "أي فعل يأخذ Dativ غالبًا؟",
+      "opts": [
+       "lesen يقرأ",
+       "sehen يرى",
+       "haben يملك",
+       "helfen يساعد"
+      ],
+      "a": 3,
+      "why": "Ich helfe dir.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Das Geschenk ist für ___ Vater. (لأبي - نصب)",
+      "opts": [
+       "meinen",
+       "meinem",
+       "mein der",
+       "meiner"
+      ],
+      "a": 0,
+      "why": "für + Akkusativ: für meinen Vater.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: جمع Dativ ينتهي غالبًا بـ n في الاسم.",
+      "opts": [
+       "خطأ؛ ينتهي بـ s دائمًا",
+       "خطأ؛ لا يتغير أبدًا",
+       "صح في المفرد فقط",
+       "صح"
+      ],
+      "a": 3,
+      "why": "den Kindern, den Lehrern.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Sie hilft ___ . (تساعدني)",
+      "opts": [
+       "ich",
+       "mich",
+       "mir",
+       "mein"
+      ],
+      "a": 2,
+      "why": "helfen + Dativ: mir.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Lektion 10: Präpositionen und Imperativ — حروف الجر والأمر",
+    "ex": "حروف نصب Akkusativ: für لأجل، durch خلال، gegen ضد، ohne بدون، um حول. Das Geschenk ist für meinen Vater. الأمر: du احذف النهاية غالبًا Lern!، ihr Lernt!، Sie Lernen Sie! أفعال منفصلة في الأمر: Steh auf!",
+    "eg": "Für wen ist das? — Für meine Mutter. Lern jeden Tag Deutsch!",
+    "qs": [
+     {
+      "q": "حرف الجر «für» يأخذ حالة:",
+      "opts": [
+       "الإضافة فقط",
+       "النصب Akkusativ",
+       "الرفع",
+       "الجر Dativ"
+      ],
+      "a": 1,
+      "why": "für, durch, gegen, ohne, um + Akkusativ.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Das Geschenk ist ___ meinen Vater.",
+      "opts": [
+       "von der",
+       "für",
+       "mit dem",
+       "zu dem"
+      ],
+      "a": 1,
+      "why": "für = لأجل.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صيغة الأمر للمخاطب du من lernen هي:",
+      "opts": [
+       "Lern!",
+       "Lernen Sie!",
+       "Lernst!",
+       "Lernt!"
+      ],
+      "a": 0,
+      "why": "نحذف النهاية غالبًا: Lern!",
+      "src": "exam-style"
+     },
+     {
+      "q": "صيغة الأمر بصيغة الاحترام Sie من lernen هي:",
+      "opts": [
+       "Lernen Sie!",
+       "Lern!",
+       "Lernt ihr!",
+       "Lernst du!"
+      ],
+      "a": 0,
+      "why": "المصدر + Sie.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Er geht ___ die Schule. (عبر/من خلال - نصب)",
+      "opts": [
+       "durch",
+       "mit dem",
+       "bei dem",
+       "von der"
+      ],
+      "a": 0,
+      "why": "durch + Akkusativ.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: ohne تعني «بدون» وتأخذ Akkusativ.",
+      "opts": [
+       "خطأ؛ تعني ضد",
+       "صح في الجمع فقط",
+       "صح",
+       "خطأ؛ تعني مع وتأخذ Dativ"
+      ],
+      "a": 2,
+      "why": "ohne dich = بدونك.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: ___! (اسمعوا - أمر ihr من hören)",
+      "opts": [
+       "Hört",
+       "Hör",
+       "Hören Sie",
+       "Hörst"
+      ],
+      "a": 0,
+      "why": "ihr hört → Hört!",
+      "src": "exam-style"
+     },
+     {
+      "q": "«gegen» تعني:",
+      "opts": [
+       "حول فقط",
+       "ضد",
+       "بدون",
+       "لأجل"
+      ],
+      "a": 1,
+      "why": "gegen + Akkusativ.",
+      "src": "exam-style"
+     }
+    ]
+   },
+   {
+    "t": "Prüfung: Dialog und Satzbau — حوار وترتيب الجملة",
+    "ex": "امتحان الألماني: فهم مقروء، قواعد، تكوين جملة صحيحة، إكمال حوار. ترتيب الجملة: الفعل مكان ثانٍ، والزمان قبل المكان غالبًا: Ich lerne heute zu Hause. في الحوار اختر الرد المناسب للسؤال: Wie geht's? — Gut, danke. Woher kommst du? — Aus Ägypten.",
+    "eg": "— Hallo, wie heißt du? — Ich heiße Adam. — Woher kommst du? — Ich komme aus Ägypten.",
+    "qs": [
+     {
+      "q": "ترتيب الجملة الصحيح:",
+      "opts": [
+       "Ich lerne heute zu Hause.",
+       "Lerne ich heute zu Hause Aussage.",
+       "Heute ich lerne zu Hause der.",
+       "Zu Hause heute lerne ich der."
+      ],
+      "a": 0,
+      "why": "الفعل مكان ثانٍ، والزمان قبل المكان غالبًا.",
+      "src": "exam-style"
+     },
+     {
+      "q": "في الحوار، الرد المناسب على «Wie geht es dir?» هو:",
+      "opts": [
+       "Mir geht es gut, danke.",
+       "Ich heiße Adam der.",
+       "Aus Ägypten.",
+       "Um acht Uhr."
+      ],
+      "a": 0,
+      "why": "سؤال عن الحال.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze den Dialog: — Woher kommst du? — Ich komme ___.",
+      "opts": [
+       "in Kairo der",
+       "um acht",
+       "aus Ägypten",
+       "gut danke"
+      ],
+      "a": 2,
+      "why": "kommen aus + بلد.",
+      "src": "exam-style"
+     },
+     {
+      "q": "«Viel Erfolg!» تعني:",
+      "opts": [
+       "إلى اللقاء",
+       "صباح الخير",
+       "شكرًا",
+       "حظ سعيد/بالتوفيق"
+      ],
+      "a": 3,
+      "why": "عبارة تشجيع قبل الامتحان.",
+      "src": "exam-style"
+     },
+     {
+      "q": "صح أم خطأ: في فهم المقروء نقرأ الأسئلة أولًا ثم نبحث عن الكلمات المفتاحية في النص.",
+      "opts": [
+       "خطأ؛ لا نقرأ النص",
+       "صح",
+       "صح في القواعد فقط",
+       "خطأ؛ نترجم كل كلمة أولًا"
+      ],
+      "a": 1,
+      "why": "مهارة امتحان أساسية.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Was ist dein Hobby? — Ich ___ gern.",
+      "opts": [
+       "schwimmst",
+       "schwimmt",
+       "schwimmen wir",
+       "schwimme"
+      ],
+      "a": 3,
+      "why": "ich schwimme gern.",
+      "src": "exam-style"
+     },
+     {
+      "q": "الرد المناسب على «Vielen Dank!» هو:",
+      "opts": [
+       "Um acht Uhr.",
+       "Auf Wiedersehen der.",
+       "Gern geschehen.",
+       "Ich bin fünfzehn."
+      ],
+      "a": 2,
+      "why": "على الرحب والسعة.",
+      "src": "exam-style"
+     },
+     {
+      "q": "Ergänze: Morgen ___ ich Fußball. (سألعب غدًا - مضارع لمعنى مستقبل)",
+      "opts": [
+       "spielen wir",
+       "spielt er",
+       "spiele",
+       "spielst"
+      ],
+      "a": 2,
+      "why": "الألمانية تستخدم المضارع مع ظرف مستقبل غالبًا.",
+      "src": "exam-style"
+     }
+    ]
+   }
+  ]
+ }
+]
