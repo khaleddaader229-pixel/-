@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<script>/* APP-AUTO-UPDATE v20270101-kidmsgs3: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-kidmsgs4: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-kidmsgs3";
+var APP_VERSION="20270101-kidmsgs4";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -330,7 +330,34 @@ function renderSelectors(){
     idBox.appendChild(row);
   }
 }
-renderSelectors();
+function kmSetupCallBox(){
+  if($("kmCallBox"))return;
+  var box=document.createElement("div");box.id="kmCallBox";
+  box.style.cssText="background:#eef6ff;border:3px solid #1565c0;border-radius:18px;padding:14px;margin:12px 0";
+  box.innerHTML="<h2 style='margin:0 0 8px'>"+(IS_BABA?"📞 الرد على مكالمات الأولاد":"📞 اتصال ببابا")+"</h2><div id='kmCallBoxState' style='font-size:18px;font-weight:800;margin-bottom:8px'>"+(IS_BABA?"مفيش مكالمة واردة دلوقتي — لما ولد يتصل بيك هيظهر هنا زر الرد على طول 📞":"دوس الزر واتصل ببابا على طول 📞")+"</div>";
+  if(IS_BABA){
+    var row=document.createElement("div");row.className="kmRow";
+    row.innerHTML="<button class='kmBtn2' id='kmBoxAnswer' type='button' style='background:#2e9e5b;color:#fff;display:none'>رد على المكالمة ✅</button><button class='kmBtn2' id='kmBoxReject' type='button' style='background:#e53935;color:#fff;display:none'>مش دلوقتي</button>";
+    box.appendChild(row);
+  }
+  var card=$("kmCard");
+  if(IS_BABA)card.insertBefore(box,$("kmDashboard"));
+  else card.insertBefore(box,$("kmList"));
+  ["kmCall","kmTestRing","kmPushBtn"].forEach(function(id){var el=$(id);if(el&&el.parentNode)box.appendChild(el.parentNode)});
+  var ps=$("kmPushStatus");if(ps)box.appendChild(ps);
+  if(IS_BABA){
+    $("kmBoxAnswer").onclick=function(){$("kmAnswer").click()};
+    $("kmBoxReject").onclick=function(){$("kmReject").click()};
+    setInterval(function(){
+      var ringing=$("kmRing").style.display==="flex"||$("kmRing").style.display==="block";
+      var inCall=$("kmInCall").style.display==="block";
+      $("kmBoxAnswer").style.display=ringing?"block":"none";
+      $("kmBoxReject").style.display=ringing?"block":"none";
+      $("kmCallBoxState").textContent=ringing?("🔔 "+$("kmRingTitle").textContent):(inCall?"📞 مكالمة شغالة دلوقتي":"مفيش مكالمة واردة دلوقتي — لما ولد يتصل بيك هيظهر هنا زر الرد على طول 📞");
+    },500);
+  }
+}
+renderSelectors();kmSetupCallBox();
 function status(t){$("kmStatus").textContent=t}
 $("kmRec").onclick=function(){
   if(recorder&&recorder.state==="recording"){recorder.stop();return}
@@ -749,7 +776,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -775,7 +802,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
