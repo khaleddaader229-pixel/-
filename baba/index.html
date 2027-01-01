@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<script>/* APP-AUTO-UPDATE v20270101-callfix2: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-callfix3: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-callfix2";
+var APP_VERSION="20270101-callfix3";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -133,7 +133,7 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 var CFG=window.KM_CONFIG||{};
 var EP=CFG.endpoint||"";
 var KIDS=CFG.kids||[]; // [{id:'adam',name:'آدم'}]
-var APP=CFG.app||"kids";var ROLE=CFG.role||"child";var IS_BABA=ROLE==="baba";var ALL_KIDS=[{id:"nour",name:"نور الدين"},{id:"adam",name:"آدم"},{id:"hamza",name:"حمزة"},{id:"malek",name:"مالك"},{id:"hajar",name:"هاجر"}];var selectedKids=IS_BABA?[]:KIDS.map(function(k){return k.id});var selfId=CFG.selfId||(KIDS[0]&&KIDS[0].id)||"";try{if(!IS_BABA&&KIDS.length>1)selfId=localStorage.getItem("kmSelf-"+APP)||localStorage.getItem("hero-learning-active-profile")||selfId}catch(e){}
+var APP=CFG.app||"kids";var ROLE=CFG.role||"child";var IS_BABA=ROLE==="baba";var ALL_KIDS=[{id:"nour",name:"نور الدين"},{id:"adam",name:"آدم"},{id:"hamza",name:"حمزة"},{id:"malek",name:"مالك"},{id:"hajar",name:"هاجر"}];var selectedKids=IS_BABA?[]:KIDS.map(function(k){return k.id});var selfId=CFG.selfId||(KIDS[0]&&KIDS[0].id)||"";try{if(!IS_BABA&&KIDS.length>1)selfId=localStorage.getItem("kmSelf-"+APP)||localStorage.getItem("hero-learning-active-profile")||selfId}catch(e){} if(selfId==="malik")selfId="malek";
 var msgs=[],audioCache={},recBlob=null,recMime="",recorder=null,recChunks=[],recTimer=null,recStart=0;
 var pc=null,localStream=null,callId=null,callRole=null,incomingChild="",pollTimer=null,sigIdx=0,incoming=null,ringTimer=null,ringInterval=null,ringCtx=null,seenCalls={},seenSignals={},pendingIce=[],signalChain=Promise.resolve(),iceRestarted=false,turnPromise=null;
 function $(id){return document.getElementById(id)}
@@ -632,7 +632,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-callfix2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-callfix3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -658,7 +658,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
@@ -673,6 +673,7 @@ if(!IS_BABA){
     clearTimeout(window.__kmSyncT);window.__kmSyncT=setTimeout(kmSyncProgress,2500);
   },true);
 }
+window.__kmOpenedAt=window.__kmOpenedAt||Date.now();
 function kmSyncProgress(){
   if(IS_BABA||typeof window.KM_PROGRESS_SNAPSHOTS!=="function")return;
   try{
@@ -680,8 +681,28 @@ function kmSyncProgress(){
       var summary=snap.summary||{};
       summary.recentActivity=kmActivity().filter(function(a){return a.child===snap.child}).slice(-20);
       summary.lastActivity=summary.recentActivity.length?summary.recentActivity[summary.recentActivity.length-1].ts:Date.now();
-      var json=JSON.stringify(summary);
-      post({action:"progressSync",child:snap.child,app:APP,hash:kmHash(json),summary:summary});
+      summary.openedAt=window.__kmOpenedAt;summary.lastSeen=Date.now();
+      var core=JSON.stringify([summary.doneLessons,summary.answered,summary.correct,summary.stars,summary.points,summary.recentLessons,summary.recentActivity]);
+      var hash=kmHash(core);
+      post({action:"progressSync",child:snap.child,app:APP,hash:hash,summary:summary});
+      /* Live backend has no progress endpoints yet (verified 2027-01-01:
+         action=progress returns the generic running reply), so also store
+         the snapshot through the working callSignal store under a fixed
+         per-child id. Baba reads the last one. Throttled: on change or
+         every 15 min heartbeat, so last-open stays fresh. */
+      var key="kmProgSig-"+snap.child,last=null;
+      try{last=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+      if(!last||last.hash!==hash||Date.now()-last.ts>900000){
+        var slim=JSON.parse(JSON.stringify(summary));
+        slim.recentActivity=(slim.recentActivity||[]).slice(-10);
+        slim.weak=(slim.weak||[]).slice(0,8);
+        slim.recentLessons=(slim.recentLessons||[]).slice(-10);
+        var payload=JSON.stringify({type:"progress",summary:slim});
+        if(payload.length<19000){
+          post({action:"callSignal",callId:"callprogress"+snap.child,from:"kid",child:snap.child,signalType:"progress",payload:payload,signal:payload});
+          try{localStorage.setItem(key,JSON.stringify({hash:hash,ts:Date.now()}))}catch(e){}
+        }
+      }
     });
   }catch(e){}
 }
@@ -691,18 +712,40 @@ function kmDash(){
   box.innerHTML="<h2>📊 متابعة دراسة الأولاد</h2><p class='kmSmall'>التقدم بيتحدث تلقائيًا لما كل ولد يفتح برنامجه ويذاكر. لو لسه ما فتحش النسخة الجديدة هيظهر «لسه ما وصلش تقدم».</p><div class='kmRow'><button class='kmBtn2' id='kmDashRefresh' type='button' style='background:#1565c0;color:#fff'>حدّث المتابعة</button></div><div id='kmDashBody'>بنحمّل…</div>";
   $("kmDashRefresh").onclick=kmDashLoad;kmDashLoad();
 }
+function kmDashFallback(){
+  return Promise.all(ALL_KIDS.map(function(k){
+    return jsonp({action:"callSignals",callId:"callprogress"+k.id,from:"kid",since:999999}).then(function(d){
+      var total=(d&&typeof d.total==="number")?d.total:0;
+      if(!total)return null;
+      return jsonp({action:"callSignals",callId:"callprogress"+k.id,from:"kid",since:total-1}).then(function(d2){
+        var sig=d2&&d2.signals&&d2.signals[0];if(!sig)return null;
+        try{
+          var parsed=JSON.parse(sig.payload||sig.signal||"{}");
+          if(parsed.type!=="progress"||!parsed.summary)return null;
+          return {child:k.id,ts:parsed.summary.lastSeen||Date.parse(sig.createdAt)||Date.now(),summary:parsed.summary};
+        }catch(e){return null}
+      });
+    }).catch(function(){return null});
+  })).then(function(items){
+    var latest={};items.forEach(function(it){if(it)latest[it.child]=it});
+    return {ok:true,latest:latest,history:items.filter(Boolean)};
+  });
+}
 function kmDashLoad(){
   jsonp({action:"progress",viewer:"baba"}).then(function(d){
+    if(d&&d.ok&&d.latest)return d;
+    return kmDashFallback(); /* backend not updated yet: read signal store */
+  }).then(function(d){
     var body=$("kmDashBody");if(!body)return;
-    if(!d||!d.ok){body.textContent="ما قدرناش نجيب المتابعة دلوقتي";return}
+    if(!d||!d.ok||!d.latest){body.textContent="ما قدرناش نجيب المتابعة دلوقتي — اتأكد من النت ودوس تحديث المتابعة.";return}
     var html="";
     ALL_KIDS.forEach(function(k){
       var item=d.latest&&d.latest[k.id];
       if(!item||!item.summary){html+="<div class='kmDashCard'><h3>"+esc(k.name)+"</h3><p>لسه ما وصلش تقدم — يفتح برنامجه مرة واحدة بعد التحديث وهيظهر هنا.</p></div>";return}
       var s=item.summary;
-      html+="<div class='kmDashCard'><h3>"+esc(k.name)+"</h3><div class='kmSmall'>آخر نشاط/مزامنة: "+esc(fmtDate(s.lastActivity||item.ts))+"</div><div class='kmStats'>";
+      html+="<div class='kmDashCard'><h3>"+esc(k.name)+"</h3><div class='kmSmall'>آخر فتح للبرنامج: "+esc(fmtDate(s.lastSeen||item.ts))+" • آخر نشاط: "+esc(fmtDate(s.lastActivity||item.ts))+"</div><div class='kmStats'>";
       html+="<div class='kmStat'>📚 دروس/أنشطة: "+esc(s.doneLessons!=null?s.doneLessons:(s.activitiesDone||0))+(s.totalLessons?" من "+esc(s.totalLessons):"")+"</div>";
-      html+="<div class='kmStat'>⭐ نجوم: "+esc(s.stars||0)+" • نقاط: "+esc(s.points||s.xp||0)+"</div>";
+      html+="<div class='kmStat'>⭐ نجوم: "+esc(s.stars||0)+" • 🪙 عملات: "+esc(s.coins||0)+(s.gameStars?" • 🎮 نجوم ألعاب: "+esc(s.gameStars):"")+" • نقاط: "+esc(s.points||s.xp||0)+"</div>";
       html+="<div class='kmStat'>❓ أسئلة: "+esc(s.answered||0)+" • صح: "+esc(s.correct||0)+"</div>";
       html+="<div class='kmStat'>🎯 الدقة: "+esc(s.accuracy!=null?s.accuracy+"%":"—")+" • سلسلة أيام: "+esc(s.streak||0)+"</div></div>";
       if(s.subjects&&s.subjects.length){html+="<h4>المواد/الأقسام</h4>"+s.subjects.map(function(x){return "<div class='kmSmall'><b>"+esc(x.name)+"</b>: "+esc(x.done)+"/"+esc(x.total)+" ("+esc(x.pct)+"%)</div><div class='kmBar'><i style='width:"+Math.max(0,Math.min(100,x.pct||0))+"%'></i></div>"}).join("")}
@@ -717,7 +760,7 @@ function kmDashLoad(){
   }).catch(function(){var b=$("kmDashBody");if(b)b.textContent="ما قدرناش نجيب المتابعة دلوقتي"});
 }
 if(IS_BABA){kmDash();$("kmPanel").style.display="flex"}
-else{setTimeout(kmSyncProgress,1500);setInterval(kmSyncProgress,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)kmSyncProgress()})}
+else{setTimeout(kmSyncProgress,1500);setInterval(kmSyncProgress,60000);document.addEventListener("visibilitychange",function(){kmSyncProgress()});window.addEventListener("pagehide",kmSyncProgress)}
 
 pollIncoming();setInterval(pollIncoming,3000);
 })();
