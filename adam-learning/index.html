@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-kidmsgs2: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-kidmsgs3: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-kidmsgs2";
+var APP_VERSION="20270101-kidmsgs3";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -759,11 +759,11 @@ function render(){
     html+=sent.length?sent.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه ما بعتش رسائل</p>";
     html+="<p class='kmSmall'>ملحوظة: الرسائل القديمة اللي اتبعتت قبل التحديث ده مفيهاش اسم مرسل، فممكن رد قديم من ولد يظهر هنا؛ الردود الجديدة بتظهر في «رسائل الأولاد ليك» باسم صاحبها.</p>";
   }else{
-    if(!msgs.length)html="<p style='font-size:19px'>لسه مفيش رسائل من بابا 💌</p>";
-    msgs.slice().reverse().forEach(function(m){
-      if(read.indexOf(m.id)<0&&!kmIsKidMsg(m))unread++;
-      html+=msgHtml(m);
-    });
+    var inbox2=msgs.filter(function(m){return !kmIsKidMsg(m)}),mine=msgs.filter(kmIsKidMsg);
+    var un2=inbox2.filter(function(m){return read.indexOf(m.id)<0}).length;unread=un2;
+    html+="<h2>📥 رسائل بابا ليك"+(un2?" <span style='background:#d81b60;color:#fff;border-radius:999px;padding:2px 12px;font-size:17px'>"+un2+" جديد</span>":"")+"</h2>";
+    html+=inbox2.length?inbox2.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه مفيش رسائل من بابا 💌</p>";
+    if(mine.length)html+="<h2>📤 رسايلك اللي بعتها لبابا</h2>"+mine.slice().reverse().map(msgHtml).join("");
   }
   $("kmList").innerHTML=html;
   var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
@@ -1273,7 +1273,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1299,7 +1299,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs3&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
