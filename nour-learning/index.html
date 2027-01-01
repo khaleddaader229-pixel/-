@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-kidmsgs4: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-folders1: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-kidmsgs4";
+var APP_VERSION="20270101-folders1";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -49,7 +49,7 @@ function showMarker(){
     if(document.getElementById("appVersionMarker"))return;
     var m=document.createElement("div");
     m.id="appVersionMarker";
-    m.textContent="نسخة 1 يناير 2027 · رسائل الأولاد ✓";
+    m.textContent="نسخة 1 يناير 2027 · فولدر الرسائل ✓";
     m.setAttribute("aria-label","نسخة 1 يناير 2027، زر رجوع");
     m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
     document.body.appendChild(m);
@@ -629,11 +629,33 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 .kmChips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kmChip{border:3px solid #ffb3cd;background:#fff;border-radius:999px;padding:10px 16px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit}.kmChip.sel{background:#d81b60;color:#fff;border-color:#d81b60}
 .kmDashCard{background:#fff;border:2px solid #cfe3ff;border-radius:18px;padding:14px;margin:12px 0}.kmDashCard h3{margin:0 0 8px;font-size:24px}.kmStats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kmStat{background:#f3f7ff;border-radius:12px;padding:9px;font-weight:800}.kmBar{height:12px;background:#e8eef7;border-radius:99px;overflow:hidden}.kmBar i{display:block;height:100%;background:#2e9e5b}.kmSmall{font-size:15px;color:#665;line-height:1.7}
 #kmHang{background:#e53935;color:#fff}
+#kmTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;position:sticky;top:64px;z-index:4;background:#fff8fb;padding:6px 0}
+.kmTab{flex:1 1 40%;border:3px solid #ffb3cd;background:#fff;border-radius:14px;padding:12px 6px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;color:#33222e}
+.kmTab.sel{background:#d81b60;color:#fff;border-color:#d81b60}
+.kmTab .kmCnt{background:#fff;color:#d81b60;border-radius:999px;padding:0 8px;font-size:15px}
+.kmTab.sel .kmCnt{background:#ffe3ee}
+#kmList{max-height:52vh;overflow-y:auto;border:2px solid #ffd3e2;border-radius:16px;background:#fff}
+.kmRowMsg{display:flex;gap:8px;align-items:center;width:100%;box-sizing:border-box;text-align:right;background:#fff;border:0;border-bottom:1px solid #ffe3ee;padding:12px;cursor:pointer;font-family:inherit;color:#33222e}
+.kmRowMsg.unread{background:#fff3f8}
+.kmDot{flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:#d81b60;visibility:hidden}
+.kmRowMsg.unread .kmDot{visibility:visible}
+.kmRowMain{flex:1;min-width:0}
+.kmRowName{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmRowMsg.unread .kmRowName{font-weight:900}
+.kmRowPrev{font-size:16px;color:#776;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmRowMsg.unread .kmRowPrev{color:#33222e;font-weight:700}
+.kmRowDate{flex:0 0 auto;font-size:13px;color:#977;text-align:left}
+#kmMore{width:100%;border:0;background:#ffe3ee;padding:14px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;color:#a30f4c}
+.kmDetail{padding:14px}
+#kmDetailBack{background:#1565c0;color:#fff;border:0;border-radius:14px;padding:12px 18px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;margin-bottom:10px}
+.kmEmpty{padding:22px;font-size:19px;text-align:center}
+
 </style>
 <button id="kmBtn" type="button">💌 رسائل بابا 📞 اتصال<span id="kmBadge"></span></button>
 <div id="kmPanel"><div id="kmCard">
 <button id="kmBack" type="button">⬅️ Back · رجوع</button>
 <h2 id="kmTitle">💌 رسائل بابا</h2><div id="kmDashboard"></div><div id="kmIdentity"></div>
+<div id="kmTabs"></div>
 <div id="kmList">بنحمّل الرسائل…</div>
 <div class="kmRow"><button class="kmBtn2" id="kmTestRing" type="button" style="background:#ef6c00;color:#fff">🔊 جرّب صوت الرنة</button></div>
 <div class="kmRow"><button class="kmBtn2" id="kmPushBtn" type="button" style="background:#1565c0;color:#fff">🔔 فعّل رنة الاتصال والبرنامج مقفول</button></div><div id="kmPushStatus" style="margin-top:8px;font-size:16px;font-weight:700"></div>
@@ -739,34 +761,76 @@ function kmRemirror(){
     if(body.length<19000)post({action:"callSignal",callId:"callmsg"+m.sender,from:"kid",child:m.sender,signalType:"kidmsg",payload:body,signal:body});
   });
 }
+var kmFolder="inbox",kmShown=20,kmOpenId=null;
+function kmFolders(){
+  return IS_BABA?[["inbox","📥 الوارد"],["sent","📤 المرسلة"],["new","✉️ رسالة جديدة"],["call","📞 المكالمات"]]
+                :[["inbox","📥 رسائل بابا"],["sent","📤 رسايلي"],["new","✉️ ابعت لبابا"],["call","📞 اتصال ببابا"]];
+}
+function kmApplyFolder(){
+  var list=$("kmList"),comp=$("kmCompose"),call=$("kmCallBox");
+  if(list)list.style.display=(kmFolder==="inbox"||kmFolder==="sent")?"block":"none";
+  if(comp)comp.style.display=kmFolder==="new"?"block":"none";
+  if(call)call.style.display=kmFolder==="call"?"block":"none";
+}
 function render(){
-  var read=readIds(),unread=0,html="";
-  function msgHtml(m){
-    var sender=m.sender||"baba";
-    var h="<div class='kmMsg'><time>"+esc(fmtDate(m.ts))+" — من "+esc(kidName(sender))+(sender==="baba"&&m.child?" إلى "+esc(String(m.child).split(",").map(kidName).join(" و")):" إلى بابا")+"</time>";
-    if(m.text)h+="<p>"+esc(m.text)+"</p>";
-    if(m.audioId)h+="<button class='kmPlay' data-audio='"+esc(m.audioId)+"'>▶️ اسمع الصوت</button>";
-    else if(m.voice)h+="<p>🎙️ رسالة صوتية من "+esc(kidName(sender))+"</p>";
-    return h+"</div>";
+  var read=readIds();
+  var inbox=IS_BABA?msgs.filter(kmIsKidMsg):msgs.filter(function(m){return !kmIsKidMsg(m)});
+  var sent=IS_BABA?msgs.filter(function(m){return !kmIsKidMsg(m)}):msgs.filter(kmIsKidMsg);
+  var unread=inbox.filter(function(m){return read.indexOf(m.id)<0}).length;
+  var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
+  var tabs=$("kmTabs");
+  if(tabs){
+    tabs.innerHTML=kmFolders().map(function(f){
+      var cnt=f[0]==="inbox"&&unread?" <span class='kmCnt'>"+unread+"</span>":"";
+      return "<button type='button' class='kmTab"+(kmFolder===f[0]?" sel":"")+"' data-folder='"+f[0]+"'>"+f[1]+cnt+"</button>";
+    }).join("");
+    Array.prototype.forEach.call(tabs.querySelectorAll(".kmTab"),function(btn){
+      btn.onclick=function(){kmFolder=btn.getAttribute("data-folder");kmShown=20;kmOpenId=null;render()};
+    });
   }
-  if(IS_BABA){
-    var inbox=msgs.filter(kmIsKidMsg),sent=msgs.filter(function(m){return !kmIsKidMsg(m)});
-    var inboxUnread=inbox.filter(function(m){return read.indexOf(m.id)<0}).length;
-    unread=inboxUnread;
-    html+="<h2>📥 رسائل الأولاد ليك"+(inboxUnread?" <span style='background:#d81b60;color:#fff;border-radius:999px;padding:2px 12px;font-size:17px'>"+inboxUnread+" جديد</span>":"")+"</h2>";
-    html+=inbox.length?inbox.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه مفيش رسائل من الأولاد 💌</p>";
-    html+="<h2>📤 رسائل بعتها</h2>";
-    html+=sent.length?sent.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه ما بعتش رسائل</p>";
-    html+="<p class='kmSmall'>ملحوظة: الرسائل القديمة اللي اتبعتت قبل التحديث ده مفيهاش اسم مرسل، فممكن رد قديم من ولد يظهر هنا؛ الردود الجديدة بتظهر في «رسائل الأولاد ليك» باسم صاحبها.</p>";
+  kmApplyFolder();
+  if(kmFolder!=="inbox"&&kmFolder!=="sent")return;
+  var arr=(kmFolder==="inbox"?inbox:sent).slice().reverse();
+  function who(m){
+    var sender=m.sender||"baba";
+    if(kmFolder==="inbox")return kidName(sender);
+    return sender==="baba"&&m.child?"إلى "+String(m.child).split(",").map(kidName).join(" و"):"إلى بابا";
+  }
+  function preview(m){
+    if(m.text)return m.text.replace(/\s+/g," ");
+    if(m.audioId||m.voice)return "🎙️ رسالة صوتية";
+    return "";
+  }
+  var open=null;
+  if(kmOpenId)arr.forEach(function(m){if(String(m.id)===String(kmOpenId))open=m});
+  var html="";
+  if(open){
+    var sender2=open.sender||"baba";
+    html="<div class='kmDetail'><button type='button' id='kmDetailBack'>⬅️ رجوع للرسائل</button>"
+      +"<div class='kmMsg'><time>"+esc(fmtDate(open.ts))+" — من "+esc(kidName(sender2))+(sender2==="baba"&&open.child?" إلى "+esc(String(open.child).split(",").map(kidName).join(" و")):" إلى بابا")+"</time>"
+      +(open.text?"<p>"+esc(open.text)+"</p>":"")
+      +(open.audioId?"<button class='kmPlay' data-audio='"+esc(open.audioId)+"'>▶️ اسمع الصوت</button>":(open.voice?"<p>🎙️ رسالة صوتية من "+esc(kidName(sender2))+"</p>":""))
+      +"</div></div>";
+  }else if(!arr.length){
+    html="<p class='kmEmpty'>"+(kmFolder==="inbox"?(IS_BABA?"لسه مفيش رسائل من الأولاد 💌":"لسه مفيش رسائل من بابا 💌"):"لسه ما بعتش رسائل")+"</p>";
   }else{
-    var inbox2=msgs.filter(function(m){return !kmIsKidMsg(m)}),mine=msgs.filter(kmIsKidMsg);
-    var un2=inbox2.filter(function(m){return read.indexOf(m.id)<0}).length;unread=un2;
-    html+="<h2>📥 رسائل بابا ليك"+(un2?" <span style='background:#d81b60;color:#fff;border-radius:999px;padding:2px 12px;font-size:17px'>"+un2+" جديد</span>":"")+"</h2>";
-    html+=inbox2.length?inbox2.slice().reverse().map(msgHtml).join(""):"<p style='font-size:19px'>لسه مفيش رسائل من بابا 💌</p>";
-    if(mine.length)html+="<h2>📤 رسايلك اللي بعتها لبابا</h2>"+mine.slice().reverse().map(msgHtml).join("");
+    html=arr.slice(0,kmShown).map(function(m){
+      var un=kmFolder==="inbox"&&read.indexOf(m.id)<0;
+      return "<button type='button' class='kmRowMsg"+(un?" unread":"")+"' data-mid='"+esc(m.id)+"'><span class='kmDot'></span><span class='kmRowMain'><span class='kmRowName'>"+esc(who(m))+"</span><br><span class='kmRowPrev'>"+esc(preview(m))+"</span></span><span class='kmRowDate'>"+esc(fmtDate(m.ts))+"</span></button>";
+    }).join("");
+    if(arr.length>kmShown)html+="<button type='button' id='kmMore'>عرض المزيد ("+(arr.length-kmShown)+" رسالة كمان)</button>";
+    if(IS_BABA&&kmFolder==="sent")html+="<p class='kmSmall' style='padding:10px'>ملحوظة: الرسائل القديمة قبل تحديث اسم المرسل ممكن يظهر فيها رد قديم من ولد هنا.</p>";
   }
   $("kmList").innerHTML=html;
-  var b=$("kmBadge");b.textContent=unread;b.style.display=unread?"inline-block":"none";
+  Array.prototype.forEach.call(document.querySelectorAll(".kmRowMsg"),function(row){
+    row.onclick=function(){
+      kmOpenId=row.getAttribute("data-mid");
+      var ids=readIds();if(ids.indexOf(kmOpenId)<0){ids.push(kmOpenId);saveRead(ids)}
+      render();$("kmList").scrollTop=0;
+    };
+  });
+  var back=$("kmDetailBack");if(back)back.onclick=function(){kmOpenId=null;render()};
+  var more=$("kmMore");if(more)more.onclick=function(){kmShown+=20;render()};
   Array.prototype.forEach.call(document.querySelectorAll(".kmPlay"),function(btn){
     btn.onclick=function(){playAudio(btn.getAttribute("data-audio"),btn)};
   });
@@ -826,9 +890,7 @@ function load(){
     }
   }).catch(function(){});
 }
-$("kmBtn").onclick=function(){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";load().then(function(){
-  var ids=readIds();msgs.forEach(function(m){if(ids.indexOf(m.id)<0)ids.push(m.id)});saveRead(ids);render();
-})};
+$("kmBtn").onclick=function(){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";render();load()};
 function kmGoBack(){var inCall=(typeof callId!=="undefined"&&callId)||(typeof pc!=="undefined"&&pc)||($("kmInCall")&&$("kmInCall").style.display==="block");if(typeof recorder!=="undefined"&&recorder&&recorder.state==="recording"){try{recorder.stop()}catch(e){}}if(!inCall&&!(typeof incoming!=="undefined"&&incoming)&&typeof stopRing==="function"){try{stopRing()}catch(e){}}$("kmPanel").style.display="none";if(inCall)$("kmCallBar").style.display="block";window.scrollTo(0,0)}
 $("kmBack").onclick=kmGoBack;
 $("kmClose").onclick=kmGoBack;
@@ -837,8 +899,8 @@ var toSel=$("kmTo");
 function renderSelectors(){
   $("kmTitle").textContent=IS_BABA?"👨 بابا — رسائل ومكالمات ومتابعة الأولاد":"💌 رسائل بابا 📞 اتصال ببابا";
   $("kmBtn").firstChild.textContent=IS_BABA?"👨 بابا — الأولاد 💌📞":"💌 رسائل بابا 📞 اتصال ببابا";
-  document.querySelector("#kmCompose h2").textContent=IS_BABA?"✉️ ابعت لأولادك":"✉️ ابعت رسالة لبابا";
-  if(!IS_BABA){var comp=$("kmCompose");comp.style.background="#fff3f8";comp.style.border="3px solid #d81b60";comp.style.borderRadius="18px";comp.style.padding="14px";comp.style.margin="12px 0";$("kmCard").insertBefore(comp,$("kmList"));}
+  document.querySelector("#kmCompose h2").textContent=IS_BABA?"✉️ رسالة جديدة لأولادك":"✉️ ابعت لبابا";
+  if(!IS_BABA){var comp=$("kmCompose");comp.style.background="#fff3f8";comp.style.border="3px solid #d81b60";comp.style.borderRadius="18px";comp.style.padding="14px";comp.style.margin="12px 0";}
   $("kmCall").textContent=IS_BABA?"📞 اتصل بالولد المختار":"📞 اتصل ببابا دلوقتي";
   $("kmToLabel").textContent=IS_BABA?"اختار ولد أو أكتر للرسالة (وواحد بس للمكالمة):":"الرسالة والمكالمة رايحين لبابا بس ✅";
   var box=$("kmToChips");box.innerHTML="";
@@ -864,9 +926,7 @@ function kmSetupCallBox(){
     row.innerHTML="<button class='kmBtn2' id='kmBoxAnswer' type='button' style='background:#2e9e5b;color:#fff;display:none'>رد على المكالمة ✅</button><button class='kmBtn2' id='kmBoxReject' type='button' style='background:#e53935;color:#fff;display:none'>مش دلوقتي</button>";
     box.appendChild(row);
   }
-  var card=$("kmCard");
-  if(IS_BABA)card.insertBefore(box,$("kmDashboard"));
-  else card.insertBefore(box,$("kmList"));
+  var card=$("kmCard");card.insertBefore(box,$("kmList").nextSibling);
   ["kmCall","kmTestRing","kmPushBtn"].forEach(function(id){var el=$(id);if(el&&el.parentNode)box.appendChild(el.parentNode)});
   var ps=$("kmPushStatus");if(ps)box.appendChild(ps);
   if(IS_BABA){
@@ -881,7 +941,7 @@ function kmSetupCallBox(){
     },500);
   }
 }
-renderSelectors();kmSetupCallBox();
+renderSelectors();kmSetupCallBox();render();
 function status(t){$("kmStatus").textContent=t}
 $("kmRec").onclick=function(){
   if(recorder&&recorder.state==="recording"){recorder.stop();return}
@@ -1150,7 +1210,7 @@ function startMedia(){
     });
   });
 }
-function showCall(state){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
+function showCall(state){kmFolder="call";render();$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
 $("kmCall").onclick=function(){
   if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
   if(IS_BABA&&selectedKids.length!==1){status("للمكالمة اختار ولد واحد بس");return}
@@ -1300,7 +1360,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-folders1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1326,7 +1386,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-kidmsgs4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-folders1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
