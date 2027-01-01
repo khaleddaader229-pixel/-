@@ -132,7 +132,7 @@ function callSignal_(data) {
   var from = data.from === 'parent' ? 'parent' : 'kid';
     var callId = clean_(data.callId, 80);
   if (!/^call[0-9a-z]+$/i.test(callId)) return { ok: false };
-  var signal = String(data.payload || data.signal || '').slice(0, 20000);
+  var signal = String(data.payload || data.signal || '').slice(0, 40000); // relay voice chunks ~16KB; sheet cell cap 50K
   if (!signal) return { ok: false };
   var lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
@@ -158,7 +158,7 @@ function callIncoming_(childCsv, viewer) {
   var wantFrom = viewer === 'baba' ? 'kid' : 'parent';
   for (var i = 1; i < rows.length; i++) {
     var sig = String(rows[i][4] || '');
-    if (sig.indexOf('"hangup"') >= 0) answered[String(rows[i][1])] = true;
+    if (sig.indexOf('"hangup"') >= 0 || sig.indexOf('"answer"') >= 0) answered[String(rows[i][1])] = true; // answered calls stop ringing other devices
     if (String(rows[i][3]) === wantFrom && sig.indexOf('"offer"') >= 0 && Number(rows[i][0]) > cutoff) {
       var child = String(rows[i][2] || '');
       var hit = viewer === 'baba' ? KIDS.indexOf(child) >= 0

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>/* APP-AUTO-UPDATE v20270101-autoupdate1: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-callfix2: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-autoupdate1";
+var APP_VERSION="20270101-callfix2";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -49,8 +49,8 @@ function showMarker(){
     if(document.getElementById("appVersionMarker"))return;
     var m=document.createElement("div");
     m.id="appVersionMarker";
-    m.textContent="نسخة 1 يناير 2027 · تحديث تلقائي ✓";
-    m.setAttribute("aria-label","نسخة 1 يناير 2027، تحديث تلقائي");
+    m.textContent="نسخة 1 يناير 2027 · إصلاح الصوت ✓";
+    m.setAttribute("aria-label","نسخة 1 يناير 2027، إصلاح الصوت");
     m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
     document.body.appendChild(m);
   }catch(e){}
@@ -1026,27 +1026,116 @@ function kmPlayRemote(){
 $("kmHear").onclick=function(){kmPlayRemote()};
 function kmUnlockRemote(){try{var a=$("kmRemote");a.muted=false;a.volume=1;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
 function kmTurnServers(){
-  if(turnPromise)return turnPromise;
-  var base=[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}];
-  turnPromise=(async function(){
-    try{
-      if(!window.crypto||!crypto.subtle)return base;
-      var username=(Math.floor(Date.now()/1000)+86400)+":baba-kids";
-      var enc=new TextEncoder();
-      var key=await crypto.subtle.importKey("raw",enc.encode("openrelayprojectsecret"),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
-      var sig=await crypto.subtle.sign("HMAC",key,enc.encode(username));
-      var bytes=new Uint8Array(sig),bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});
-      var credential=btoa(bin);
-      return base.concat([
-        {urls:"turn:staticauth.openrelay.metered.ca:80",username:username,credential:credential},
-        {urls:"turn:staticauth.openrelay.metered.ca:443",username:username,credential:credential},
-        {urls:"turn:staticauth.openrelay.metered.ca:80?transport=tcp",username:username,credential:credential},
-        {urls:"turn:staticauth.openrelay.metered.ca:443?transport=tcp",username:username,credential:credential},
-        {urls:"turns:staticauth.openrelay.metered.ca:443?transport=tcp",username:username,credential:credential}
-      ]);
-    }catch(e){return base}
-  })();
-  return turnPromise;
+  /* Open Relay static-auth TURN stopped responding (verified reports
+     2026): including it only delayed ICE gathering and never relayed.
+     STUN only here; the relay-voice fallback below carries audio when
+     direct ICE cannot connect (mobile/CGNAT). */
+  return Promise.resolve([
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"},
+    {urls:"stun:stun.cloudflare.com:3478"}
+  ]);
+}
+
+/* ---------- Relay voice fallback (2027-01-01) ----------
+   Symptom: ring works, no voice after answer. Root cause: the free
+   Open Relay static-auth TURN no longer responds, so on mobile/CGNAT
+   networks ICE never connects and no RTP flows. If getStats shows no
+   inbound audio bytes ~8s after answer, voice is relayed in 1.5s
+   mu-law 8kHz chunks through the same Apps Script signaling sheet
+   (payload ~16KB, under the backend 20KB signal cap). Slight delay,
+   but voice always arrives. Stops if direct WebRTC audio appears. */
+var relayOn=false,relayCtx=null,relaySrc=null,relayProc=null,relayBuf=[],relaySeq=0,relayPlayAt=0,watchdogTimer=null,answerSeen=false,sigCount=0;
+function kmAudioCtx(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  if(!relayCtx)relayCtx=new AC();
+  if(relayCtx.state==="suspended")relayCtx.resume().catch(function(){});
+  return relayCtx;
+}
+function muEncode(sample){
+  var BIAS=0x84,CLIP=32635;
+  var sign=(sample>>8)&0x80;
+  if(sign)sample=-sample;
+  if(sample>CLIP)sample=CLIP;
+  sample+=BIAS;
+  var exp=7;
+  for(var mask=0x4000;!(sample&mask)&&exp>0;mask>>=1)exp--;
+  var mant=(sample>>(exp+3))&0x0F;
+  return (~(sign|(exp<<4)|mant))&0xFF;
+}
+function muDecode(byte){
+  byte=~byte&0xFF;
+  var sign=byte&0x80,exp=(byte>>4)&0x07,mant=byte&0x0F;
+  var sample=((mant<<3)+0x84)<<exp;
+  sample-=0x84;
+  return (sign?-sample:sample)/32768;
+}
+function relaySendChunk(bytes){
+  var bin="";for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.slice(i,i+8192));
+  sendSignal({type:"voice",seq:relaySeq++,rate:8000,b64:btoa(bin)});
+}
+function startRelay(){
+  if(relayOn||!callId||!localStream)return;
+  var ctx=kmAudioCtx();if(!ctx)return;
+  relayOn=true;relayBuf=[];relaySeq=0;
+  $("kmCallState").textContent="الصوت شغال 🎙️ (في تأخير بسيط)";
+  try{
+    relaySrc=ctx.createMediaStreamSource(localStream);
+    relayProc=ctx.createScriptProcessor(4096,1,1);
+    var mute=ctx.createGain();mute.gain.value=0;
+    relayProc.onaudioprocess=function(e){
+      if(!relayOn)return;
+      var input=e.inputBuffer.getChannelData(0);
+      var ratio=ctx.sampleRate/8000;
+      var outLen=Math.floor(input.length/ratio);
+      for(var i=0;i<outLen;i++){
+        var start=Math.floor(i*ratio),end=Math.max(start+1,Math.floor((i+1)*ratio)),sum=0;
+        for(var j=start;j<end&&j<input.length;j++)sum+=input[j];
+        var v=sum/(end-start);
+        relayBuf.push(muEncode(Math.max(-32768,Math.min(32767,Math.round(v*32767)))));
+      }
+      while(relayBuf.length>=12000){relaySendChunk(relayBuf.splice(0,12000))}
+    };
+    relaySrc.connect(relayProc);relayProc.connect(mute);mute.connect(ctx.destination);
+  }catch(e){relayOn=false}
+}
+function stopRelay(){
+  relayOn=false;relayBuf=[];
+  try{if(relayProc){relayProc.onaudioprocess=null;relayProc.disconnect()}}catch(e){}
+  try{if(relaySrc)relaySrc.disconnect()}catch(e){}
+  relayProc=null;relaySrc=null;relayPlayAt=0;
+}
+function playRelayChunk(sig){
+  var ctx=kmAudioCtx();if(!ctx||!sig.b64)return;
+  try{
+    var bin=atob(sig.b64),n=bin.length;
+    var buf=ctx.createBuffer(1,n,8000),ch=buf.getChannelData(0);
+    for(var i=0;i<n;i++)ch[i]=muDecode(bin.charCodeAt(i));
+    var src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
+    var now=ctx.currentTime;
+    if(relayPlayAt<now+0.05||relayPlayAt>now+3)relayPlayAt=now+0.05;
+    src.start(relayPlayAt);relayPlayAt+=buf.duration;
+    if(!relayOn)$("kmCallState").textContent="الصوت وصل 🎙️ بتتكلموا دلوقتي";
+  }catch(e){}
+}
+function startWatchdog(){
+  clearInterval(watchdogTimer);
+  var started=Date.now(),myCall=callId;
+  watchdogTimer=setInterval(function(){
+    if(callId!==myCall||!pc){clearInterval(watchdogTimer);return}
+    pc.getStats().then(function(stats){
+      var inbound=0;
+      stats.forEach(function(s){
+        if(s.type==="inbound-rtp"&&(s.kind==="audio"||s.mediaType==="audio"))inbound+=s.bytesReceived||0;
+      });
+      if(inbound>0){
+        if(relayOn){stopRelay();$("kmCallState").textContent="المكالمة متوصلة 🎙️"}
+        clearInterval(watchdogTimer);
+      }else if(Date.now()-started>8000&&!relayOn){
+        startRelay();
+      }
+    }).catch(function(){if(Date.now()-started>8000&&!relayOn)startRelay()});
+  },2000);
 }
 function newPC(servers){
   var p=new RTCPeerConnection({iceServers:servers,iceCandidatePoolSize:4,bundlePolicy:"max-bundle"});
@@ -1074,7 +1163,7 @@ function newPC(servers){
   return p;
 }
 function restartIceOnce(){
-  if(iceRestarted||!pc||!callId)return;
+  if(iceRestarted||!pc||!callId||!window.__kmCaller)return;
   iceRestarted=true;
   $("kmCallState").textContent="بنعيد توصيل الصوت…";
   if(callRole!=="parent"&&callRole!=="kid")return;
@@ -1083,7 +1172,7 @@ function restartIceOnce(){
   if(!window.__kmCaller)return;
   try{
     pc.restartIce();
-    pc.createOffer({iceRestart:true}).then(function(offer){return pc.setLocalDescription(offer)}).then(function(){return waitIceGathering(pc,4500)}).then(function(){return sendSignal({type:"offer",sdp:pc.localDescription.sdp})}).catch(function(){});
+    pc.createOffer({iceRestart:true}).then(function(offer){return pc.setLocalDescription(offer)}).then(function(){return waitIceGathering(pc,3000)}).then(function(){return sendSignal({type:"offer",sdp:pc.localDescription.sdp})}).catch(function(){});
   }catch(e){}
 }
 function waitIceGathering(p,timeout){
@@ -1105,10 +1194,11 @@ function flushPendingIce(){
   return q.reduce(function(chain,c){return chain.then(function(){return pc.addIceCandidate(c).catch(function(){})})},Promise.resolve());
 }
 function handleSignal(sig){
+  if(sig.type==="voice"){playRelayChunk(sig);return Promise.resolve()}
   if(sig.type==="offer")return handleOffer(sig);
   if(sig.type==="answer"&&pc){
     if(pc.signalingState!=="have-local-offer")return Promise.resolve();
-    return pc.setRemoteDescription(new RTCSessionDescription(sig)).then(flushPendingIce).catch(function(){});
+    answerSeen=true;return pc.setRemoteDescription(new RTCSessionDescription(sig)).then(flushPendingIce).then(function(){startWatchdog()}).catch(function(){});
   }
   if(sig.type==="ice"&&pc){
     if(!pc.remoteDescription){pendingIce.push(sig.candidate);return Promise.resolve()}
@@ -1123,9 +1213,9 @@ function pollSignals(){
   /* Always fetch from 0 and de-dupe locally: backend returns
      signals.slice(since), so the old code sliced a second time and
      silently dropped answer/ICE signals arriving after the first poll. */
-  jsonp({action:"callSignals",callId:myCall,from:callRole==="parent"?"kid":"parent",since:0}).then(function(d){
+  jsonp({action:"callSignals",callId:myCall,from:callRole==="parent"?"kid":"parent",since:sigCount}).then(function(d){
     if(callId!==myCall)return;
-    if(d&&d.ok&&Array.isArray(d.signals)){
+    if(d&&d.ok&&Array.isArray(d.signals)){if(typeof d.total==="number")sigCount=d.total;
       d.signals.forEach(function(s){
         if(s&&typeof s==="object"&&s.from&&s.from===callRole)return;
         var raw=(s&&typeof s==="object")?(s.payload||s.signal||s):s;
@@ -1135,14 +1225,14 @@ function pollSignals(){
         signalChain=signalChain.then(function(){if(callId===myCall)return handleSignal(sig)}).catch(function(){});
       });
     }
-  }).catch(function(){}).then(function(){if(callId===myCall)pollTimer=setTimeout(pollSignals,1200)});
+  }).catch(function(){}).then(function(){if(callId===myCall)pollTimer=setTimeout(pollSignals,900)});
 }
 function startMedia(){
   return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(stream){
     localStream=stream;
     return Promise.race([kmTurnServers(),new Promise(function(res){setTimeout(function(){res([{urls:"stun:stun.l.google.com:19302"}])},2500)})]).then(function(servers){
       pc=newPC(servers);
-      stream.getAudioTracks().forEach(function(t){t.enabled=true;pc.addTransceiver(t,{streams:[stream],direction:"sendrecv"})});
+      stream.getAudioTracks().forEach(function(t){t.enabled=true;try{pc.addTransceiver(t,{streams:[stream],direction:"sendrecv"})}catch(e){pc.addTrack(t,stream)}});
     });
   });
 }
@@ -1151,11 +1241,12 @@ $("kmCall").onclick=function(){
   if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
   if(IS_BABA&&selectedKids.length!==1){status("للمكالمة اختار ولد واحد بس");return}
   kmUnlockRemote();kmUnlockRing();
-  callId="call"+Date.now()+Math.random().toString(36).slice(2,14);callRole=IS_BABA?"parent":"kid";sigIdx=0;incomingChild=callChild();seenSignals={};pendingIce=[];iceRestarted=false;window.__kmCaller=true;
+  callId="call"+Date.now()+Math.random().toString(36).slice(2,14);callRole=IS_BABA?"parent":"kid";sigIdx=0;sigCount=0;answerSeen=false;incomingChild=callChild();seenSignals={};pendingIce=[];iceRestarted=false;window.__kmCaller=true;kmAudioCtx();
+  var myCallId=callId;setTimeout(function(){if(callId===myCallId&&!answerSeen){$("kmCallState").textContent="مفيش رد دلوقتي 📞";setTimeout(function(){if(callId===myCallId)endCall(true)},1500)}},55000);
   showCall(IS_BABA?"بنتصل بـ"+kidName(callChild())+"…":"بنتصل ببابا…");
   startMedia().then(function(){return pc.createOffer()}).then(function(offer){
     return pc.setLocalDescription(offer);
-  }).then(function(){return waitIceGathering(pc,4500)}).then(function(){
+  }).then(function(){return waitIceGathering(pc,3000)}).then(function(){
     /* Send SDP after ICE gathering so candidates are inside the offer;
        trickle ICE still follows as backup over slow polling. */
     return sendSignal({type:"offer",sdp:pc.localDescription.sdp});
@@ -1165,13 +1256,13 @@ function handleOffer(sig){
   if(!pc)return Promise.resolve();
   return pc.setRemoteDescription(new RTCSessionDescription(sig)).then(flushPendingIce).then(function(){return pc.createAnswer()}).then(function(ans){
     return pc.setLocalDescription(ans);
-  }).then(function(){return waitIceGathering(pc,4500)}).then(function(){
+  }).then(function(){return waitIceGathering(pc,3000)}).then(function(){
     return sendSignal({type:"answer",sdp:pc.localDescription.sdp});
-  }).catch(function(){});
+  }).then(function(){answerSeen=true;startWatchdog()}).catch(function(){$("kmCallState").textContent="حصلت مشكلة في توصيل المكالمة، اقفل وجرّب تاني"});
 }
 function endCall(notify){
   if(notify&&callId)sendSignal({type:"hangup"});
-  callId=null;callRole=null;clearTimeout(pollTimer);seenSignals={};pendingIce=[];window.__kmCaller=false;$("kmHear").style.display="none";
+  callId=null;callRole=null;clearTimeout(pollTimer);clearInterval(watchdogTimer);stopRelay();answerSeen=false;sigCount=0;seenSignals={};pendingIce=[];window.__kmCaller=false;$("kmHear").style.display="none";
   if(pc){try{pc.close()}catch(e){}pc=null}
   if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
   stopRing();incoming=null;$("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
@@ -1252,19 +1343,21 @@ if(kmTestRingEl)kmTestRingEl.onclick=function(){
   }catch(e){ringTone()}
 };
 function pollIncoming(){
-  if(callId||incoming)return;
+  if(incoming)return;
+  if(callId&&!(window.__kmCaller&&!IS_BABA&&!answerSeen))return;
   jsonp({action:"callIncoming",child:KIDS.map(function(k){return k.id}).join(","),viewer:IS_BABA?"baba":"child"}).then(function(d){
     if(d&&d.ok&&d.callId&&!seenCalls[d.callId]){
       var age=d.createdAt?(Date.now()-new Date(d.createdAt).getTime()):0;
       if(age>60000){seenCalls[d.callId]=1;return}
-      incoming=d;incomingChild=d.child||"";$("kmRingTitle").textContent=IS_BABA?("📞 "+kidName(d.child)+" بيتصل بيك يا بابا!"):"📞 بابا بيتصل بيك!";$("kmRing").style.display="flex";startRing();
+      if(callId)endCall(false);
+      incoming=d;incomingChild=d.child||"";$("kmRingTitle").textContent=IS_BABA?("📞 "+kidName(d.child)+" بيتصل بيك يا بابا!"):("📞 بابا بيتصل بـ"+kidName(d.child)+"!");$("kmRing").style.display="flex";startRing();
       ringTimer=setTimeout(function(){if(incoming)seenCalls[incoming.callId]=1;incoming=null;stopRing();$("kmRing").style.display="none"},45000);
     }
   }).catch(function(){});
 }
 $("kmAnswer").onclick=function(){
   if(!incoming)return;
-  clearTimeout(ringTimer);stopRing();kmUnlockRemote();callId=incoming.callId;callRole=IS_BABA?"parent":"kid";sigIdx=0;seenSignals={};pendingIce=[];iceRestarted=false;window.__kmCaller=false;incoming=null;
+  clearTimeout(ringTimer);stopRing();kmUnlockRemote();kmAudioCtx();callId=incoming.callId;incomingChild=incoming.child||incomingChild;callRole=IS_BABA?"parent":"kid";sigIdx=0;sigCount=0;answerSeen=false;seenSignals={};pendingIce=[];iceRestarted=false;window.__kmCaller=false;incoming=null;
   $("kmRing").style.display="none";showCall("بنوصّل المكالمة…");
   startMedia().then(function(){pollSignals()}).catch(function(){$("kmCallState").textContent="لازم تسمح باستخدام المايك";endCall(true)});
 };
@@ -1293,7 +1386,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-autoupdate1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-callfix2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -1319,7 +1412,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-autoupdate1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix2&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
