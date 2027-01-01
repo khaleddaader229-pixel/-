@@ -1,8 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head>
-<script>/* APP-AUTO-UPDATE v20270101-callfix4: fresh version check on every open */
+<script>/* APP-AUTO-UPDATE v20270101-backbtn1: fresh version check on every open */
 (function(){
 "use strict";
-var APP_VERSION="20270101-callfix4";
+var APP_VERSION="20270101-backbtn1";
 window.__APP_VERSION=APP_VERSION;
 var lastCheck=0,pendingVersion=null,reloading=false;
 var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -47,8 +47,8 @@ function showMarker(){
     if(document.getElementById("appVersionMarker"))return;
     var m=document.createElement("div");
     m.id="appVersionMarker";
-    m.textContent="نسخة 1 يناير 2027 · إصلاح الصوت ✓";
-    m.setAttribute("aria-label","نسخة 1 يناير 2027، إصلاح الصوت");
+    m.textContent="نسخة 1 يناير 2027 · زر رجوع ✓";
+    m.setAttribute("aria-label","نسخة 1 يناير 2027، زر رجوع");
     m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
     document.body.appendChild(m);
   }catch(e){}
@@ -89,6 +89,8 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 .kmRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .kmBtn2{flex:1;border:0;border-radius:14px;padding:13px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
 #kmClose{background:#eee}#kmParentBtn{background:#ffe3ee}
+#kmBack{position:sticky;top:-18px;z-index:5;display:block;width:100%;background:#1565c0;color:#fff;border:3px solid #fff;border-radius:16px;padding:16px;font-size:24px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.35);margin:0 0 12px;text-align:center}
+#kmCallBar{position:fixed;left:10px;right:10px;bottom:14px;z-index:99993;display:none;background:#2e9e5b;color:#fff;border:3px solid #fff;border-radius:18px;padding:16px;font-size:22px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,.45);text-align:center}
 #kmCompose{display:block;border-top:2px dashed #ffb3cd;margin-top:14px;padding-top:14px}
 #kmCompose textarea{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;min-height:80px}
 #kmCompose input,#kmCompose select{width:100%;box-sizing:border-box;border:2px solid #ffb3cd;border-radius:14px;padding:12px;font-size:18px;font-family:inherit;margin:6px 0;background:#fff}
@@ -106,6 +108,7 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 </style>
 <button id="kmBtn" type="button">💌 رسائل بابا 📞 اتصال<span id="kmBadge"></span></button>
 <div id="kmPanel"><div id="kmCard">
+<button id="kmBack" type="button">⬅️ رجوع</button>
 <h2 id="kmTitle">💌 رسائل بابا</h2><div id="kmDashboard"></div><div id="kmIdentity"></div>
 <div id="kmList">بنحمّل الرسائل…</div>
 <div class="kmRow"><button class="kmBtn2" id="kmTestRing" type="button" style="background:#ef6c00;color:#fff">🔊 جرّب صوت الرنة</button></div>
@@ -122,6 +125,7 @@ body{padding-top:104px!important;padding-bottom:96px!important}
 <div id="kmInCall"><div style="font-size:54px">📞</div><div id="kmCallState" style="font-size:20px;font-weight:800;margin:8px"></div>
 <button class="kmBtn2" id="kmHear" type="button" style="display:none;background:#ef6c00;color:#fff;margin-bottom:8px">🔊 دوس هنا عشان تسمع الصوت</button><button class="kmBtn2" id="kmHang" type="button">اقفل المكالمة</button></div>
 </div></div>
+<button id="kmCallBar" type="button">📞 مكالمة شغالة — ارجع للمكالمة</button>
 <div id="kmRing"><div id="kmRingCard"><div class="big">📞</div>
 <h2 id="kmRingTitle">بابا بيتصل بيك!</h2>
 <div class="kmRow"><button class="kmBtn2" id="kmAnswer" type="button">رد ✅</button><button class="kmBtn2" id="kmReject" type="button">مش دلوقتي</button></div>
@@ -191,10 +195,13 @@ function load(){
     if(d&&d.ok&&Array.isArray(d.messages)){msgs=d.messages;render()}
   }).catch(function(){});
 }
-$("kmBtn").onclick=function(){$("kmPanel").style.display="flex";load().then(function(){
+$("kmBtn").onclick=function(){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";load().then(function(){
   var ids=readIds();msgs.forEach(function(m){if(ids.indexOf(m.id)<0)ids.push(m.id)});saveRead(ids);render();
 })};
-$("kmClose").onclick=function(){$("kmPanel").style.display="none"};
+function kmGoBack(){var inCall=(typeof callId!=="undefined"&&callId)||(typeof pc!=="undefined"&&pc)||($("kmInCall")&&$("kmInCall").style.display==="block");if(typeof recorder!=="undefined"&&recorder&&recorder.state==="recording"){try{recorder.stop()}catch(e){}}if(!inCall&&!(typeof incoming!=="undefined"&&incoming)&&typeof stopRing==="function"){try{stopRing()}catch(e){}}$("kmPanel").style.display="none";if(inCall)$("kmCallBar").style.display="block";window.scrollTo(0,0)}
+$("kmBack").onclick=kmGoBack;
+$("kmClose").onclick=kmGoBack;
+$("kmCallBar").onclick=function(){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex"};
 var toSel=$("kmTo");
 function renderSelectors(){
   $("kmTitle").textContent=IS_BABA?"👨 بابا — رسائل ومكالمات ومتابعة الأولاد":"💌 رسائل بابا 📞 اتصال ببابا";
@@ -482,7 +489,7 @@ function startMedia(){
     });
   });
 }
-function showCall(state){$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
+function showCall(state){$("kmCallBar").style.display="none";$("kmPanel").style.display="flex";$("kmInCall").style.display="block";$("kmCallState").textContent=state}
 $("kmCall").onclick=function(){
   if(!window.RTCPeerConnection){status("المكالمة مش متاحة في المتصفح ده");return}
   if(IS_BABA&&selectedKids.length!==1){status("للمكالمة اختار ولد واحد بس");return}
@@ -511,7 +518,7 @@ function endCall(notify){
   callId=null;callRole=null;clearTimeout(pollTimer);clearInterval(watchdogTimer);stopRelay();answerSeen=false;sigCount=0;seenSignals={};pendingIce=[];window.__kmCaller=false;$("kmHear").style.display="none";
   if(pc){try{pc.close()}catch(e){}pc=null}
   if(localStream){localStream.getTracks().forEach(function(t){t.stop()});localStream=null}
-  stopRing();incoming=null;$("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";
+  stopRing();incoming=null;$("kmRemote").srcObject=null;$("kmInCall").style.display="none";$("kmRing").style.display="none";$("kmCallBar").style.display="none";
 }
 $("kmHang").onclick=function(){endCall(true)};
 /* Ring audio iPhone fix: HTMLAudio ringtone file (loop), unlocked on
@@ -632,7 +639,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20270101-callfix4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-backbtn1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -658,7 +665,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-callfix4&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-backbtn1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
