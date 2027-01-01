@@ -1,4 +1,4 @@
-/* Kids call push service worker v20261230-callfix1
+/* Kids call push service worker v20270101-autoupdate1
    No page cache: learning pages always come from network so fixes arrive.
    Push has no payload; a push means "dad is calling" and tapping opens
    the program, whose existing pollIncoming shows the answer screen. */
@@ -9,6 +9,28 @@ var KM_KIDS=KM_Q.get('kids')||'';
 var KM_APP=KM_Q.get('app')||'kids';
 self.addEventListener('install',function(e){self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(Promise.all([caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}),self.clients.claim()]))});
+
+/* Auto-update v20270101-autoupdate1: network-first, no-store for pages/data/scripts
+   so fixes arrive on open; push/notification behaviour below is unchanged. */
+self.addEventListener('fetch',function(e){
+  var req=e.request;
+  if(!req||req.method!=='GET')return;
+  var url;
+  try{url=new URL(req.url)}catch(x){return}
+  if(url.origin!==self.location.origin)return;
+  var isNav=req.mode==='navigate';
+  var isFresh=/\.(?:html|json|js)$/i.test(url.pathname)||url.pathname.slice(-1)==='/';
+  if(!isNav&&!isFresh)return;
+  e.respondWith(
+    fetch(url.href,{cache:'no-store',credentials:'same-origin'}).catch(function(){
+      return caches.match(req).then(function(cached){
+        if(cached)return cached;
+        if(isNav)return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>مفيش نت</title><p style="font-family:Tahoma,Arial,sans-serif;text-align:center;padding:40px 16px;font-size:20px">مفيش نت دلوقتي — افتح البرنامج تاني وانت متصل بالنت وهيتحدث لوحده.</p>',{headers:{'Content-Type':'text/html; charset=utf-8'}});
+        return new Response('',{status:504,statusText:'Offline'});
+      });
+    })
+  );
+});
 self.addEventListener('push',function(e){
   var title='📞 بابا بيتصل بيك!',body='دوس هنا ورد على بابا دلوقتي';
   try{var d=e.data&&e.data.json();if(d){title=d.title||title;body=d.body||body}}catch(x){}

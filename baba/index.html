@@ -1,4 +1,74 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="ar" dir="rtl"><head>
+<script>/* APP-AUTO-UPDATE v20270101-autoupdate1: fresh version check on every open */
+(function(){
+"use strict";
+var APP_VERSION="20270101-autoupdate1";
+window.__APP_VERSION=APP_VERSION;
+var lastCheck=0,pendingVersion=null,reloading=false;
+var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+function callBusy(){
+  try{
+    var a=document.getElementById("kmInCall"),b=document.getElementById("kmRing");
+    return !!((a&&a.style.display==="block")||(b&&(b.style.display==="flex"||b.style.display==="block")));
+  }catch(e){return false}
+}
+function reloadFor(serverVersion){
+  if(reloading)return;
+  if(callBusy()){pendingVersion=serverVersion;setTimeout(function(){if(pendingVersion)reloadFor(pendingVersion)},15000);return}
+  var key="appUpdateReload-"+serverVersion;
+  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}
+  reloading=true;
+  try{
+    var u=new URL(location.href);
+    u.searchParams.set("v",serverVersion);
+    location.replace(u.href);
+  }catch(e){location.reload()}
+}
+function checkVersion(){
+  if(!/^https?:$/.test(location.protocol))return;
+  var now=Date.now();
+  if(now-lastCheck<30000)return;
+  lastCheck=now;
+  fetch("version.json?ts="+now,{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("version "+r.status);
+    return r.json();
+  }).then(function(d){
+    if(d&&d.version&&d.version!==APP_VERSION)reloadFor(String(d.version));
+  }).catch(function(){});
+}
+function updateSW(){
+  try{
+    if(!("serviceWorker" in navigator))return;
+    navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.update)return r.update()}).catch(function(){});
+  }catch(e){}
+}
+function showMarker(){
+  try{
+    if(document.getElementById("appVersionMarker"))return;
+    var m=document.createElement("div");
+    m.id="appVersionMarker";
+    m.textContent="نسخة 1 يناير 2027 · تحديث تلقائي ✓";
+    m.setAttribute("aria-label","نسخة 1 يناير 2027، تحديث تلقائي");
+    m.style.cssText="position:fixed;bottom:8px;inset-inline-start:8px;z-index:9998;pointer-events:none;background:rgba(255,255,255,.88);color:#555;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:3px 9px;font:700 11px/1.5 system-ui,Tahoma,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)";
+    document.body.appendChild(m);
+  }catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",showMarker);else showMarker();
+checkVersion();
+window.addEventListener("load",function(){checkVersion();updateSW()});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){checkVersion();updateSW()}
+});
+try{
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      if(hadController)reloadFor(APP_VERSION+"-sw");
+    });
+  }
+}catch(e){}
+})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>بابا</title><meta name="theme-color" content="#d81b60"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بابا">
 <style>body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#fff0f6,#eef6ff);margin:0;padding:130px 16px 40px;color:#33222e;text-align:center}h1{font-size:52px;margin:10px}p{font-size:21px;line-height:1.8;font-weight:700}.card{background:#fff;border-radius:24px;padding:20px;max-width:560px;margin:18px auto;box-shadow:0 10px 30px rgba(0,0,0,.12)}</style></head>
@@ -469,7 +539,7 @@ function kmPushBtn(){
 function kmEnsurePush(fromTap){
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){kmPushBtn();return Promise.resolve(false)}
   var kids=IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",");
-  return navigator.serviceWorker.register("sw.js?v=20261230-callfix1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
+  return navigator.serviceWorker.register("sw.js?v=20270101-autoupdate1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(kids),{scope:"./"})
   .then(function(reg){
     window.__kmReg=reg;
     if(Notification.permission==="default"&&fromTap)return Notification.requestPermission().then(function(){return reg});
@@ -495,7 +565,7 @@ function kmEnsurePush(fromTap){
 var kmPushEl=$("kmPushBtn");if(kmPushEl)kmPushEl.onclick=function(){kmEnsurePush(true)};
 kmPushBtn();
 if(("Notification" in window)&&Notification.permission==="granted")kmEnsurePush(false);
-else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20261230-callfix1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
+else if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=20270101-autoupdate1&app="+encodeURIComponent(APP)+"&kids="+encodeURIComponent(IS_BABA?"baba":KIDS.map(function(k){return k.id}).join(",")),{scope:"./"}).catch(function(){})}
 
 
 /* ===== Father progress dashboard + child progress sync ===== */
